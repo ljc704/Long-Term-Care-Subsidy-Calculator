@@ -1,0 +1,3668 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>長照 3.0 額度試算系統</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@600;700;900&family=Noto+Sans+TC:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg-page: #F0F4EE;
+    --bg-card: #FFFFFF;
+    --bg-card-subtle: #F6F9F4;
+    --bg-card-hover: #FAFDFC;
+    
+    --header-bg: #15382D;
+    --header-bg-light: #1E4D3E;
+    
+    --pine-primary: #1C4436;
+    --pine-dark: #122F25;
+    --pine-light: #2D6A55;
+    --pine-soft: #E8F0EA;
+    --pine-border: #D1DFD6;
+    
+    --gold: #C2952B;
+    --gold-light: #FBF4E2;
+    --gold-border: #F0DC9E;
+    --gold-text: #8A6410;
+    
+    --text-main: #1C2D26;
+    --text-muted: #5E7267;
+    --text-light: #8E9F96;
+    
+    --alert: #C0392B;
+    --alert-bg: #FDEDEC;
+    --alert-border: #F5B7B1;
+    
+    --border-color: #DDE5DC;
+    --border-subtle: #EDF2EC;
+    
+    --shadow-sm: 0 2px 6px rgba(18, 45, 36, 0.04);
+    --shadow-md: 0 4px 14px rgba(18, 45, 36, 0.07);
+    --shadow-lg: 0 10px 28px rgba(18, 45, 36, 0.12);
+    
+    --radius-sm: 6px;
+    --radius-md: 10px;
+    --radius-lg: 14px;
+    --radius-xl: 18px;
+  }
+
+  html, body {
+    height: 100vh;
+    overflow: hidden;
+    margin: 0;
+    padding: 0;
+  }
+
+  /* 自訂扁平精緻捲軸 */
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #E5ECE4;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #B0C4B4;
+    border-radius: 4px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #8FA694;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background-color: var(--bg-page);
+    color: var(--text-main);
+    font-family: 'Noto Sans TC', system-ui, -apple-system, sans-serif;
+    display: flex;
+    flex-direction: column;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .num {
+    font-family: 'JetBrains Mono', 'Noto Sans TC', monospace;
+    font-variant-numeric: tabular-nums;
+  }
+  .serif { font-family: 'Noto Serif TC', serif; }
+
+  /* ================= 1. 頂部深綠主導航列 ================= */
+  .header-nav {
+    background: var(--header-bg);
+    color: #FFFFFF;
+    height: 60px;
+    padding: 0 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.15);
+    flex-shrink: 0;
+    z-index: 100;
+  }
+
+  .brand-group {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .brand-title {
+    font-size: 19px;
+    font-weight: 900;
+    letter-spacing: 0.03em;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .brand-badge {
+    font-size: 11px;
+    background: var(--gold);
+    color: #FFFFFF;
+    padding: 2px 8px;
+    border-radius: 12px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+  }
+
+  /* 頂部中央 視圖切換頁籤 */
+  .nav-center-tabs {
+    display: flex;
+    background: rgba(0, 0, 0, 0.28);
+    padding: 4px;
+    border-radius: 10px;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    gap: 4px;
+  }
+
+  .nav-tab-btn {
+    background: transparent;
+    border: none;
+    color: #D3E0D9;
+    padding: 7px 18px;
+    font-size: 13.5px;
+    font-weight: 700;
+    border-radius: 7px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s;
+  }
+
+  .nav-tab-btn:hover {
+    color: #FFFFFF;
+    background: rgba(255, 255, 255, 0.08);
+  }
+
+  .nav-tab-btn.active {
+    background: #FFFFFF;
+    color: var(--pine-dark);
+    box-shadow: var(--shadow-sm);
+  }
+
+  /* 頂部右側快捷按鈕 */
+  .nav-right-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .nav-action-btn {
+    background: rgba(255, 255, 255, 0.12);
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    color: #FFFFFF;
+    font-size: 13px;
+    font-weight: 700;
+    padding: 6px 14px;
+    border-radius: 8px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.15s;
+  }
+
+  .nav-action-btn:hover {
+    background: rgba(255, 255, 255, 0.22);
+    border-color: rgba(255, 255, 255, 0.4);
+  }
+
+  /* ================= 2. 次頂部白色條件控制列 ================= */
+  .filter-header-bar {
+    background: #FFFFFF;
+    border-bottom: 1px solid var(--border-color);
+    padding: 10px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.02);
+    flex-shrink: 0;
+    z-index: 90;
+  }
+
+  .filter-controls-group {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 22px;
+  }
+
+  .filter-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .filter-label {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--text-muted);
+    white-space: nowrap;
+  }
+
+  /* CMS 下拉選單 */
+  .cms-select {
+    appearance: none;
+    -webkit-appearance: none;
+    background: #FFFFFF url("data:image/svg+xml;charset=UTF-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%235E7267'%3E%3Cpath d='M7 10l5 5 5-5z'/%3E%3C/svg%3E") no-repeat right 10px center;
+    background-size: 18px;
+    border: 1.5px solid var(--border-color);
+    padding: 6px 32px 6px 14px;
+    border-radius: 8px;
+    font-size: 13.5px;
+    font-weight: 800;
+    color: var(--text-main);
+    cursor: pointer;
+    outline: none;
+    transition: all 0.2s;
+    min-width: 170px;
+  }
+
+  .cms-select:focus, .cms-select:hover {
+    border-color: var(--pine-primary);
+  }
+
+  /* 福利身分 Segmented Control */
+  .segmented-control {
+    display: flex;
+    background: #EAEFE8;
+    padding: 3px;
+    border-radius: 8px;
+    gap: 3px;
+  }
+
+  .seg-btn {
+    background: transparent;
+    border: none;
+    padding: 6px 12px;
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--text-muted);
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 0.2s;
+    white-space: nowrap;
+  }
+
+  .seg-btn:hover {
+    color: var(--text-main);
+  }
+
+  .seg-btn.active {
+    background: var(--pine-primary);
+    color: #FFFFFF;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.12);
+  }
+
+  /* C 碼計算模式 (實務單月拆堂 vs 衛福部整包登錄) */
+  .c-mode-seg .seg-btn {
+    font-size: 12px;
+    padding: 5px 10px;
+  }
+
+  .c-mode-seg .seg-btn.active[data-cmode="SPLIT"] {
+    background: #184335;
+    color: #FFFFFF;
+  }
+
+  .c-mode-seg .seg-btn.active[data-cmode="FULL"] {
+    background: #8C640A;
+    color: #FFFFFF;
+  }
+
+  .case-badge.cmode {
+    background: #FDF3DC;
+    color: #8C640A;
+  }
+
+  /* 外籍看護 Toggle Switch */
+  .toggle-switch-wrap {
+    display: flex;
+    align-items: center;
+    background: #EAEFE8;
+    padding: 5px 12px 5px 8px;
+    border-radius: 20px;
+    gap: 8px;
+    cursor: pointer;
+    user-select: none;
+    border: 1px solid transparent;
+    transition: all 0.2s;
+  }
+
+  .toggle-switch-wrap:hover {
+    border-color: var(--border-color);
+  }
+
+  .toggle-switch {
+    width: 38px;
+    height: 22px;
+    background: #C4CFC0;
+    border-radius: 20px;
+    position: relative;
+    transition: background 0.2s;
+  }
+
+  .toggle-knob {
+    width: 18px;
+    height: 18px;
+    background: #FFFFFF;
+    border-radius: 50%;
+    position: absolute;
+    top: 2px;
+    left: 2px;
+    transition: transform 0.2s;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.2);
+  }
+
+  .toggle-switch-wrap.active .toggle-switch {
+    background: var(--pine-primary);
+  }
+
+  .toggle-switch-wrap.active .toggle-knob {
+    transform: translateX(16px);
+  }
+
+  .toggle-text {
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--text-muted);
+  }
+
+  .toggle-switch-wrap.active .toggle-text {
+    color: var(--pine-dark);
+  }
+
+  /* 右側核定額度標籤 */
+  .quota-summary-badge {
+    font-size: 13.5px;
+    font-weight: 700;
+    color: var(--text-muted);
+    white-space: nowrap;
+    display: flex;
+    align-items: baseline;
+    gap: 6px;
+  }
+
+  .quota-summary-badge b {
+    font-size: 18px;
+    color: var(--pine-dark);
+    font-family: 'JetBrains Mono', monospace;
+    font-weight: 900;
+  }
+
+  /* ================= 3. 主版面容器 (左右兩欄) ================= */
+  .app-main {
+    max-width: 1540px;
+    width: 100%;
+    margin: 0 auto;
+    padding: 16px 24px 16px;
+    flex: 1;
+    height: calc(100vh - 114px);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .calc-layout {
+    flex: 1;
+    height: 100%;
+    min-height: 0;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 390px;
+    gap: 20px;
+    align-items: stretch;
+    overflow: hidden;
+  }
+
+  /* ================= 4. 左側操作區域 ================= */
+  .left-workspace {
+    height: 100%;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    overflow: hidden;
+  }
+
+  /* 分類與搜尋卡片 (永久固定置頂) */
+  .filter-panel-card {
+    background: #FFFFFF;
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-xl);
+    padding: 16px 18px;
+    box-shadow: var(--shadow-sm);
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    flex-shrink: 0;
+  }
+
+  /* 分類按鈕列 */
+  .category-pill-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .cat-pill-btn {
+    background: #FFFFFF;
+    border: 1.5px solid var(--border-color);
+    color: var(--text-main);
+    padding: 8px 14px;
+    border-radius: 10px;
+    font-size: 13.5px;
+    font-weight: 700;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    transition: all 0.15s;
+    user-select: none;
+  }
+
+  .cat-pill-btn:hover {
+    background: var(--bg-card-subtle);
+    border-color: var(--pine-light);
+  }
+
+  .cat-pill-btn.active {
+    background: var(--pine-primary);
+    border-color: var(--pine-primary);
+    color: #FFFFFF;
+    box-shadow: 0 3px 10px rgba(28, 68, 54, 0.25);
+  }
+
+  .cat-pill-btn .badge-pill {
+    background: #EAEFE8;
+    color: var(--text-muted);
+    font-size: 11px;
+    padding: 1px 7px;
+    border-radius: 10px;
+    font-weight: 800;
+  }
+
+  .cat-pill-btn.active .badge-pill {
+    background: rgba(255, 255, 255, 0.25);
+    color: #FFFFFF;
+  }
+
+  /* 搜尋列 */
+  .search-input-wrap {
+    position: relative;
+    width: 100%;
+    max-width: 480px;
+    display: flex;
+    align-items: center;
+  }
+
+  .search-input-wrap .search-icon {
+    position: absolute;
+    left: 14px;
+    color: var(--text-light);
+    pointer-events: none;
+  }
+
+  .search-input {
+    width: 100%;
+    background: #F4F7F2;
+    border: 1.5px solid transparent;
+    border-radius: 10px;
+    padding: 9px 14px 9px 38px;
+    font-size: 13.5px;
+    color: var(--text-main);
+    outline: none;
+    transition: all 0.2s;
+    font-family: inherit;
+  }
+
+  .search-input:focus {
+    background: #FFFFFF;
+    border-color: var(--pine-primary);
+    box-shadow: 0 0 0 3px rgba(28, 68, 54, 0.1);
+  }
+
+  /* 勾選篩選與數量統計列 */
+  .filter-sub-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 13px;
+    color: var(--text-muted);
+    font-weight: 600;
+    padding: 0 2px;
+  }
+
+  .only-checked-label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+    user-select: none;
+    color: var(--text-main);
+    font-weight: 700;
+  }
+
+  .only-checked-label input[type="checkbox"] {
+    width: 16px;
+    height: 16px;
+    accent-color: var(--pine-primary);
+    cursor: pointer;
+  }
+
+  /* 項目卡片網格 (3 欄，獨立垂直滾動) */
+  .item-grid {
+    flex: 1;
+    min-height: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 14px;
+    overflow-y: auto;
+    padding: 6px 10px 16px 6px;
+    scrollbar-gutter: stable;
+    align-content: start;
+    box-sizing: border-box;
+  }
+
+  .item-card {
+    background: #FFFFFF;
+    border: 1.5px solid var(--border-color);
+    border-radius: var(--radius-lg);
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    transition: border-color 0.15s, background-color 0.15s, box-shadow 0.15s;
+    position: relative;
+    box-sizing: border-box;
+  }
+
+  .item-card:hover {
+    border-color: var(--pine-light);
+    box-shadow: var(--shadow-md);
+  }
+
+  .item-card.selected {
+    border-color: var(--pine-primary);
+    background: #FAFDFC;
+    box-shadow: 0 4px 14px rgba(28, 68, 54, 0.1);
+  }
+
+  .card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+  }
+
+  .card-code {
+    font-size: 11.5px;
+    font-weight: 800;
+    color: var(--gold-text);
+    background: var(--gold-light);
+    border: 1px solid var(--gold-border);
+    padding: 2px 7px;
+    border-radius: 5px;
+  }
+
+  .card-price {
+    font-size: 13px;
+    font-weight: 800;
+    color: var(--pine-primary);
+  }
+
+  .card-title {
+    font-size: 14.5px;
+    font-weight: 700;
+    color: var(--text-main);
+    line-height: 1.4;
+    min-height: 40px;
+    margin-bottom: 12px;
+  }
+
+  /* 卡片右上角 取消選取按鈕 */
+  .btn-unselect-item {
+    font-size: 11.5px;
+    font-weight: 700;
+    color: var(--alert);
+    background: var(--alert-bg);
+    border: 1px solid var(--alert-border);
+    border-radius: 4px;
+    padding: 2px 7px;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+
+  .btn-unselect-item:hover {
+    background: var(--alert);
+    color: #FFFFFF;
+  }
+
+  /* 計數器 */
+  .card-qty-row {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    margin-bottom: 10px;
+  }
+
+  .qty-btn {
+    width: 32px;
+    height: 32px;
+    border-radius: 6px;
+    border: 1px solid var(--border-color);
+    background: #F6F9F4;
+    color: var(--pine-dark);
+    font-size: 17px;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.15s;
+    user-select: none;
+  }
+
+  .qty-btn:hover {
+    background: #E4EFE7;
+    border-color: var(--pine-primary);
+  }
+
+  .qty-btn:active {
+    background: var(--pine-primary);
+    color: #FFFFFF;
+  }
+
+  .qty-input {
+    width: 60px;
+    height: 32px;
+    text-align: center;
+    border: 1.5px solid var(--border-color);
+    border-radius: 6px;
+    font-size: 15px;
+    font-weight: 800;
+    background: #FFFFFF;
+    color: var(--text-main);
+    outline: none;
+  }
+
+  .qty-input:focus {
+    border-color: var(--pine-primary);
+    box-shadow: 0 0 0 2px rgba(28, 68, 54, 0.15);
+  }
+
+  /* 快捷頻率標籤 */
+  .card-chips-row {
+    display: flex;
+    gap: 4px;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-bottom: 10px;
+  }
+
+  .chip-btn {
+    font-size: 11px;
+    font-weight: 700;
+    padding: 3px 7px;
+    border-radius: 5px;
+    border: 1px solid var(--border-color);
+    background: #F6F9F4;
+    color: var(--text-muted);
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+
+  .chip-btn:hover {
+    background: #E7F0E9;
+    border-color: var(--pine-light);
+    color: var(--pine-dark);
+  }
+
+  .chip-btn.active-chip {
+    background: var(--pine-primary);
+    color: #FFFFFF;
+    border-color: var(--pine-primary);
+  }
+
+  .card-footer {
+    border-top: 1px solid var(--border-subtle);
+    padding-top: 8px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 12px;
+    color: var(--text-muted);
+  }
+
+  .card-footer b {
+    font-size: 14.5px;
+    color: var(--pine-dark);
+    font-weight: 800;
+  }
+
+  /* 查無項目空狀態卡片 */
+  .empty-state-box {
+    background: #FFFFFF;
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-xl);
+    padding: 60px 24px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    gap: 12px;
+    box-shadow: var(--shadow-sm);
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+  }
+
+  .empty-title {
+    font-size: 18px;
+    font-weight: 800;
+    color: var(--text-main);
+  }
+
+  .empty-sub {
+    font-size: 13.5px;
+    color: var(--text-muted);
+  }
+
+  .btn-show-all-items {
+    background: var(--pine-primary);
+    color: #FFFFFF;
+    border: none;
+    border-radius: 24px;
+    padding: 10px 22px;
+    font-size: 13.5px;
+    font-weight: 700;
+    cursor: pointer;
+    margin-top: 10px;
+    transition: all 0.2s;
+  }
+
+  .btn-show-all-items:hover {
+    background: var(--pine-dark);
+    box-shadow: var(--shadow-md);
+  }
+
+  /* ================= 5. 右側固定結算面版 (固定於畫面原地) ================= */
+  .right-sidebar {
+    height: 100%;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+
+  .summary-card {
+    background: #FFFFFF;
+    border-radius: var(--radius-xl);
+    border: 1px solid var(--border-color);
+    box-shadow: var(--shadow-md);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    min-height: 0;
+  }
+
+  /* 結算面版 頂部深綠標題列 */
+  .summary-card-header {
+    background: var(--pine-primary);
+    color: #FFFFFF;
+    padding: 14px 18px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-shrink: 0;
+  }
+
+  .summary-title {
+    font-size: 16px;
+    font-weight: 800;
+  }
+
+  .btn-clear-all {
+    background: rgba(255, 255, 255, 0.18);
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    color: #FFFFFF;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+
+  .btn-clear-all:hover {
+    background: var(--alert);
+    border-color: var(--alert);
+  }
+
+  .summary-card-body {
+    padding: 16px 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    flex: 1;
+    min-height: 0;
+    overflow: hidden;
+  }
+
+  /* 剩餘額度主看盤 (超顯眼高對比森林綠主看盤) */
+  .hero-balance-box {
+    background: linear-gradient(135deg, #194635 0%, #0E2F23 100%);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    border-radius: var(--radius-lg);
+    padding: 16px 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    position: relative;
+    flex-shrink: 0;
+    box-shadow: 0 6px 20px rgba(14, 47, 35, 0.22);
+    color: #FFFFFF;
+    transition: all 0.25s ease;
+  }
+
+  .hero-balance-box.exceeded {
+    background: linear-gradient(135deg, #8C1C1C 0%, #5E1010 100%);
+    border-color: rgba(255, 255, 255, 0.2);
+    box-shadow: 0 6px 20px rgba(185, 28, 28, 0.28);
+  }
+
+  .hero-balance-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 8px;
+  }
+
+  .hero-label {
+    font-size: 13px;
+    font-weight: 800;
+    color: #9AE6B4;
+    letter-spacing: 0.02em;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .hero-balance-box.exceeded .hero-label {
+    color: #FECACA;
+  }
+
+  .hero-amount {
+    font-size: 34px;
+    font-weight: 900;
+    color: #FFFFFF;
+    letter-spacing: -0.02em;
+    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+  }
+
+  .hero-balance-box.exceeded .hero-amount {
+    color: #FFFFFF;
+    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
+  }
+
+  .hero-progress-wrap {
+    height: 6px;
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 4px;
+    overflow: hidden;
+    margin: 4px 0 2px 0;
+  }
+
+  .hero-progress-bar {
+    height: 100%;
+    background: linear-gradient(90deg, #34D399 0%, #10B981 100%);
+    border-radius: 4px;
+    transition: width 0.3s ease, background 0.3s ease;
+    width: 0%;
+  }
+
+  .hero-balance-box.exceeded .hero-progress-bar {
+    background: linear-gradient(90deg, #F87171 0%, #EF4444 100%);
+  }
+
+  .hero-balance-sub {
+    font-size: 12px;
+    color: #E2F2E7;
+    font-weight: 600;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .hero-balance-box.exceeded .hero-balance-sub {
+    color: #FEE2E2;
+  }
+
+  /* 條列數值 */
+  .stat-line-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 4px 0;
+    flex-shrink: 0;
+  }
+
+  .stat-line {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 13.5px;
+  }
+
+  .stat-line .lbl {
+    color: var(--text-muted);
+    font-weight: 600;
+  }
+
+  .stat-line .val {
+    font-weight: 800;
+    color: var(--text-main);
+    font-size: 14.5px;
+  }
+
+  /* 預估民眾應自付 (暖黃高亮方塊) */
+  .copay-highlight-card {
+    background: #FDF8EE;
+    border: 1px solid var(--gold-border);
+    border-radius: var(--radius-md);
+    padding: 12px 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-shrink: 0;
+  }
+
+  .copay-left {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .copay-title {
+    font-size: 14px;
+    font-weight: 800;
+    color: #7A580B;
+  }
+
+  .copay-badge {
+    font-size: 11px;
+    background: #D9EBF7;
+    color: #1A6C9E;
+    font-weight: 800;
+    padding: 2px 6px;
+    border-radius: 4px;
+  }
+
+  .copay-amount {
+    font-size: 22px;
+    font-weight: 900;
+    color: #8C640A;
+  }
+
+  /* 已選項目清單 (自動填滿底部剩餘空間並滾動) */
+  .selected-summary-box {
+    border-top: 1px solid var(--border-color);
+    padding-top: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    flex: 1;
+    min-height: 0;
+  }
+
+  .selected-summary-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--text-muted);
+    flex-shrink: 0;
+  }
+
+  .selected-items-scroll {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    scrollbar-gutter: stable;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding-right: 4px;
+  }
+
+  .selected-pill-item {
+    background: #F6F9F4;
+    border-radius: 6px;
+    padding: 6px 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 12px;
+    border: 1px solid transparent;
+    transition: all 0.15s;
+    cursor: pointer;
+    user-select: none;
+  }
+
+  .selected-pill-item:hover {
+    background: #EEF4EB;
+    border-color: var(--pine-border);
+  }
+
+  @keyframes itemGlowFlash {
+    0% { box-shadow: 0 0 0 3.5px var(--gold), 0 4px 16px rgba(194, 149, 43, 0.35); border-color: var(--gold); }
+    50% { box-shadow: 0 0 0 3.5px var(--pine-primary), 0 4px 16px rgba(28, 68, 54, 0.35); border-color: var(--pine-primary); }
+    100% { box-shadow: 0 4px 14px rgba(28, 68, 54, 0.1); border-color: var(--pine-primary); }
+  }
+
+  .item-card.highlight-flash {
+    animation: itemGlowFlash 1.4s ease;
+  }
+
+  .selected-pill-left {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    overflow: hidden;
+  }
+
+  .selected-pill-item .name {
+    font-weight: 700;
+    color: var(--text-main);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    max-width: 160px;
+  }
+
+  .selected-pill-right {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .selected-pill-item .val {
+    font-weight: 800;
+    color: var(--pine-dark);
+    white-space: nowrap;
+  }
+
+  .btn-remove-selected-item {
+    background: none;
+    border: none;
+    color: var(--text-light);
+    font-size: 13px;
+    font-weight: 800;
+    cursor: pointer;
+    width: 20px;
+    height: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 4px;
+    transition: all 0.15s;
+  }
+
+  .btn-remove-selected-item:hover {
+    background: #FEE2E2;
+    color: var(--alert);
+    border-color: #FCA5A5;
+  }
+
+  /* 免責聲明與警語區塊 */
+  .disclaimer-box {
+    margin-top: 6px;
+    padding: 8px 10px;
+    background: #FFFDF5;
+    border: 1px dashed var(--gold);
+    border-radius: 6px;
+    font-size: 11px;
+    line-height: 1.45;
+    color: var(--text-muted);
+    flex-shrink: 0;
+  }
+
+  .disclaimer-title {
+    font-weight: 700;
+    color: var(--gold-dark);
+    margin-bottom: 2px;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
+
+  .disclaimer-text {
+    color: #786C5A;
+  }
+
+  .selected-empty-text {
+    text-align: center;
+    color: var(--text-light);
+    font-size: 12.5px;
+    padding: 14px 0;
+  }
+
+  /* ================= 6. 費率與代碼管理視圖 (左側固定，右側獨立滾動) ================= */
+  .settings-layout {
+    flex: 1;
+    height: 100%;
+    min-height: 0;
+    display: grid;
+    grid-template-columns: 390px minmax(0, 1fr);
+    gap: 20px;
+    align-items: stretch;
+    overflow: hidden;
+  }
+
+  .settings-left-col {
+    height: 100%;
+    min-height: 0;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    padding-right: 6px;
+    scrollbar-gutter: stable;
+  }
+
+  .settings-card {
+    background: #FFFFFF;
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-xl);
+    padding: 20px;
+    box-shadow: var(--shadow-sm);
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    flex-shrink: 0;
+  }
+
+  .settings-card-right {
+    height: 100%;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    padding: 20px 20px 14px;
+    flex-shrink: 1;
+  }
+
+  #settingsList {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    padding-right: 6px;
+    margin-top: 10px;
+    scrollbar-gutter: stable;
+  }
+
+  .settings-card-title {
+    font-size: 15.5px;
+    font-weight: 800;
+    color: var(--pine-dark);
+    border-bottom: 1px solid var(--border-subtle);
+    padding-bottom: 10px;
+    flex-shrink: 0;
+  }
+
+  .form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .form-group label {
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--text-muted);
+  }
+
+  .form-group input, .form-group select {
+    border: 1.5px solid var(--border-color);
+    border-radius: 8px;
+    padding: 9px 12px;
+    font-size: 13.5px;
+    color: var(--text-main);
+    background: #FFFFFF;
+    outline: none;
+    font-family: inherit;
+    transition: all 0.2s;
+  }
+
+  .form-group input:focus, .form-group select:focus {
+    border-color: var(--pine-primary);
+    box-shadow: 0 0 0 3px rgba(28, 68, 54, 0.1);
+  }
+
+  .btn-primary {
+    background: var(--pine-primary);
+    color: #FFFFFF;
+    border: none;
+    border-radius: 8px;
+    padding: 10px;
+    font-size: 13.5px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s;
+    margin-top: 4px;
+  }
+
+  .btn-primary:hover {
+    background: var(--pine-dark);
+  }
+
+  .cat-custom-chips-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 4px;
+  }
+
+  .cat-custom-chip {
+    background: #F4F7F2;
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    padding: 4px 8px;
+    font-size: 12px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .cat-mgmt-group {
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    margin-bottom: 12px;
+  }
+
+  .cat-mgmt-header {
+    background: #F4F7F2;
+    padding: 12px 16px;
+    font-size: 14px;
+    font-weight: 800;
+    color: var(--pine-dark);
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    user-select: none;
+  }
+
+  .cat-mgmt-header:hover {
+    background: #E8EFE5;
+  }
+
+  .cat-mgmt-list {
+    background: #FFFFFF;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .cat-mgmt-row {
+    padding: 10px 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    border-bottom: 1px solid var(--border-subtle);
+  }
+
+  .cat-mgmt-row:last-child {
+    border-bottom: none;
+  }
+
+  .inline-input-name {
+    flex: 1;
+    border: 1px solid transparent;
+    border-bottom: 1px solid var(--border-color);
+    padding: 4px 8px;
+    font-size: 13.5px;
+    font-weight: 700;
+    color: var(--text-main);
+    background: transparent;
+  }
+
+  .inline-input-name:focus {
+    border-color: var(--pine-primary);
+    background: #FFFFFF;
+    outline: none;
+  }
+
+  .inline-input-price {
+    width: 80px;
+    border: 1px solid transparent;
+    border-bottom: 1px solid var(--border-color);
+    padding: 4px 8px;
+    font-size: 13.5px;
+    font-weight: 800;
+    text-align: right;
+    color: var(--pine-primary);
+    background: transparent;
+  }
+
+  .inline-input-price:focus {
+    border-color: var(--pine-primary);
+    background: #FFFFFF;
+    outline: none;
+  }
+
+  .btn-del-item {
+    border-radius: 6px;
+    border: 1px solid var(--alert-border);
+    background: var(--alert-bg);
+    color: var(--alert);
+    font-size: 12px;
+    font-weight: 700;
+    padding: 4px 10px;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+
+  .btn-del-item:hover {
+    background: var(--alert);
+    color: #FFFFFF;
+  }
+
+  /* ================= 6.5 個案紀錄庫視圖 ================= */
+  .cases-layout {
+    flex: 1;
+    height: 100%;
+    min-height: 0;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .cases-container {
+    height: 100%;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    overflow: hidden;
+  }
+
+  .cases-header-card {
+    background: #FFFFFF;
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-xl);
+    padding: 16px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: var(--shadow-sm);
+    flex-shrink: 0;
+    gap: 16px;
+  }
+
+  .cases-main-title {
+    font-size: 17px;
+    font-weight: 800;
+    color: var(--pine-dark);
+    margin-bottom: 3px;
+  }
+
+  .cases-sub-title {
+    font-size: 12.5px;
+    color: var(--text-muted);
+  }
+
+  .cases-header-right {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .cases-search-wrap {
+    width: 250px;
+  }
+
+  .btn-new-calc {
+    background: var(--pine-primary);
+    color: #FFFFFF;
+    border: none;
+    border-radius: 8px;
+    padding: 9px 16px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: all 0.2s;
+  }
+
+  .btn-new-calc:hover {
+    background: var(--pine-dark);
+  }
+
+  .cases-grid {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 14px;
+    padding: 4px 6px 16px 2px;
+    scrollbar-gutter: stable;
+    align-content: start;
+  }
+
+  .case-card {
+    background: #FFFFFF;
+    border: 1.5px solid var(--border-color);
+    border-radius: var(--radius-lg);
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    box-shadow: var(--shadow-sm);
+    transition: border-color 0.15s, box-shadow 0.15s;
+    gap: 10px;
+  }
+
+  .case-card:hover {
+    border-color: var(--pine-light);
+    box-shadow: var(--shadow-md);
+  }
+
+  .case-card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    border-bottom: 1px solid var(--border-subtle);
+    padding-bottom: 10px;
+  }
+
+  .case-client-name {
+    font-size: 16px;
+    font-weight: 800;
+    color: var(--pine-dark);
+  }
+
+  .case-saved-date {
+    font-size: 11px;
+    color: var(--text-light);
+    margin-top: 2px;
+  }
+
+  .case-badges-row {
+    display: flex;
+    gap: 4px;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+  }
+
+  .case-badge {
+    font-size: 11px;
+    font-weight: 700;
+    padding: 2px 6px;
+    border-radius: 4px;
+    white-space: nowrap;
+  }
+
+  .case-badge.cms {
+    background: var(--gold-light);
+    color: var(--gold-text);
+    border: 1px solid var(--gold-border);
+  }
+
+  .case-badge.identity {
+    background: #E8F3EE;
+    color: var(--pine-dark);
+    border: 1px solid var(--pine-border);
+  }
+
+  .case-badge.fw {
+    background: #FDF2E9;
+    color: #A05E03;
+    border: 1px solid #F6D8B8;
+  }
+
+  .case-card-body {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    flex: 1;
+  }
+
+  .case-metrics-row {
+    display: flex;
+    justify-content: space-between;
+    background: #F7FAF5;
+    border-radius: 6px;
+    padding: 7px 10px;
+    font-size: 12px;
+  }
+
+  .case-metrics-item .lbl {
+    color: var(--text-muted);
+    font-size: 10.5px;
+    display: block;
+  }
+
+  .case-metrics-item .val {
+    font-size: 13.5px;
+    font-weight: 800;
+    color: var(--pine-dark);
+  }
+
+  .case-note-text {
+    font-size: 12px;
+    color: var(--text-muted);
+    background: #FFFDF8;
+    border-left: 3px solid var(--gold);
+    padding: 5px 8px;
+    border-radius: 0 4px 4px 0;
+    line-height: 1.4;
+  }
+
+  .case-items-preview {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    max-height: 60px;
+    overflow-y: auto;
+    padding: 2px 0;
+  }
+
+  .case-item-chip {
+    font-size: 11px;
+    background: #EEF4EB;
+    border: 1px solid var(--pine-border);
+    color: var(--pine-dark);
+    padding: 2px 6px;
+    border-radius: 4px;
+    font-weight: 700;
+  }
+
+  .case-card-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    border-top: 1px solid var(--border-subtle);
+    padding-top: 10px;
+  }
+
+  .btn-restore-case {
+    flex: 1;
+    background: var(--pine-primary);
+    color: #FFFFFF;
+    border: none;
+    border-radius: 6px;
+    padding: 7px 12px;
+    font-size: 12.5px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.15s;
+    text-align: center;
+  }
+
+  .btn-restore-case:hover {
+    background: var(--pine-dark);
+  }
+
+  .btn-delete-case {
+    background: var(--alert-bg);
+    color: var(--alert);
+    border: 1px solid var(--alert-border);
+    border-radius: 6px;
+    padding: 7px 10px;
+    font-size: 12.5px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+
+  .btn-delete-case:hover {
+    background: var(--alert);
+    color: #FFFFFF;
+  }
+
+  /* 導航上的個案數量 Badge */
+  .cases-nav-badge {
+    background: rgba(255, 255, 255, 0.25);
+    color: #FFFFFF;
+    font-size: 11px;
+    padding: 1px 7px;
+    border-radius: 10px;
+    font-weight: 800;
+    margin-left: 4px;
+  }
+
+  .nav-tab-btn.active .cases-nav-badge {
+    background: #FFFFFF;
+    color: var(--pine-dark);
+  }
+
+  /* 儲存個案按鈕與載入指示器 */
+  .summary-title-group {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .summary-header-btns {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .btn-save-case {
+    background: var(--gold);
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    color: #FFFFFF;
+    font-size: 12px;
+    font-weight: 800;
+    padding: 4px 10px;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+
+  .btn-save-case:hover {
+    background: var(--gold-dark);
+  }
+
+  .loaded-case-pill {
+    background: rgba(255, 255, 255, 0.2);
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    padding: 2px 7px;
+    border-radius: 10px;
+    font-size: 11px;
+    color: #FFFFFF;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    width: fit-content;
+  }
+
+  .loaded-case-pill .indicator-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #6EE7B7;
+  }
+
+  /* ================= 7. 模態視窗與 Toast ================= */
+  .modal-veil {
+    position: fixed;
+    inset: 0;
+    background: rgba(18, 45, 36, 0.6);
+    backdrop-filter: blur(4px);
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+  }
+
+  .modal-veil.hidden {
+    display: none;
+  }
+
+  .modal-card {
+    width: 100%;
+    max-width: 440px;
+    background: #FFFFFF;
+    border-radius: var(--radius-xl);
+    padding: 26px 22px;
+    box-shadow: var(--shadow-lg);
+  }
+
+  .modal-card h3 {
+    font-size: 18px;
+    font-weight: 800;
+    color: var(--pine-dark);
+    margin-bottom: 10px;
+  }
+
+  .modal-card p {
+    font-size: 14px;
+    color: var(--text-muted);
+    line-height: 1.6;
+    margin-bottom: 22px;
+  }
+
+  .modal-btns {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+  }
+
+  .modal-btns button {
+    border-radius: 8px;
+    padding: 9px 18px;
+    font-size: 13.5px;
+    font-weight: 700;
+    cursor: pointer;
+    border: none;
+  }
+
+  .modal-btns .cancel {
+    background: #F0F4EE;
+    color: var(--text-muted);
+    border: 1px solid var(--border-color);
+  }
+
+  .modal-btns .confirm {
+    background: var(--alert);
+    color: #FFFFFF;
+  }
+
+  .modal-btns .confirm.pine {
+    background: var(--pine-primary);
+  }
+
+  .toast {
+    position: fixed;
+    right: 28px;
+    bottom: 28px;
+    z-index: 2000;
+    background: var(--pine-dark);
+    color: #FFFFFF;
+    font-size: 13.5px;
+    font-weight: 600;
+    padding: 12px 22px;
+    border-radius: 30px;
+    box-shadow: var(--shadow-lg);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    opacity: 0;
+    transition: opacity 0.2s ease;
+    pointer-events: none;
+  }
+
+  .toast.show {
+    opacity: 1;
+  }
+
+  .hidden {
+    display: none !important;
+  }
+</style>
+</head>
+<body>
+
+  <!-- 1. 頂部深綠主導航列 (無 Emoji) -->
+  <header class="header-nav">
+    <div class="brand-group">
+      <div class="brand-title serif">
+        長照 3.0 額度試算系統
+      </div>
+    </div>
+
+    <div class="nav-center-tabs">
+      <button type="button" class="nav-tab-btn active" data-view="calcView">
+        額度試算
+      </button>
+      <button type="button" class="nav-tab-btn" data-view="casesView" id="casesNavBtn">
+        個案紀錄庫 <span class="cases-nav-badge" id="casesCountBadge">0</span>
+      </button>
+      <button type="button" class="nav-tab-btn" data-view="settingsView">
+        費率與代碼管理
+      </button>
+    </div>
+
+    <div class="nav-right-actions">
+      <button type="button" class="nav-action-btn" id="topResetBtn">
+        重置官方費率
+      </button>
+    </div>
+  </header>
+
+  <!-- 2. 次頂部白色條件控制列 -->
+  <div class="filter-header-bar">
+    <div class="filter-controls-group">
+      
+      <!-- 失能等級 -->
+      <div class="filter-item">
+        <span class="filter-label">失能等級 (CMS)：</span>
+        <select id="cmsSelect" class="cms-select num">
+          <option value="2">第 2 級 ($10,020)</option>
+          <option value="3">第 3 級 ($15,480)</option>
+          <option value="4">第 4 級 ($18,580)</option>
+          <option value="5">第 5 級 ($24,100)</option>
+          <option value="6">第 6 級 ($28,070)</option>
+          <option value="7">第 7 級 ($32,090)</option>
+          <option value="8">第 8 級 ($36,180)</option>
+        </select>
+      </div>
+
+      <!-- 福利身分 -->
+      <div class="filter-item">
+        <span class="filter-label">福利身份：</span>
+        <div class="segmented-control" id="identityGroup">
+          <button type="button" class="seg-btn active" data-id="NORMAL">一般戶 <span class="num">(16%)</span></button>
+          <button type="button" class="seg-btn" data-id="MID_LOW">中低收入 <span class="num">(5%)</span></button>
+          <button type="button" class="seg-btn" data-id="LOW">低收入戶 <span class="num">(0%)</span></button>
+        </div>
+      </div>
+
+      <!-- 聘僱外籍看護 Toggle -->
+      <div class="toggle-switch-wrap" id="fwToggleWrap" title="聘僱外籍看護額度為原本 30%">
+        <div class="toggle-switch">
+          <div class="toggle-knob"></div>
+        </div>
+        <span class="toggle-text" id="fwLabelText">聘僱外籍看護 (30% 額度上限)</span>
+      </div>
+
+      <!-- C 碼計算模式切換 (實務單月拆堂 vs 衛福部整包登錄) -->
+      <div class="filter-item" id="cCodeModeFilterItem">
+        <span class="filter-label">C 碼計算模式：</span>
+        <div class="segmented-control c-mode-seg" id="cCodeModeGroup">
+          <button type="button" class="seg-btn active" data-cmode="SPLIT" title="依本月實際排堂 ($1,500/次，CC01為$1,000) 精準試算當月額度">實務單月拆堂</button>
+          <button type="button" class="seg-btn" data-cmode="FULL" title="衛福部登錄：依官方整組組合價登錄試算">衛福部整包登錄</button>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- 右側核定額度標籤 -->
+    <div class="quota-summary-badge">
+      <span>本月給付額度：</span>
+      <b class="num" id="quotaHint">$10,020</b>
+    </div>
+  </div>
+
+  <!-- 3. 主內容區 -->
+  <div class="app-main">
+
+    <!-- 3.1 試算檢視 (Calculator View) -->
+    <main id="calcView" class="calc-layout">
+      
+      <!-- 左側項目列表區 -->
+      <div class="left-workspace">
+        
+        <!-- 分類與搜尋列面板 -->
+        <div class="filter-panel-card">
+          <div class="category-pill-row" id="catTabs"></div>
+          
+          <div class="search-input-wrap">
+            <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+            <input type="text" id="searchInput" class="search-input" placeholder="搜尋代碼 (如 BA01, BD, CA, CB, CC, CD) 或名稱...">
+          </div>
+
+          <div class="filter-sub-bar">
+            <label class="only-checked-label">
+              <input type="checkbox" id="onlyCheckedBox">
+              <span>僅顯示已勾選項目 ( <span id="checkedCountSpan" class="num">0</span> )</span>
+            </label>
+            <div id="filterTotalCountText">全部選取項目：共 0 項子項目</div>
+          </div>
+        </div>
+
+        <!-- 項目卡片清單 / 空狀態 -->
+        <div id="itemList" class="item-grid"></div>
+
+        <div id="emptyStateBox" class="empty-state-box hidden">
+          <div class="empty-title">未找到符合條件的項目</div>
+          <div class="empty-sub">此分類目前暫無項目</div>
+          <button type="button" class="btn-show-all-items" id="btnShowAllItems">
+            顯示所有服務項目
+          </button>
+        </div>
+
+      </div>
+
+      <!-- 右側固定結算看板 -->
+      <aside class="right-sidebar">
+        <div class="summary-card">
+          
+          <div class="summary-card-header">
+            <div class="summary-title-group">
+              <div class="summary-title serif">
+                額度結算明細
+              </div>
+              <div id="loadedCaseIndicator" class="loaded-case-pill hidden">
+                <span class="indicator-dot"></span>
+                <span id="loadedCaseNameText">未命名個案</span>
+              </div>
+            </div>
+            <div class="summary-header-btns">
+              <button type="button" class="btn-save-case" id="btnOpenSaveCaseModal" title="儲存當前個案試算紀錄">儲存個案</button>
+              <button type="button" class="btn-clear-all" id="clearCalcBtn">清空</button>
+            </div>
+          </div>
+
+          <div class="summary-card-body">
+            
+            <!-- 補助剩餘額度主看盤 -->
+            <div class="hero-balance-box" id="heroBalanceCard">
+              <div class="hero-balance-top">
+                <span class="hero-label" id="heroLabelTitle">補助剩餘額度</span>
+                <span class="hero-amount num" id="remainAmt">$10,020</span>
+              </div>
+              <div class="hero-progress-wrap">
+                <div class="hero-progress-bar" id="heroProgressBar" style="width: 0%;"></div>
+              </div>
+              <div class="hero-balance-sub" id="heroBalanceSub">
+                <span>已用額度：<b id="usagePercentText" class="num">0%</b></span>
+              </div>
+            </div>
+
+            <!-- 條列金額 -->
+            <div class="stat-line-group">
+              <div class="stat-line">
+                <span class="lbl">本月給付額度</span>
+                <span class="val num" id="sidebarQuotaVal">$10,020</span>
+              </div>
+              <div class="stat-line">
+                <span class="lbl">本月核定額度</span>
+                <span class="val num" id="usedAmt">$0</span>
+              </div>
+              <div class="stat-line">
+                <span class="lbl">政府補助金額</span>
+                <span class="val num" id="govtSubsidyAmt" style="color:var(--pine-primary);">$0</span>
+              </div>
+              <div class="stat-line" id="overCostRow" style="display:none;">
+                <span class="lbl" style="color:var(--alert);font-weight:700;">超出額度 (100%自費)</span>
+                <span class="val num" id="overCostAmt" style="color:var(--alert);">$0</span>
+              </div>
+            </div>
+
+            <!-- 預估民眾應自付 (暖黃高亮方塊) -->
+            <div class="copay-highlight-card">
+              <div class="copay-left">
+                <span class="copay-title serif">預估民眾應自付</span>
+                <span class="copay-badge num" id="copayRateBadge">16%</span>
+              </div>
+              <div class="copay-amount num" id="copayAmt">$0</div>
+            </div>
+
+            <!-- 已選項目清單 -->
+            <div class="selected-summary-box">
+              <div class="selected-summary-head">
+                <span>已選項目清單</span>
+                <span id="selectedBadgeCount" class="num">0 項</span>
+              </div>
+              <div class="selected-items-scroll" id="selectedItemsScroll">
+                <div class="selected-empty-text">尚未選擇任何服務項目</div>
+              </div>
+            </div>
+
+            <!-- 免責聲明與注意事項警語 -->
+            <div class="disclaimer-box">
+              <div class="disclaimer-title">免責聲明與注意事項</div>
+              <div class="disclaimer-text">
+                本工具試算結果僅供照顧規劃與費用預估參考，不具任何法律效力。實際核定額度、給付項目及民眾自付金額，概以主管機關、長照管理中心及特約服務單位最終審核與實際核銷為準，本試算系統及開發者不負任何法律或財務責任。
+              </div>
+            </div>
+
+          </div>
+
+        </div>
+      </aside>
+
+    </main>
+
+    <!-- 3.2 個案紀錄庫檢視 (Cases View) -->
+    <main id="casesView" class="cases-layout hidden">
+      <div class="cases-container">
+        
+        <div class="cases-header-card">
+          <div class="cases-header-left">
+            <div class="cases-main-title serif">個案試算紀錄庫</div>
+            <div class="cases-sub-title">已儲存 <span id="casesTotalCountText" class="num font-bold" style="font-weight:800;color:var(--pine-dark);">0</span> 筆個案紀錄，隨時點擊「還原此試算」即可完整載入個案當下的等級、身分與全部勾選項目。</div>
+          </div>
+          <div class="cases-header-right">
+            <div class="search-input-wrap cases-search-wrap">
+              <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="11" cy="11" r="8"></circle>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+              </svg>
+              <input type="text" id="casesSearchInput" class="search-input" placeholder="搜尋個案姓名或備註...">
+            </div>
+            <button type="button" class="btn-new-calc" id="btnNewCalcFromCases">
+              ＋ 建立新個案試算
+            </button>
+          </div>
+        </div>
+
+        <!-- 個案卡片網格 -->
+        <div id="casesListGrid" class="cases-grid"></div>
+
+        <!-- 查無紀錄空狀態 -->
+        <div id="casesEmptyState" class="empty-state-box hidden">
+          <div class="empty-title">尚無儲存的個案紀錄</div>
+          <div class="empty-sub">在「額度試算」頁面勾選所需服務後，點擊右上方「儲存個案」即可將個案資料存於此處。</div>
+          <button type="button" class="btn-show-all-items" id="btnGoToCalcEmpty">
+            前往額度試算
+          </button>
+        </div>
+
+      </div>
+    </main>
+
+    <!-- 3.2 費率與代碼管理檢視 -->
+    <main id="settingsView" class="settings-layout hidden">
+      
+      <div class="settings-left-col">
+        <!-- 新增自訂服務項目卡片 -->
+        <div class="settings-card">
+          <div class="settings-card-title serif">
+            新增自訂服務項目
+          </div>
+          <div class="form-group">
+            <label for="newCode">項目代碼</label>
+            <input type="text" id="newCode" placeholder="例如：EA01, BA25" maxlength="12">
+          </div>
+          <div class="form-group">
+            <label for="newName">項目名稱</label>
+            <input type="text" id="newName" placeholder="例如：夜間巡視照護">
+          </div>
+          <div class="form-group">
+            <label for="newPrice">單價 (元)</label>
+            <input type="number" id="newPrice" placeholder="0" min="0" step="1">
+          </div>
+          <div class="form-group">
+            <label for="newCategorySelect">所屬分類</label>
+            <select id="newCategorySelect"></select>
+          </div>
+          <button type="button" class="btn-primary" id="addItemBtn">確認新增項目</button>
+        </div>
+
+        <!-- 新增自訂分類卡片 (無 Emoji 欄位) -->
+        <div class="settings-card">
+          <div class="settings-card-title serif">
+            新增自訂分類
+          </div>
+          <div class="form-group">
+            <label for="newCatId">分類代碼 (英數大寫)</label>
+            <input type="text" id="newCatId" placeholder="例如：EA, DA, CUSTOM" maxlength="8">
+          </div>
+          <div class="form-group">
+            <label for="newCatLabel">分類名稱</label>
+            <input type="text" id="newCatLabel" placeholder="例如：輔具與環境改善服務">
+          </div>
+          <button type="button" class="btn-primary" id="addCategoryBtn">建立新分類</button>
+
+          <div style="margin-top: 6px;">
+            <label style="font-size:12px;font-weight:700;color:var(--text-muted);">現有自訂分類：</label>
+            <div id="customCatList" class="cat-custom-chips-list">
+              <span style="font-size:12px;color:var(--text-light);">尚未新增自訂分類</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 右側管理清單 -->
+      <div class="settings-card settings-card-right">
+        <div class="settings-card-title serif">
+          項目列表 (點擊展開/收合，修改立即生效)
+        </div>
+        <div id="settingsList"></div>
+      </div>
+
+    </main>
+
+  </div>
+
+  <!-- 確認模態視窗 -->
+  <div class="modal-veil hidden" id="modalVeil">
+    <div class="modal-card">
+      <h3 id="modalTitle">確認操作</h3>
+      <p id="modalBody">確定要執行此操作嗎？</p>
+      <div class="modal-btns">
+        <button class="cancel" id="modalCancel">取消</button>
+        <button class="confirm" id="modalConfirm">確認</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 儲存個案模態視窗 -->
+  <div class="modal-veil hidden" id="saveCaseModal">
+    <div class="modal-card" style="max-width: 460px;">
+      <h3 style="margin-bottom:4px;">儲存個案試算紀錄</h3>
+      <p style="margin-bottom:14px;font-size:13px;">將目前的失能等級、福利身分與勾選之所有服務項目儲存至個案紀錄庫，日後可一鍵完整還原。</p>
+      
+      <div class="form-group" style="margin-bottom: 12px;">
+        <label for="caseClientNameInput">個案姓名 / 代號 <span style="color:var(--alert);">*</span></label>
+        <input type="text" id="caseClientNameInput" placeholder="例如：林阿嬤、王先生、個案A" maxlength="30">
+      </div>
+
+      <div class="form-group" style="margin-bottom: 14px;">
+        <label for="caseNoteInput">備註說明 (選填)</label>
+        <input type="text" id="caseNoteInput" placeholder="例如：每週日照3天+家務協助、評估復能中" maxlength="60">
+      </div>
+
+      <div style="background:#F6F9F4;border:1px solid var(--border-color);border-radius:8px;padding:10px 14px;margin-bottom:18px;font-size:12.5px;">
+        <div style="font-weight:700;color:var(--pine-dark);margin-bottom:6px;">目前試算條件快照：</div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:4px 10px;color:var(--text-muted);">
+          <div>失能等級：<b id="saveModalCms" style="color:var(--text-main);">第 2 級</b></div>
+          <div>福利身分：<b id="saveModalIdentity" style="color:var(--text-main);">一般戶 (16%)</b></div>
+          <div>C 碼模式：<b id="saveModalCMode" style="color:var(--text-main);">實務單月拆堂</b></div>
+          <div>外籍看護：<b id="saveModalFw" style="color:var(--text-main);">無</b></div>
+          <div>已選項目：<b id="saveModalItemsCount" style="color:var(--text-main);">0 項</b></div>
+          <div>核定額度：<b id="saveModalUsed" style="color:var(--pine-primary);">$0</b></div>
+          <div>預估自付：<b id="saveModalCopay" style="color:var(--gold-dark);">$0</b></div>
+        </div>
+      </div>
+
+      <div class="modal-btns">
+        <button type="button" class="cancel" id="cancelSaveCaseBtn">取消</button>
+        <button type="button" class="confirm pine" id="confirmSaveCaseBtn">確認儲存</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast 訊息 -->
+  <div class="toast" id="toast"></div>
+
+<script>
+(function(){
+  "use strict";
+
+  /* ---------------- 官方長照 2.0 / 3.0 標準資料 ---------------- */
+  var CMS_LEVELS = {
+    "2": 10020,
+    "3": 15480,
+    "4": 18580,
+    "5": 24100,
+    "6": 28070,
+    "7": 32090,
+    "8": 36180
+  };
+
+  var IDENTITIES = {
+    NORMAL: { label: "一般戶", rate: 0.16, badge: "16%" },
+    MID_LOW: { label: "中低收入", rate: 0.05, badge: "5%" },
+    LOW: { label: "低收入戶", rate: 0.00, badge: "0%" }
+  };
+
+  /* 預設標準分類 (無 Emoji) */
+  var DEFAULT_CATEGORIES = [
+    { id: "BA", label: "BA 居家服務", isDefault: true },
+    { id: "BB", label: "BB 日間照顧", isDefault: true },
+    { id: "BC", label: "BC 家庭托顧", isDefault: true },
+    { id: "CA", label: "CA~CD 專業服務", isDefault: true }
+  ];
+
+  var DAYCARE_LEVELS = {
+    "2": { full: 675,  half: 340 },
+    "3": { full: 840,  half: 420 },
+    "4": { full: 920,  half: 460 },
+    "5": { full: 1045, half: 525 },
+    "6": { full: 1130, half: 565 },
+    "7": { full: 1210, half: 605 },
+    "8": { full: 1285, half: 645 }
+  };
+  var FOSTER_LEVELS = {
+    "2": { full: 625, half: 315 },
+    "3": { full: 760, half: 380 },
+    "4": { full: 785, half: 395 },
+    "5": { full: 880, half: 440 },
+    "6": { full: 960, half: 480 },
+    "7": { full: 980, half: 490 },
+    "8": { full: 1040, half: 520 }
+  };
+
+  /* 最新官方標準項目庫 (BD併入BB與BC，C碼全系列整合) */
+  var DEFAULT_ITEMS = [
+    /* BA 居家服務 (27項) */
+    {itemId:"BA01", code:"BA01", name:"基本身體清潔", unitPrice:260, isCustom:false, category:"BA"},
+    {itemId:"BA02", code:"BA02", name:"基本日常照顧", unitPrice:195, isCustom:false, category:"BA"},
+    {itemId:"BA03", code:"BA03", name:"測量生命徵象", unitPrice:35, isCustom:false, category:"BA"},
+    {itemId:"BA04", code:"BA04", name:"協助進食或管灌餵食", unitPrice:130, isCustom:false, category:"BA"},
+    {itemId:"BA05", code:"BA05", name:"餐食照顧", unitPrice:310, isCustom:false, category:"BA"},
+    {itemId:"BA07", code:"BA07", name:"協助沐浴及洗頭", unitPrice:325, isCustom:false, category:"BA"},
+    {itemId:"BA08", code:"BA08", name:"足部照護", unitPrice:500, isCustom:false, category:"BA"},
+    {itemId:"BA09", code:"BA09", name:"到宅沐浴車服務－第一型", unitPrice:2200, isCustom:false, category:"BA"},
+    {itemId:"BA09a", code:"BA09a", name:"到宅沐浴車服務－第二型", unitPrice:2500, isCustom:false, category:"BA"},
+    {itemId:"BA10", code:"BA10", name:"翻身拍背", unitPrice:155, isCustom:false, category:"BA"},
+    {itemId:"BA11", code:"BA11", name:"肢體關節活動", unitPrice:195, isCustom:false, category:"BA"},
+    {itemId:"BA12", code:"BA12", name:"協助上(下)樓梯", unitPrice:130, isCustom:false, category:"BA"},
+    {itemId:"BA13", code:"BA13", name:"陪同外出", unitPrice:195, isCustom:false, category:"BA"},
+    {itemId:"BA14", code:"BA14", name:"陪同就醫", unitPrice:685, isCustom:false, category:"BA"},
+    {itemId:"BA15_1", code:"BA15-1", name:"家務協助－獨居或專用區域", unitPrice:195, isCustom:false, category:"BA", quotaRatio:1.0, selfPayRatio:0.0},
+    {itemId:"BA15_2", code:"BA15-2", name:"家務協助－非獨居共用區域 (50%自費+50%額度)", unitPrice:195, isCustom:false, category:"BA", quotaRatio:0.5, selfPayRatio:0.5},
+    {itemId:"BA16_1", code:"BA16-1", name:"代購或代領或代送服務－獨居或專用", unitPrice:130, isCustom:false, category:"BA", quotaRatio:1.0, selfPayRatio:0.0},
+    {itemId:"BA16_2", code:"BA16-2", name:"代購或代領或代送服務－非獨居共用 (50%自費+50%額度)", unitPrice:130, isCustom:false, category:"BA", quotaRatio:0.5, selfPayRatio:0.5},
+    {itemId:"BA17a", code:"BA17a", name:"人工氣道管內分泌物抽吸", unitPrice:75, isCustom:false, category:"BA"},
+    {itemId:"BA17b", code:"BA17b", name:"口腔內分泌物抽吸", unitPrice:65, isCustom:false, category:"BA"},
+    {itemId:"BA17c", code:"BA17c", name:"尿管及鼻胃管之清潔與固定", unitPrice:50, isCustom:false, category:"BA"},
+    {itemId:"BA17d1", code:"BA17d1", name:"血糖機驗血糖", unitPrice:50, isCustom:false, category:"BA"},
+    {itemId:"BA17d2", code:"BA17d2", name:"甘油球通便", unitPrice:50, isCustom:false, category:"BA"},
+    {itemId:"BA17e", code:"BA17e", name:"依指示置入藥盒", unitPrice:50, isCustom:false, category:"BA"},
+    {itemId:"BA18", code:"BA18", name:"安全看視", unitPrice:200, isCustom:false, category:"BA"},
+    {itemId:"BA20", code:"BA20", name:"陪伴服務", unitPrice:175, isCustom:false, category:"BA"},
+    {itemId:"BA22", code:"BA22", name:"巡視服務", unitPrice:130, isCustom:false, category:"BA"},
+    {itemId:"BA23", code:"BA23", name:"協助洗頭", unitPrice:200, isCustom:false, category:"BA"},
+    {itemId:"BA24", code:"BA24", name:"協助排泄", unitPrice:220, isCustom:false, category:"BA"},
+
+    /* BB 日間照顧 (含BD社區服務，共5項) */
+    {itemId:"BB_FULL", code:"BB", name:"日間照顧－全天 (依等級)", unitPrice:0, isCustom:false, category:"BB", dynamic:"daycare", priceKey:"full", noWeekly:false},
+    {itemId:"BB_HALF", code:"BB", name:"日間照顧－半天 (依等級)", unitPrice:0, isCustom:false, category:"BB", dynamic:"daycare", priceKey:"half", noWeekly:false},
+    {itemId:"BB_BD01", code:"BD01", name:"社區式協助沐浴", unitPrice:200, isCustom:false, category:"BB"},
+    {itemId:"BB_BD02", code:"BD02", name:"社區式晚餐", unitPrice:150, isCustom:false, category:"BB"},
+    {itemId:"BB_BD03", code:"BD03", name:"社區式服務交通接送", unitPrice:115, isCustom:false, category:"BB"},
+    
+    /* BC 家庭托顧 (含BD社區服務，共5項) */
+    {itemId:"BC_FULL", code:"BC", name:"家庭托顧－全天 (依等級)", unitPrice:0, isCustom:false, category:"BC", dynamic:"foster", priceKey:"full", noWeekly:false},
+    {itemId:"BC_HALF", code:"BC", name:"家庭托顧－半天 (依等級)", unitPrice:0, isCustom:false, category:"BC", dynamic:"foster", priceKey:"half", noWeekly:false},
+    {itemId:"BC_BD01", code:"BD01", name:"社區式協助沐浴", unitPrice:200, isCustom:false, category:"BC"},
+    {itemId:"BC_BD02", code:"BD02", name:"社區式晚餐", unitPrice:150, isCustom:false, category:"BC"},
+    {itemId:"BC_BD03", code:"BD03", name:"社區式服務交通接送", unitPrice:115, isCustom:false, category:"BC"},
+
+    /* CA~CD 專業服務 (全部C碼放一起，共8項) */
+    {itemId:"CA07", code:"CA07", name:"IADLs 復能、ADLs 復能照護", unitPrice:4500, sessionPrice:1500, totalSessions:3, isCustom:false, category:"CA", isCCode:true, noWeekly:true},
+    {itemId:"CA08", code:"CA08", name:"個別化服務計畫 (ISP) 擬定與執行", unitPrice:6000, sessionPrice:1500, totalSessions:4, isCustom:false, category:"CA", isCCode:true, noWeekly:true},
+    {itemId:"CB01a", code:"CB01a", name:"營養照護", unitPrice:4500, sessionPrice:1500, totalSessions:3, isCustom:false, category:"CA", isCCode:true, noWeekly:true},
+    {itemId:"CB02", code:"CB02", name:"進食與吞嚥照護", unitPrice:9000, sessionPrice:1500, totalSessions:6, isCustom:false, category:"CA", isCCode:true, noWeekly:true},
+    {itemId:"CB03", code:"CB03", name:"困擾行為照護", unitPrice:4500, sessionPrice:1500, totalSessions:3, isCustom:false, category:"CA", isCCode:true, noWeekly:true},
+    {itemId:"CB04", code:"CB04", name:"臥床或長期活動受限照護", unitPrice:9000, sessionPrice:1500, totalSessions:6, isCustom:false, category:"CA", isCCode:true, noWeekly:true},
+    {itemId:"CC01", code:"CC01", name:"居家環境安全或無障礙空間規劃", unitPrice:1000, sessionPrice:1000, totalSessions:1, isCustom:false, category:"CA", isCCode:true, noWeekly:true},
+    {itemId:"CD02", code:"CD02", name:"居家護理指導與諮詢", unitPrice:6000, sessionPrice:1500, totalSessions:4, isCustom:false, category:"CA", isCCode:true, noWeekly:true}
+  ];
+
+  var WEEK_CHIPS = [1, 3, 5, 7];
+  var FOREIGN_WORKER_RATE = 0.30;
+
+  var customCategories = [];
+  var itemLibrary = [];
+  var savedCases = [];
+  var currentLoadedCase = null;
+  var appState = {
+    cmsLevel: "2",
+    identityType: "NORMAL",
+    foreignWorker: false,
+    cCodeMode: "SPLIT", // "SPLIT" (實務單月拆堂) 或 "FULL" (衛福部整包登錄)
+    quantities: {},
+    activeCategory: "ALL",
+    searchTerm: "",
+    onlyChecked: false,
+    collapsedGroups: {}
+  };
+
+  var saveTimer = null;
+  var casesSaveTimer = null;
+
+  /* ---------------- DOM 元素參照 ---------------- */
+  var els = {
+    cmsSelect: document.getElementById("cmsSelect"),
+    identityGroup: document.getElementById("identityGroup"),
+    fwToggleWrap: document.getElementById("fwToggleWrap"),
+    cCodeModeGroup: document.getElementById("cCodeModeGroup"),
+    quotaHint: document.getElementById("quotaHint"),
+    catTabs: document.getElementById("catTabs"),
+    searchInput: document.getElementById("searchInput"),
+    onlyCheckedBox: document.getElementById("onlyCheckedBox"),
+    checkedCountSpan: document.getElementById("checkedCountSpan"),
+    filterTotalCountText: document.getElementById("filterTotalCountText"),
+    itemList: document.getElementById("itemList"),
+    emptyStateBox: document.getElementById("emptyStateBox"),
+    btnShowAllItems: document.getElementById("btnShowAllItems"),
+    remainAmt: document.getElementById("remainAmt"),
+    sidebarQuotaVal: document.getElementById("sidebarQuotaVal"),
+    usedAmt: document.getElementById("usedAmt"),
+    copayAmt: document.getElementById("copayAmt"),
+    copayRateBadge: document.getElementById("copayRateBadge"),
+    usagePercentText: document.getElementById("usagePercentText"),
+    heroBalanceCard: document.getElementById("heroBalanceCard"),
+    heroLabelTitle: document.getElementById("heroLabelTitle"),
+    heroBalanceSub: document.getElementById("heroBalanceSub"),
+    heroProgressBar: document.getElementById("heroProgressBar"),
+    govtSubsidyAmt: document.getElementById("govtSubsidyAmt"),
+    overCostRow: document.getElementById("overCostRow"),
+    overCostAmt: document.getElementById("overCostAmt"),
+    selectedBadgeCount: document.getElementById("selectedBadgeCount"),
+    selectedItemsScroll: document.getElementById("selectedItemsScroll"),
+    settingsList: document.getElementById("settingsList"),
+    newCategorySelect: document.getElementById("newCategorySelect"),
+    newCode: document.getElementById("newCode"),
+    newName: document.getElementById("newName"),
+    newPrice: document.getElementById("newPrice"),
+    newCatId: document.getElementById("newCatId"),
+    newCatLabel: document.getElementById("newCatLabel"),
+    customCatList: document.getElementById("customCatList"),
+    
+    /* 個案紀錄相關元件 */
+    casesNavBtn: document.getElementById("casesNavBtn"),
+    casesCountBadge: document.getElementById("casesCountBadge"),
+    loadedCaseIndicator: document.getElementById("loadedCaseIndicator"),
+    loadedCaseNameText: document.getElementById("loadedCaseNameText"),
+    btnOpenSaveCaseModal: document.getElementById("btnOpenSaveCaseModal"),
+    saveCaseModal: document.getElementById("saveCaseModal"),
+    caseClientNameInput: document.getElementById("caseClientNameInput"),
+    caseNoteInput: document.getElementById("caseNoteInput"),
+    saveModalCms: document.getElementById("saveModalCms"),
+    saveModalIdentity: document.getElementById("saveModalIdentity"),
+    saveModalCMode: document.getElementById("saveModalCMode"),
+    saveModalFw: document.getElementById("saveModalFw"),
+    saveModalItemsCount: document.getElementById("saveModalItemsCount"),
+    saveModalUsed: document.getElementById("saveModalUsed"),
+    saveModalCopay: document.getElementById("saveModalCopay"),
+    cancelSaveCaseBtn: document.getElementById("cancelSaveCaseBtn"),
+    confirmSaveCaseBtn: document.getElementById("confirmSaveCaseBtn"),
+    casesTotalCountText: document.getElementById("casesTotalCountText"),
+    casesSearchInput: document.getElementById("casesSearchInput"),
+    btnNewCalcFromCases: document.getElementById("btnNewCalcFromCases"),
+    casesListGrid: document.getElementById("casesListGrid"),
+    casesEmptyState: document.getElementById("casesEmptyState"),
+    btnGoToCalcEmpty: document.getElementById("btnGoToCalcEmpty")
+  };
+
+  function fmt(n) { return Math.round(n || 0).toLocaleString("zh-Hant-TW"); }
+  function clampInt(v) { var n = parseInt(v, 10); return (isNaN(n) || n < 0) ? 0 : n; }
+  function weekToMonth(n) { return Math.round(n * 4.33); }
+
+  function getAllCategories() {
+    return [{ id: "ALL", label: "全部項目" }].concat(DEFAULT_CATEGORIES).concat(customCategories);
+  }
+
+  function getCategoryById(catId) {
+    return getAllCategories().find(function(c){ return c.id === catId; });
+  }
+
+  function getItemPrice(item) {
+    if (item.dynamic === "daycare") {
+      var d = DAYCARE_LEVELS[appState.cmsLevel];
+      return d ? d[item.priceKey] : 0;
+    }
+    if (item.dynamic === "foster") {
+      var f = FOSTER_LEVELS[appState.cmsLevel];
+      return f ? f[item.priceKey] : 0;
+    }
+    if (item.isCCode || (item.category === "CA" && typeof item.sessionPrice === "number")) {
+      if (appState.cCodeMode === "SPLIT") {
+        return (typeof item.sessionPrice === "number") ? item.sessionPrice : 1500;
+      } else {
+        return item.unitPrice;
+      }
+    }
+    return item.unitPrice;
+  }
+
+  function cloneItem(i) { return Object.assign({}, i); }
+
+  /* ---------------- 儲存與讀取 (v7: 包含個案紀錄庫) ---------------- */
+  function loadAll() {
+    var rawLib = null;
+    var rawState = null;
+    var rawCats = null;
+    var rawCases = null;
+
+    if (window.storage && typeof window.storage.get === "function") {
+      Promise.all([
+        window.storage.get("item-library-v7").catch(function(){ return null; }),
+        window.storage.get("calc-state-v7").catch(function(){ return null; }),
+        window.storage.get("custom-cats-v7").catch(function(){ return null; }),
+        window.storage.get("case-records-v1").catch(function(){ return null; })
+      ]).then(function(res){
+        if (res[0] && res[0].value) rawLib = res[0].value;
+        if (res[1] && res[1].value) rawState = res[1].value;
+        if (res[2] && res[2].value) rawCats = res[2].value;
+        if (res[3] && res[3].value) rawCases = res[3].value;
+        initData(rawLib, rawState, rawCats, rawCases);
+      }).catch(function(){ initData(null, null, null, null); });
+    } else {
+      try {
+        rawLib = localStorage.getItem("ltc_item_library_v7");
+        rawState = localStorage.getItem("ltc_calc_state_v7");
+        rawCats = localStorage.getItem("ltc_custom_cats_v7");
+        rawCases = localStorage.getItem("ltc_cases_v1");
+      } catch(e){}
+      initData(rawLib, rawState, rawCats, rawCases);
+    }
+  }
+
+  function initData(libStr, stateStr, catStr, casesStr) {
+    try {
+      customCategories = (catStr && JSON.parse(catStr)) || [];
+    } catch(e) {
+      customCategories = [];
+    }
+
+    try {
+      savedCases = (casesStr && JSON.parse(casesStr)) || [];
+      if (!Array.isArray(savedCases)) savedCases = [];
+      savedCases = savedCases.filter(function(c){ return c && typeof c === "object" && c.clientName; });
+    } catch(e) {
+      savedCases = [];
+    }
+
+    var loadedItems = [];
+    try {
+      loadedItems = (libStr && JSON.parse(libStr)) || [];
+    } catch(e) {
+      loadedItems = [];
+    }
+
+    var savedMap = {};
+    var customItems = [];
+    loadedItems.forEach(function(it){
+      if (it.category === "GA" || (it.itemId && it.itemId.indexOf("GA") === 0)) {
+        return;
+      }
+      if (it.isCustom) {
+        customItems.push(it);
+      } else {
+        savedMap[it.itemId] = it;
+      }
+    });
+
+    itemLibrary = DEFAULT_ITEMS.map(function(defItem) {
+      var saved = savedMap[defItem.itemId];
+      if (saved) {
+        return Object.assign({}, defItem, {
+          name: saved.name || defItem.name,
+          unitPrice: (typeof saved.unitPrice === "number") ? saved.unitPrice : defItem.unitPrice,
+          sessionPrice: defItem.sessionPrice,
+          totalSessions: defItem.totalSessions,
+          isCCode: defItem.isCCode,
+          quotaRatio: defItem.quotaRatio,
+          selfPayRatio: defItem.selfPayRatio
+        });
+      }
+      return cloneItem(defItem);
+    }).concat(customItems);
+
+    itemLibrary.forEach(function(item) {
+      if (["CB", "CC", "CD"].indexOf(item.category) > -1) item.category = "CA";
+      else if (item.category === "BD") item.category = "BB";
+      if (!getCategoryById(item.category)) item.category = "BA";
+    });
+
+    try {
+      var st = stateStr && JSON.parse(stateStr);
+      if (st) {
+        if (st.activeCategory === "GA") st.activeCategory = "ALL";
+        if (st.quantities && st.quantities["BA16"]) {
+          if (!st.quantities["BA16_1"]) {
+            st.quantities["BA16_1"] = st.quantities["BA16"];
+          }
+          delete st.quantities["BA16"];
+        }
+        appState = Object.assign(appState, st);
+      }
+    } catch(e) {}
+
+    finishBoot();
+  }
+
+  function persist() {
+    clearTimeout(saveTimer);
+    saveTimer = setTimeout(function(){
+      var libStr = JSON.stringify(itemLibrary);
+      var stateStr = JSON.stringify(appState);
+      var catStr = JSON.stringify(customCategories);
+
+      if (window.storage && typeof window.storage.set === "function") {
+        window.storage.set("item-library-v7", libStr).catch(function(){});
+        window.storage.set("calc-state-v7", stateStr).catch(function(){});
+        window.storage.set("custom-cats-v7", catStr).catch(function(){});
+      }
+      try {
+        localStorage.setItem("ltc_item_library_v7", libStr);
+        localStorage.setItem("ltc_calc_state_v7", stateStr);
+        localStorage.setItem("ltc_custom_cats_v7", catStr);
+      } catch(e){}
+    }, 200);
+  }
+
+  function persistCases() {
+    clearTimeout(casesSaveTimer);
+    try {
+      var str = JSON.stringify(savedCases);
+      localStorage.setItem("ltc_cases_v1", str);
+    } catch(e){}
+    casesSaveTimer = setTimeout(function(){
+      try {
+        var str = JSON.stringify(savedCases);
+        if (window.storage && typeof window.storage.set === "function") {
+          window.storage.set("case-records-v1", str).catch(function(){});
+        }
+      } catch(e){}
+    }, 50);
+  }
+
+  function finishBoot() {
+    updateTopControls();
+    updateLoadedCaseIndicator();
+    updateNewCategoryOptions();
+    renderCustomCategoryChips();
+    renderCatTabs();
+    renderAll();
+    renderCasesList();
+  }
+
+  /* ---------------- 頂部與次頂部控制項 ---------------- */
+  function updateTopControls() {
+    els.cmsSelect.value = appState.cmsLevel;
+    
+    Array.prototype.forEach.call(els.identityGroup.querySelectorAll(".seg-btn"), function(btn){
+      btn.classList.toggle("active", btn.getAttribute("data-id") === appState.identityType);
+    });
+
+    els.fwToggleWrap.classList.toggle("active", !!appState.foreignWorker);
+
+    if (els.cCodeModeGroup) {
+      Array.prototype.forEach.call(els.cCodeModeGroup.querySelectorAll(".seg-btn"), function(btn){
+        btn.classList.toggle("active", btn.getAttribute("data-cmode") === appState.cCodeMode);
+      });
+    }
+  }
+
+  els.cmsSelect.addEventListener("change", function(e) {
+    appState.cmsLevel = e.target.value;
+    persist();
+    renderItemList();
+    renderSettingsList();
+    renderSummary();
+  });
+
+  els.identityGroup.addEventListener("click", function(e) {
+    var btn = e.target.closest(".seg-btn");
+    if (!btn) return;
+    appState.identityType = btn.getAttribute("data-id");
+    updateTopControls();
+    persist();
+    renderSummary();
+  });
+
+  els.fwToggleWrap.addEventListener("click", function() {
+    appState.foreignWorker = !appState.foreignWorker;
+    updateTopControls();
+    persist();
+    renderSummary();
+  });
+
+  if (els.cCodeModeGroup) {
+    els.cCodeModeGroup.addEventListener("click", function(e) {
+      var btn = e.target.closest(".seg-btn");
+      if (!btn) return;
+      var mode = btn.getAttribute("data-cmode");
+      if (mode && mode !== appState.cCodeMode) {
+        appState.cCodeMode = mode;
+        updateTopControls();
+        persist();
+        renderItemList();
+        renderSummary();
+        showToast(mode === "SPLIT" ? "已切換為「實務單月拆堂模式」" : "已切換為「衛福部整包登錄模式」");
+      }
+    });
+  }
+
+  function updateNewCategoryOptions() {
+    var avail = DEFAULT_CATEGORIES.concat(customCategories);
+    els.newCategorySelect.innerHTML = avail.map(function(c) {
+      return '<option value="' + c.id + '">' + c.label + '</option>';
+    }).join("");
+  }
+
+  function renderCustomCategoryChips() {
+    if (customCategories.length === 0) {
+      els.customCatList.innerHTML = '<span style="font-size:12px;color:var(--text-light);">尚未新增自訂分類</span>';
+      return;
+    }
+
+    els.customCatList.innerHTML = customCategories.map(function(cat) {
+      return (
+        '<span class="cat-custom-chip">' +
+          '<span>' + escapeHtml(cat.label) + ' (' + cat.id + ')</span>' +
+          '<button type="button" class="btn-remove-selected-item del-cat-btn" data-cat="' + cat.id + '" title="刪除此分類">✕</button>' +
+        '</span>'
+      );
+    }).join("");
+  }
+
+  /* ---------------- 導航頁籤切換 ---------------- */
+  function switchView(targetViewId) {
+    document.querySelectorAll(".nav-tab-btn").forEach(function(b){
+      b.classList.toggle("active", b.getAttribute("data-view") === targetViewId);
+    });
+
+    document.getElementById("calcView").classList.toggle("hidden", targetViewId !== "calcView");
+    document.getElementById("casesView").classList.toggle("hidden", targetViewId !== "casesView");
+    document.getElementById("settingsView").classList.toggle("hidden", targetViewId !== "settingsView");
+
+    if (targetViewId === "casesView") {
+      renderCasesList();
+    }
+  }
+
+  document.querySelectorAll(".nav-tab-btn").forEach(function(btn) {
+    btn.addEventListener("click", function() {
+      var targetViewId = btn.getAttribute("data-view");
+      switchView(targetViewId);
+    });
+  });
+
+  /* ---------------- 分類頁籤渲染 ---------------- */
+  function renderCatTabs() {
+    var allCats = getAllCategories();
+    els.catTabs.innerHTML = allCats.map(function(cat) {
+      var isActive = (cat.id === appState.activeCategory);
+      var activeCount = 0;
+      if (cat.id === "ALL") {
+        activeCount = itemLibrary.filter(function(i){ return clampInt(appState.quantities[i.itemId]) > 0; }).length;
+      } else {
+        activeCount = itemLibrary.filter(function(i){ return i.category === cat.id && clampInt(appState.quantities[i.itemId]) > 0; }).length;
+      }
+
+      return (
+        '<button type="button" class="cat-pill-btn' + (isActive ? ' active' : '') + '" data-cat="' + cat.id + '">' +
+          '<span>' + cat.label + '</span>' +
+          '<span class="badge-pill">' + activeCount + '</span>' +
+        '</button>'
+      );
+    }).join("");
+  }
+
+  els.catTabs.addEventListener("click", function(e) {
+    var btn = e.target.closest("button[data-cat]");
+    if (!btn) return;
+    appState.activeCategory = btn.getAttribute("data-cat");
+    persist();
+    renderCatTabs();
+    renderItemList();
+  });
+
+  /* 搜尋與篩選勾選項目 */
+  els.searchInput.addEventListener("input", function(e) {
+    appState.searchTerm = e.target.value.trim().toLowerCase();
+    renderItemList();
+  });
+
+  els.onlyCheckedBox.addEventListener("change", function(e) {
+    appState.onlyChecked = e.target.checked;
+    renderItemList();
+  });
+
+  els.btnShowAllItems.addEventListener("click", function() {
+    appState.activeCategory = "ALL";
+    appState.searchTerm = "";
+    appState.onlyChecked = false;
+    els.searchInput.value = "";
+    els.onlyCheckedBox.checked = false;
+    persist();
+    renderCatTabs();
+    renderItemList();
+  });
+
+  /* ---------------- 試算項目卡片渲染 ---------------- */
+  function renderAll() {
+    renderCatTabs();
+    renderItemList();
+    renderSettingsList();
+    renderSummary();
+  }
+
+  function renderItemList() {
+    var items = itemLibrary.filter(function(item) {
+      if (appState.activeCategory !== "ALL" && item.category !== appState.activeCategory) {
+        return false;
+      }
+      var qty = clampInt(appState.quantities[item.itemId]);
+      if (appState.onlyChecked && qty <= 0) {
+        return false;
+      }
+      if (appState.searchTerm) {
+        var matchCode = (item.code || "").toLowerCase().indexOf(appState.searchTerm) > -1;
+        var matchName = (item.name || "").toLowerCase().indexOf(appState.searchTerm) > -1;
+        if (!matchCode && !matchName) return false;
+      }
+      return true;
+    });
+
+    var totalCheckedCount = itemLibrary.filter(function(i){ return clampInt(appState.quantities[i.itemId]) > 0; }).length;
+    els.checkedCountSpan.textContent = totalCheckedCount;
+    els.filterTotalCountText.textContent = "全部選取項目：共 " + totalCheckedCount + " 項子項目";
+
+    if (items.length === 0) {
+      els.itemList.classList.add("hidden");
+      els.emptyStateBox.classList.remove("hidden");
+      return;
+    }
+
+    els.itemList.classList.remove("hidden");
+    els.emptyStateBox.classList.add("hidden");
+
+    els.itemList.innerHTML = items.map(function(item) {
+      var qty = clampInt(appState.quantities[item.itemId]);
+      var price = getItemPrice(item);
+      var subtotal = qty * price;
+      var isSelected = qty > 0;
+      var isC = !!item.isCCode || (item.category === "CA");
+
+      var chips = "";
+      if (isC) {
+        if (appState.cCodeMode === "SPLIT") {
+          var tot = item.totalSessions || 1;
+          var chipList = [];
+          for (var s = 1; s <= tot; s++) {
+            var chipLabel = s + "次" + (s === tot && tot > 1 ? "(整包)" : "");
+            chipList.push({ target: s, label: chipLabel });
+          }
+          chips = chipList.map(function(cObj) {
+            var isCurrentChip = (qty === cObj.target);
+            return (
+              '<button type="button" class="chip-btn' + (isCurrentChip ? ' active-chip' : '') + '" data-item="' + item.itemId + '" data-days="' + cObj.target + '" title="' + (isCurrentChip ? '再次點擊可取消歸零' : '') + '">' +
+                cObj.label +
+              '</button>'
+            );
+          }).join("");
+        } else {
+          chips = [1, 2].map(function(n) {
+            var isCurrentChip = (qty === n);
+            return (
+              '<button type="button" class="chip-btn' + (isCurrentChip ? ' active-chip' : '') + '" data-item="' + item.itemId + '" data-days="' + n + '" title="' + (isCurrentChip ? '再次點擊可取消歸零' : '') + '">' +
+                n + '組' +
+              '</button>'
+            );
+          }).join("");
+        }
+      } else if (!item.noWeekly) {
+        chips = WEEK_CHIPS.map(function(n) {
+          var targetDays = weekToMonth(n);
+          var isCurrentChip = (qty === targetDays);
+          return (
+            '<button type="button" class="chip-btn' + (isCurrentChip ? ' active-chip' : '') + '" data-item="' + item.itemId + '" data-days="' + targetDays + '" title="' + (isCurrentChip ? '再次點擊可取消歸零' : '') + '">' +
+              n + '次/週' +
+            '</button>'
+          );
+        }).join("");
+      }
+
+      var priceLine = "";
+      if (item.dynamic) {
+        priceLine = '依CMS ' + appState.cmsLevel + ' 級';
+      } else if (item.selfPayRatio) {
+        priceLine = '$' + fmt(price) + ' (50%額度+50%自費)';
+      } else if (isC) {
+        if (appState.cCodeMode === "SPLIT") {
+          var sPrice = (typeof item.sessionPrice === "number") ? item.sessionPrice : 1500;
+          priceLine = '單堂 $' + fmt(sPrice) + ' <span style="font-size:11px;color:var(--text-light);font-weight:600;">(全套' + (item.totalSessions || 1) + '次$' + fmt(item.unitPrice) + ')</span>';
+        } else {
+          priceLine = '組合價 $' + fmt(item.unitPrice) + ' <span style="font-size:11px;color:var(--text-light);font-weight:600;">(全套' + (item.totalSessions || 1) + '次)</span>';
+        }
+      } else {
+        priceLine = '$' + fmt(price);
+      }
+
+      var footerLabel = "本項小計";
+      if (isSelected) {
+        if (isC) {
+          footerLabel = (appState.cCodeMode === "SPLIT") ? 
+            ('<span style="color:var(--pine-primary);font-weight:700;">本月排 ' + qty + ' 次</span>') : 
+            ('<span style="color:var(--pine-primary);font-weight:700;">選用 ' + qty + ' 組</span>');
+        } else {
+          footerLabel = '<span style="color:var(--pine-primary);font-weight:700;">已選用</span>';
+        }
+      }
+
+      return (
+        '<div class="item-card' + (isSelected ? ' selected' : '') + '" data-item-id="' + item.itemId + '">' +
+          '<div>' +
+            '<div class="card-header">' +
+              '<span class="card-code num">' + item.code + '</span>' +
+              (isSelected ? 
+                ('<button type="button" class="btn-unselect-item" data-unselect="' + item.itemId + '" title="取消選取此項目">✕ 取消選取</button>') : 
+                ('<span class="card-price num">' + priceLine + '</span>')
+              ) +
+            '</div>' +
+            '<div class="card-title">' + escapeHtml(item.name) + '</div>' +
+          '</div>' +
+          '<div>' +
+            '<div class="card-qty-row">' +
+              '<button type="button" class="qty-btn qty-minus" data-item="' + item.itemId + '">−</button>' +
+              '<input type="number" min="0" step="1" inputmode="numeric" class="qty-input num" data-item="' + item.itemId + '" value="' + qty + '">' +
+              '<button type="button" class="qty-btn qty-plus" data-item="' + item.itemId + '">＋</button>' +
+            '</div>' +
+            (chips ? '<div class="card-chips-row">' + chips + '</div>' : '') +
+            '<div class="card-footer">' +
+              '<span>' + footerLabel + '</span>' +
+              '<b class="num">$' + fmt(subtotal) + '</b>' +
+            '</div>' +
+          '</div>' +
+        '</div>'
+      );
+    }).join("");
+  }
+
+  /* ---------------- 結算看板與右側面板渲染 (超出額度 100% 全額自付，BA15-2 拆半) ---------------- */
+  function renderSummary() {
+    var baseQuota = CMS_LEVELS[appState.cmsLevel] || 0;
+    var quota = appState.foreignWorker ? Math.round(baseQuota * FOREIGN_WORKER_RATE) : baseQuota;
+    var identity = IDENTITIES[appState.identityType] || IDENTITIES.NORMAL;
+
+    var totalBilled = 0;
+    var totalQuotaClaimed = 0;
+    var totalDirectSelfPay = 0;
+    var selectedItems = [];
+
+    itemLibrary.forEach(function(item) {
+      var qty = clampInt(appState.quantities[item.itemId]);
+      if (qty > 0) {
+        var price = getItemPrice(item);
+        var sub = qty * price;
+        totalBilled += sub;
+
+        var quotaRatio = (typeof item.quotaRatio === "number") ? item.quotaRatio : 1.0;
+        var selfPayRatio = (typeof item.selfPayRatio === "number") ? item.selfPayRatio : 0.0;
+
+        var quotaPart = sub * quotaRatio;
+        var selfPayPart = sub * selfPayRatio;
+
+        totalQuotaClaimed += quotaPart;
+        totalDirectSelfPay += selfPayPart;
+
+        selectedItems.push({
+          item: item,
+          qty: qty,
+          subtotal: sub,
+          quotaPart: quotaPart,
+          selfPayPart: selfPayPart
+        });
+      }
+    });
+
+    // 額度內與超出額度拆解 (超出部分 100% 全額自費)
+    var withinQuota = Math.min(totalQuotaClaimed, quota);
+    var exceededQuota = Math.max(0, totalQuotaClaimed - quota);
+
+    // 額度內部分負擔 (16% / 5% / 0%)
+    var withinCopay = Math.round(withinQuota * identity.rate);
+
+    // 政府補助金額 (額度內總額 - 額度內民眾自付)
+    var govtSubsidy = withinQuota - withinCopay;
+
+    // 超出額度自費金額 (100% 由民眾全額負擔) + 項目固定自費 (如 BA15-2 的 50%)
+    var totalSelfPayPortion = exceededQuota + totalDirectSelfPay;
+
+    // 民眾總應自付 = 額度內部分負擔 + 超額自費 + 固定自費
+    var totalUserPay = withinCopay + totalSelfPayPortion;
+
+    // 補助剩餘額度
+    var remain = quota - totalQuotaClaimed;
+
+    els.quotaHint.textContent = "$" + fmt(quota);
+    els.sidebarQuotaVal.textContent = "$" + fmt(quota);
+    els.usedAmt.textContent = "$" + fmt(totalBilled);
+    els.govtSubsidyAmt.textContent = "$" + fmt(govtSubsidy);
+    els.copayAmt.textContent = "$" + fmt(totalUserPay);
+
+    var usagePct = quota > 0 ? Math.min(100, Math.round((totalQuotaClaimed / quota) * 100)) : 0;
+    if (els.heroProgressBar) {
+      els.heroProgressBar.style.width = usagePct + "%";
+    }
+
+    if (totalQuotaClaimed > quota || totalDirectSelfPay > 0) {
+      els.overCostRow.style.display = "flex";
+      els.overCostAmt.textContent = "$" + fmt(totalSelfPayPortion);
+      if (totalQuotaClaimed > quota) {
+        els.heroBalanceCard.classList.add("exceeded");
+        els.heroLabelTitle.textContent = "已超出補助額度 (超額 100% 自費)";
+        els.remainAmt.textContent = "-$" + fmt(exceededQuota);
+        var overPct = quota > 0 ? Math.round((totalQuotaClaimed / quota) * 100) : 0;
+        els.heroBalanceSub.innerHTML = '<span>已用額度：<b class="num">' + overPct + '%</b> (超額 $' + fmt(exceededQuota) + ')</span>';
+        els.copayRateBadge.textContent = identity.badge + " + 自費";
+        if (els.heroProgressBar) els.heroProgressBar.style.width = "100%";
+      } else {
+        els.heroBalanceCard.classList.remove("exceeded");
+        els.heroLabelTitle.textContent = "補助剩餘額度";
+        els.remainAmt.textContent = "$" + fmt(remain);
+        var pct = quota > 0 ? Math.round((totalQuotaClaimed / quota) * 100) : 0;
+        els.heroBalanceSub.innerHTML = '<span>已用額度：<b class="num">' + pct + '%</b> (含自費 $' + fmt(totalDirectSelfPay) + ')</span>';
+        els.copayRateBadge.textContent = identity.badge + (totalDirectSelfPay > 0 ? " + 自費" : "");
+      }
+    } else {
+      els.overCostRow.style.display = "none";
+      els.heroBalanceCard.classList.remove("exceeded");
+      els.heroLabelTitle.textContent = "補助剩餘額度";
+      els.remainAmt.textContent = "$" + fmt(remain);
+      var pct2 = quota > 0 ? Math.round((totalQuotaClaimed / quota) * 100) : 0;
+      els.heroBalanceSub.innerHTML = '<span>已用額度：<b class="num">' + pct2 + '%</b></span>';
+      els.copayRateBadge.textContent = identity.badge;
+    }
+
+    // 已選清單
+    els.selectedBadgeCount.textContent = selectedItems.length + " 項";
+    if (selectedItems.length === 0) {
+      els.selectedItemsScroll.innerHTML = '<div class="selected-empty-text">尚未選擇任何服務項目</div>';
+    } else {
+      els.selectedItemsScroll.innerHTML = selectedItems.map(function(obj) {
+        var selfNote = obj.selfPayPart > 0 ? ' (含自費$' + fmt(obj.selfPayPart) + ')' : '';
+        var isC = !!obj.item.isCCode || (obj.item.category === "CA");
+        var unitStr = isC ? (appState.cCodeMode === "SPLIT" ? '次' : '組') : '次';
+        return (
+          '<div class="selected-pill-item" data-jump-id="' + obj.item.itemId + '" title="點擊直接跳轉至此項目位置">' +
+            '<div class="selected-pill-left">' +
+              '<span class="name" title="' + escapeHtml(obj.item.name) + '">' + obj.item.code + ' ' + escapeHtml(obj.item.name) + '</span>' +
+            '</div>' +
+            '<div class="selected-pill-right">' +
+              '<span class="val num">×' + obj.qty + unitStr + ' ($' + fmt(obj.subtotal) + selfNote + ')</span>' +
+              '<button type="button" class="btn-remove-selected-item" data-unselect="' + obj.item.itemId + '" title="取消選取此項目">✕</button>' +
+            '</div>' +
+          '</div>'
+        );
+      }).join("");
+    }
+  }
+
+  /* ---------------- 試算互動事件 ---------------- */
+  function handleUnselect(itemId) {
+    var it = itemLibrary.find(function(i){ return i.itemId === itemId; });
+    appState.quantities[itemId] = 0;
+    persist();
+    renderCatTabs();
+    renderItemList();
+    renderSummary();
+    if (it) {
+      showToast("已取消選取「" + it.name + "」");
+    }
+  }
+
+  els.itemList.addEventListener("click", function(e) {
+    var t = e.target;
+    var unselectBtn = t.closest("button[data-unselect]");
+    if (unselectBtn) {
+      var uid = unselectBtn.getAttribute("data-unselect");
+      handleUnselect(uid);
+      return;
+    }
+
+    if (t.matches(".qty-plus, .qty-minus")) {
+      var id = t.getAttribute("data-item");
+      var cur = clampInt(appState.quantities[id]);
+      var next = t.classList.contains("qty-plus") ? cur + 1 : Math.max(0, cur - 1);
+      appState.quantities[id] = next;
+      persist();
+      renderCatTabs();
+      renderItemList();
+      renderSummary();
+    } else if (t.matches(".card-chips-row button")) {
+      var id2 = t.getAttribute("data-item");
+      var targetDays = clampInt(t.getAttribute("data-days"));
+      var curQty = clampInt(appState.quantities[id2]);
+      
+      if (curQty === targetDays) {
+        handleUnselect(id2);
+      } else {
+        appState.quantities[id2] = targetDays;
+        persist();
+        renderCatTabs();
+        renderItemList();
+        renderSummary();
+      }
+    }
+  });
+
+  els.selectedItemsScroll.addEventListener("click", function(e) {
+    var removeBtn = e.target.closest(".btn-remove-selected-item");
+    if (removeBtn) {
+      var id = removeBtn.getAttribute("data-unselect");
+      handleUnselect(id);
+      return;
+    }
+
+    var pillItem = e.target.closest(".selected-pill-item");
+    if (pillItem) {
+      var jumpId = pillItem.getAttribute("data-jump-id");
+      if (!jumpId) return;
+
+      var targetItem = itemLibrary.find(function(i){ return i.itemId === jumpId; });
+      if (!targetItem) return;
+
+      // 若目前所處分類不含該項目，或被搜尋條件過濾，自動切換至該分類並清空搜尋以確保看得到卡片
+      var needReRender = false;
+      if (appState.activeCategory !== "ALL" && appState.activeCategory !== targetItem.category) {
+        appState.activeCategory = targetItem.category;
+        needReRender = true;
+      }
+      if (appState.searchTerm) {
+        var matchCode = (targetItem.code || "").toLowerCase().indexOf(appState.searchTerm) > -1;
+        var matchName = (targetItem.name || "").toLowerCase().indexOf(appState.searchTerm) > -1;
+        if (!matchCode && !matchName) {
+          appState.searchTerm = "";
+          els.searchInput.value = "";
+          needReRender = true;
+        }
+      }
+
+      if (needReRender) {
+        renderCatTabs();
+        renderItemList();
+      }
+
+      // 平滑滾動至該項目卡片並觸發高亮提示
+      setTimeout(function() {
+        var targetCard = els.itemList.querySelector('.item-card[data-item-id="' + jumpId + '"]');
+        if (targetCard) {
+          targetCard.scrollIntoView({ behavior: "smooth", block: "center" });
+          targetCard.classList.remove("highlight-flash");
+          void targetCard.offsetWidth; // 強制重繪以重播動畫
+          targetCard.classList.add("highlight-flash");
+          setTimeout(function(){
+            targetCard.classList.remove("highlight-flash");
+          }, 1500);
+        }
+      }, needReRender ? 50 : 0);
+    }
+  });
+
+  els.itemList.addEventListener("change", function(e) {
+    if (e.target.matches(".qty-input")) {
+      var id = e.target.getAttribute("data-item");
+      appState.quantities[id] = clampInt(e.target.value);
+      persist();
+      renderCatTabs();
+      renderItemList();
+      renderSummary();
+    }
+  });
+
+  /* ---------------- 管理列表渲染 ---------------- */
+  function renderSettingsList() {
+    if (itemLibrary.length === 0) {
+      els.settingsList.innerHTML = '<div class="empty-sub" style="padding:20px;text-align:center;">尚無服務項目</div>';
+      return;
+    }
+
+    var html = "";
+    DEFAULT_CATEGORIES.concat(customCategories).forEach(function(cat) {
+      var items = itemLibrary.filter(function(i){ return i.category === cat.id; });
+      var isCollapsed = appState.collapsedGroups && appState.collapsedGroups[cat.id];
+      var chev = isCollapsed ? '▶' : '▼';
+
+      html += '<div class="cat-mgmt-group">';
+      html += '<div class="cat-mgmt-header" data-cat="' + cat.id + '">' +
+                '<span>' + chev + ' ' + cat.label + ' (' + items.length + '項)</span>' +
+                '<span style="font-size:12px;color:var(--text-light);">點擊收合/展開</span>' +
+              '</div>';
+
+      if (!isCollapsed) {
+        if (items.length === 0) {
+          html += '<div style="padding:14px;font-size:13px;color:var(--text-light);text-align:center;">此分類尚無項目，請從左側新增項目。</div>';
+        } else {
+          html += '<div class="cat-mgmt-list">';
+          items.forEach(function(item) {
+            var priceField = item.dynamic ?
+              '<span style="font-size:13px;color:var(--text-muted);font-weight:700;">依等級換算</span>' :
+              ('<input type="number" class="inline-input-price num" value="' + item.unitPrice + '" data-item="' + item.itemId + '"> 元');
+
+            var nameField = item.dynamic ?
+              ('<div style="font-size:13.5px;font-weight:700;flex:1;">' + escapeHtml(item.name) + '</div>') :
+              ('<input type="text" class="inline-input-name" value="' + escapeHtml(item.name) + '" data-item="' + item.itemId + '">');
+
+            html += (
+              '<div class="cat-mgmt-row">' +
+                '<div style="display:flex;align-items:center;gap:10px;flex:1;">' +
+                  '<span class="card-code num">' + item.code + '</span>' +
+                  nameField +
+                  '<div>' + priceField + '</div>' +
+                '</div>' +
+                '<div>' +
+                  '<button type="button" class="btn-del-item del-btn" data-item="' + item.itemId + '" title="刪除項目">刪除</button>' +
+                '</div>' +
+              '</div>'
+            );
+          });
+          html += '</div>';
+        }
+      }
+      html += '</div>';
+    });
+
+    els.settingsList.innerHTML = html;
+  }
+
+  /* ---------------- 新增與管理自訂分類 (無 Emoji) ---------------- */
+  document.getElementById("addCategoryBtn").addEventListener("click", function() {
+    var catId = els.newCatId.value.trim().toUpperCase();
+    var catLabel = els.newCatLabel.value.trim();
+
+    if (!catId || !catLabel) {
+      showToast("請輸入分類代碼與名稱");
+      return;
+    }
+
+    if (getCategoryById(catId)) {
+      showToast("此分類代碼已存在！");
+      return;
+    }
+
+    customCategories.push({
+      id: catId,
+      label: catId + " " + catLabel,
+      isDefault: false
+    });
+
+    els.newCatId.value = "";
+    els.newCatLabel.value = "";
+
+    persist();
+    updateNewCategoryOptions();
+    renderCustomCategoryChips();
+    renderCatTabs();
+    renderSettingsList();
+    renderItemList();
+    showToast("已成功建立分類「" + catLabel + "」");
+  });
+
+  els.customCatList.addEventListener("click", function(e) {
+    var delCatBtn = e.target.closest(".del-cat-btn");
+    if (!delCatBtn) return;
+    var catId = delCatBtn.getAttribute("data-cat");
+    var targetCat = customCategories.find(function(c){ return c.id === catId; });
+    if (!targetCat) return;
+
+    openModal("刪除自訂分類", "確定要刪除「" + targetCat.label + "」分類嗎？該分類下的項目將會被移動到 BA 分類。", "alert", function() {
+      customCategories = customCategories.filter(function(c){ return c.id !== catId; });
+      itemLibrary.forEach(function(i){ if (i.category === catId) i.category = "BA"; });
+      if (appState.activeCategory === catId) appState.activeCategory = "ALL";
+      
+      persist();
+      updateNewCategoryOptions();
+      renderCustomCategoryChips();
+      renderCatTabs();
+      renderSettingsList();
+      renderItemList();
+      showToast("已刪除分類");
+    });
+  });
+
+  /* ---------------- 管理介面項目事件 ---------------- */
+  document.getElementById("addItemBtn").addEventListener("click", function() {
+    var code = els.newCode.value.trim();
+    var name = els.newName.value.trim();
+    var price = clampInt(els.newPrice.value);
+    var cat = els.newCategorySelect.value || "BA";
+
+    if (!code || !name) {
+      showToast("請輸入項目代碼與名稱");
+      return;
+    }
+
+    var id = "custom_" + Date.now();
+    itemLibrary.push({
+      itemId: id,
+      code: code,
+      name: name,
+      unitPrice: price,
+      isCustom: true,
+      category: cat
+    });
+
+    els.newCode.value = "";
+    els.newName.value = "";
+    els.newPrice.value = "";
+
+    persist();
+    renderCatTabs();
+    renderSettingsList();
+    renderItemList();
+    renderSummary();
+    showToast("已成功新增「" + name + "」");
+  });
+
+  els.settingsList.addEventListener("click", function(e) {
+    var header = e.target.closest(".cat-mgmt-header");
+    if (header) {
+      var catId = header.getAttribute("data-cat");
+      appState.collapsedGroups = appState.collapsedGroups || {};
+      appState.collapsedGroups[catId] = !appState.collapsedGroups[catId];
+      persist();
+      renderSettingsList();
+      return;
+    }
+
+    var delBtn = e.target.closest(".del-btn");
+    if (delBtn) {
+      var id = delBtn.getAttribute("data-item");
+      var item = itemLibrary.find(function(i){ return i.itemId === id; });
+      if (!item) return;
+
+      openModal("刪除服務項目", "確定要刪除「" + item.name + "」嗎？此操作將同步移除試算記錄。", "alert", function() {
+        itemLibrary = itemLibrary.filter(function(i){ return i.itemId !== id; });
+        delete appState.quantities[id];
+        persist();
+        renderCatTabs();
+        renderSettingsList();
+        renderItemList();
+        renderSummary();
+        showToast("已刪除項目");
+      });
+    }
+  });
+
+  els.settingsList.addEventListener("change", function(e) {
+    var t = e.target;
+    if (t.matches(".inline-input-name, .inline-input-price")) {
+      var id = t.getAttribute("data-item");
+      var item = itemLibrary.find(function(i){ return i.itemId === id; });
+      if (item) {
+        if (t.classList.contains("inline-input-name")) item.name = t.value.trim() || item.name;
+        if (t.classList.contains("inline-input-price")) item.unitPrice = clampInt(t.value);
+        persist();
+        renderItemList();
+        renderSummary();
+        showToast("項目已即時更新");
+      }
+    }
+  });
+
+  /* ---------------- 個案紀錄管理邏輯 ---------------- */
+  function updateLoadedCaseIndicator() {
+    if (currentLoadedCase && els.loadedCaseIndicator && els.loadedCaseNameText) {
+      els.loadedCaseIndicator.classList.remove("hidden");
+      els.loadedCaseNameText.textContent = currentLoadedCase.clientName;
+    } else if (els.loadedCaseIndicator) {
+      els.loadedCaseIndicator.classList.add("hidden");
+    }
+  }
+
+  function renderCasesList() {
+    if (!Array.isArray(savedCases)) savedCases = [];
+    if (els.casesCountBadge) els.casesCountBadge.textContent = savedCases.length;
+    if (els.casesTotalCountText) els.casesTotalCountText.textContent = savedCases.length;
+
+    var term = (els.casesSearchInput && els.casesSearchInput.value ? els.casesSearchInput.value : "").trim().toLowerCase();
+    var filtered = savedCases.filter(function(c) {
+      if (!c) return false;
+      if (!term) return true;
+      var nameMatch = (c.clientName || "").toLowerCase().indexOf(term) > -1;
+      var noteMatch = (c.note || "").toLowerCase().indexOf(term) > -1;
+      var codeMatch = Array.isArray(c.selectedSnapshot) && c.selectedSnapshot.some(function(s){
+        return ((s && s.code) || "").toLowerCase().indexOf(term) > -1 || ((s && s.name) || "").toLowerCase().indexOf(term) > -1;
+      });
+      return nameMatch || noteMatch || codeMatch;
+    });
+
+    if (filtered.length === 0) {
+      if (els.casesListGrid) els.casesListGrid.innerHTML = "";
+      if (els.casesEmptyState) els.casesEmptyState.classList.remove("hidden");
+      return;
+    }
+
+    if (els.casesEmptyState) els.casesEmptyState.classList.add("hidden");
+    if (els.casesListGrid) {
+      els.casesListGrid.innerHTML = filtered.map(function(c) {
+        var identityObj = IDENTITIES[c.identityType] || IDENTITIES.NORMAL;
+        var fwBadge = c.foreignWorker ? '<span class="case-badge fw">外看30%</span>' : '';
+        var cmodeBadge = '<span class="case-badge cmode">' + (c.cCodeMode === 'FULL' ? 'C碼: 衛福部整包' : 'C碼: 單月拆堂') + '</span>';
+        
+        var itemsChips = (Array.isArray(c.selectedSnapshot) ? c.selectedSnapshot : []).map(function(s){
+          return '<span class="case-item-chip">' + escapeHtml(s.code || "") + ' ×' + (s.qty || 1) + '</span>';
+        }).join("");
+
+        var noteHtml = c.note ? ('<div class="case-note-text">' + escapeHtml(c.note) + '</div>') : '';
+
+        return (
+          '<div class="case-card">' +
+            '<div>' +
+              '<div class="case-card-header">' +
+                '<div>' +
+                  '<div class="case-client-name">' + escapeHtml(c.clientName || "未命名個案") + '</div>' +
+                  '<div class="case-saved-date">' + (c.savedAt || "") + '</div>' +
+                '</div>' +
+                '<div class="case-badges-row">' +
+                  '<span class="case-badge cms">CMS 第 ' + (c.cmsLevel || "2") + ' 級</span>' +
+                  '<span class="case-badge identity">' + identityObj.label + '</span>' +
+                  fwBadge +
+                  cmodeBadge +
+                '</div>' +
+              '</div>' +
+              '<div class="case-card-body">' +
+                '<div class="case-metrics-row">' +
+                  '<div class="case-metrics-item"><span class="lbl">本月核定額度</span><span class="val num">$' + fmt(c.totalBilled) + '</span></div>' +
+                  '<div class="case-metrics-item"><span class="lbl">預估自付額</span><span class="val num" style="color:var(--gold-dark);">' + (typeof c.totalUserPay === "number" ? ('$' + fmt(c.totalUserPay)) : '-') + '</span></div>' +
+                  '<div class="case-metrics-item"><span class="lbl">已選項目</span><span class="val num">' + (c.itemCount || (c.selectedSnapshot ? c.selectedSnapshot.length : 0)) + ' 項</span></div>' +
+                '</div>' +
+                noteHtml +
+                (itemsChips ? '<div class="case-items-preview">' + itemsChips + '</div>' : '<div style="font-size:11px;color:var(--text-light);padding:4px 0;">未選取任何項目</div>') +
+              '</div>' +
+            '</div>' +
+            '<div class="case-card-footer">' +
+              '<button type="button" class="btn-restore-case" data-case-id="' + c.id + '">還原此試算</button>' +
+              '<button type="button" class="btn-delete-case" data-del-case-id="' + c.id + '">刪除</button>' +
+            '</div>' +
+          '</div>'
+        );
+      }).join("");
+    }
+  }
+
+  function openSaveCaseModal() {
+    var baseQuota = CMS_LEVELS[appState.cmsLevel] || 0;
+    var quota = appState.foreignWorker ? Math.round(baseQuota * FOREIGN_WORKER_RATE) : baseQuota;
+    var identity = IDENTITIES[appState.identityType] || IDENTITIES.NORMAL;
+
+    var totalBilled = 0;
+    var totalQuotaClaimed = 0;
+    var totalDirectSelfPay = 0;
+    var count = 0;
+
+    itemLibrary.forEach(function(item) {
+      var qty = clampInt(appState.quantities[item.itemId]);
+      if (qty > 0) {
+        count++;
+        var price = getItemPrice(item);
+        var sub = qty * price;
+        totalBilled += sub;
+
+        var quotaRatio = (typeof item.quotaRatio === "number") ? item.quotaRatio : 1.0;
+        var selfPayRatio = (typeof item.selfPayRatio === "number") ? item.selfPayRatio : 0.0;
+
+        totalQuotaClaimed += sub * quotaRatio;
+        totalDirectSelfPay += sub * selfPayRatio;
+      }
+    });
+
+    var withinQuota = Math.min(totalQuotaClaimed, quota);
+    var exceededQuota = Math.max(0, totalQuotaClaimed - quota);
+    var withinCopay = Math.round(withinQuota * identity.rate);
+    var totalSelfPayPortion = exceededQuota + totalDirectSelfPay;
+    var totalUserPay = withinCopay + totalSelfPayPortion;
+
+    if (els.saveModalCms) els.saveModalCms.textContent = "第 " + appState.cmsLevel + " 級";
+    if (els.saveModalIdentity) els.saveModalIdentity.textContent = identity.label + " (" + identity.badge + ")";
+    if (els.saveModalCMode) els.saveModalCMode.textContent = (appState.cCodeMode === "FULL" ? "衛福部整包登錄" : "實務單月拆堂");
+    if (els.saveModalFw) els.saveModalFw.textContent = appState.foreignWorker ? "有 (30%上限)" : "無";
+    if (els.saveModalItemsCount) els.saveModalItemsCount.textContent = count + " 項";
+    if (els.saveModalUsed) els.saveModalUsed.textContent = "$" + fmt(totalBilled);
+    if (els.saveModalCopay) els.saveModalCopay.textContent = "$" + fmt(totalUserPay);
+
+    if (currentLoadedCase) {
+      if (els.caseClientNameInput) els.caseClientNameInput.value = currentLoadedCase.clientName;
+      var existingRec = (Array.isArray(savedCases) ? savedCases : []).find(function(c){ return c && c.id === currentLoadedCase.id; });
+      if (els.caseNoteInput) els.caseNoteInput.value = (existingRec && existingRec.note) ? existingRec.note : "";
+    } else {
+      if (els.caseClientNameInput) els.caseClientNameInput.value = "";
+      if (els.caseNoteInput) els.caseNoteInput.value = "";
+    }
+
+    if (els.saveCaseModal) {
+      els.saveCaseModal.classList.remove("hidden");
+      setTimeout(function(){ if (els.caseClientNameInput) els.caseClientNameInput.focus(); }, 100);
+    }
+  }
+
+  function closeSaveCaseModal() {
+    if (els.saveCaseModal) els.saveCaseModal.classList.add("hidden");
+  }
+
+  function confirmSaveCase() {
+    var name = (els.caseClientNameInput && els.caseClientNameInput.value ? els.caseClientNameInput.value : "").trim();
+    if (!name) {
+      if (els.caseClientNameInput) els.caseClientNameInput.focus();
+      showToast("請輸入個案姓名或代號");
+      return;
+    }
+
+    var note = (els.caseNoteInput && els.caseNoteInput.value ? els.caseNoteInput.value : "").trim();
+    var now = new Date();
+    var pad2 = function(n){ return (n < 10 ? '0' : '') + n; };
+    var timeStr = now.getFullYear() + "/" + pad2(now.getMonth() + 1) + "/" + pad2(now.getDate()) + " " + pad2(now.getHours()) + ":" + pad2(now.getMinutes());
+
+    var baseQuota = CMS_LEVELS[appState.cmsLevel] || 0;
+    var quota = appState.foreignWorker ? Math.round(baseQuota * FOREIGN_WORKER_RATE) : baseQuota;
+    var identity = IDENTITIES[appState.identityType] || IDENTITIES.NORMAL;
+
+    var totalBilled = 0;
+    var totalQuotaClaimed = 0;
+    var totalDirectSelfPay = 0;
+    var currentSelected = [];
+
+    itemLibrary.forEach(function(item) {
+      var qty = clampInt(appState.quantities[item.itemId]);
+      if (qty > 0) {
+        var price = getItemPrice(item);
+        var sub = qty * price;
+        totalBilled += sub;
+
+        var quotaRatio = (typeof item.quotaRatio === "number") ? item.quotaRatio : 1.0;
+        var selfPayRatio = (typeof item.selfPayRatio === "number") ? item.selfPayRatio : 0.0;
+
+        totalQuotaClaimed += sub * quotaRatio;
+        totalDirectSelfPay += sub * selfPayRatio;
+
+        currentSelected.push({
+          itemId: item.itemId,
+          code: item.code,
+          name: item.name,
+          qty: qty,
+          price: price
+        });
+      }
+    });
+
+    var withinQuota = Math.min(totalQuotaClaimed, quota);
+    var exceededQuota = Math.max(0, totalQuotaClaimed - quota);
+    var withinCopay = Math.round(withinQuota * identity.rate);
+    var totalSelfPayPortion = exceededQuota + totalDirectSelfPay;
+    var totalUserPay = withinCopay + totalSelfPayPortion;
+
+    if (!Array.isArray(savedCases)) savedCases = [];
+
+    // 檢查是否有同名個案 (同名個案直接更新覆蓋，不產生重複紀錄)
+    var existingIndex = -1;
+    for (var i = 0; i < savedCases.length; i++) {
+      var c = savedCases[i];
+      if (c && c.clientName && c.clientName.toString().trim().toLowerCase() === name.toLowerCase()) {
+        existingIndex = i;
+        break;
+      }
+    }
+
+    if (existingIndex > -1) {
+      var existing = savedCases[existingIndex];
+      var updatedRecord = {
+        id: existing.id || ("case_" + Date.now()),
+        clientName: name,
+        note: note || existing.note || "",
+        savedAt: timeStr,
+        cmsLevel: appState.cmsLevel,
+        identityType: appState.identityType,
+        foreignWorker: !!appState.foreignWorker,
+        cCodeMode: appState.cCodeMode || "SPLIT",
+        quantities: Object.assign({}, appState.quantities),
+        selectedSnapshot: currentSelected,
+        totalBilled: totalBilled,
+        totalUserPay: totalUserPay,
+        itemCount: currentSelected.length
+      };
+
+      savedCases[existingIndex] = updatedRecord;
+      currentLoadedCase = { id: updatedRecord.id, clientName: name };
+      updateLoadedCaseIndicator();
+      persistCases();
+      renderCasesList();
+      closeSaveCaseModal();
+      showToast("已成功更新【" + name + "】的試算紀錄！");
+    } else {
+      var caseId = "case_" + Date.now();
+      var newRecord = {
+        id: caseId,
+        clientName: name,
+        note: note,
+        savedAt: timeStr,
+        cmsLevel: appState.cmsLevel,
+        identityType: appState.identityType,
+        foreignWorker: !!appState.foreignWorker,
+        cCodeMode: appState.cCodeMode || "SPLIT",
+        quantities: Object.assign({}, appState.quantities),
+        selectedSnapshot: currentSelected,
+        totalBilled: totalBilled,
+        totalUserPay: totalUserPay,
+        itemCount: currentSelected.length
+      };
+
+      savedCases.unshift(newRecord);
+      currentLoadedCase = { id: caseId, clientName: name };
+      updateLoadedCaseIndicator();
+      persistCases();
+      renderCasesList();
+      closeSaveCaseModal();
+      showToast("已成功儲存【" + name + "】的個案試算紀錄！");
+    }
+  }
+
+  function restoreCaseRecord(caseId) {
+    var record = savedCases.find(function(c){ return c.id === caseId; });
+    if (!record) return;
+
+    appState.cmsLevel = record.cmsLevel || "2";
+    appState.identityType = record.identityType || "NORMAL";
+    appState.foreignWorker = !!record.foreignWorker;
+    appState.cCodeMode = record.cCodeMode || "SPLIT";
+    appState.quantities = Object.assign({}, record.quantities || {});
+
+    currentLoadedCase = { id: record.id, clientName: record.clientName };
+    updateLoadedCaseIndicator();
+    persist();
+
+    switchView("calcView");
+    updateTopControls();
+    renderCatTabs();
+    renderItemList();
+    renderSummary();
+
+    showToast("已成功還原【" + record.clientName + "】的試算項目！");
+  }
+
+  function deleteCaseRecord(caseId) {
+    var record = savedCases.find(function(c){ return c.id === caseId; });
+    if (!record) return;
+    openModal("刪除個案紀錄", "確定要刪除【" + record.clientName + "】的儲存紀錄嗎？此操作無法復原。", "alert", function() {
+      savedCases = savedCases.filter(function(c){ return c.id !== caseId; });
+      if (currentLoadedCase && currentLoadedCase.id === caseId) {
+        currentLoadedCase = null;
+        updateLoadedCaseIndicator();
+      }
+      persistCases();
+      renderCasesList();
+      showToast("已刪除個案紀錄");
+    });
+  }
+
+  /* 儲存個案互動事件 */
+  els.btnOpenSaveCaseModal.addEventListener("click", openSaveCaseModal);
+  els.cancelSaveCaseBtn.addEventListener("click", closeSaveCaseModal);
+  els.confirmSaveCaseBtn.addEventListener("click", confirmSaveCase);
+  els.saveCaseModal.addEventListener("click", function(e){ if (e.target === els.saveCaseModal) closeSaveCaseModal(); });
+
+  els.caseClientNameInput.addEventListener("keydown", function(e){
+    if (e.key === "Enter") confirmSaveCase();
+  });
+  els.caseNoteInput.addEventListener("keydown", function(e){
+    if (e.key === "Enter") confirmSaveCase();
+  });
+
+  /* 個案庫互動事件 */
+  if (els.casesSearchInput) {
+    els.casesSearchInput.addEventListener("input", renderCasesList);
+  }
+
+  if (els.btnNewCalcFromCases) {
+    els.btnNewCalcFromCases.addEventListener("click", function() {
+      appState.quantities = {};
+      currentLoadedCase = null;
+      updateLoadedCaseIndicator();
+      persist();
+      switchView("calcView");
+      renderCatTabs();
+      renderItemList();
+      renderSummary();
+      showToast("已開啟全新空白試算");
+    });
+  }
+
+  if (els.btnGoToCalcEmpty) {
+    els.btnGoToCalcEmpty.addEventListener("click", function() {
+      switchView("calcView");
+    });
+  }
+
+  if (els.casesListGrid) {
+    els.casesListGrid.addEventListener("click", function(e) {
+      var restoreBtn = e.target.closest(".btn-restore-case");
+      if (restoreBtn) {
+        var cid = restoreBtn.getAttribute("data-case-id");
+        restoreCaseRecord(cid);
+        return;
+      }
+      var delBtn = e.target.closest(".btn-delete-case");
+      if (delBtn) {
+        var did = delBtn.getAttribute("data-del-case-id");
+        deleteCaseRecord(did);
+        return;
+      }
+    });
+  }
+
+  /* ---------------- 頂部功能 (重置、清空) ---------------- */
+  function doResetDefaults() {
+    openModal("重置官方費率", "確定要還原所有預設項目費率至官方標準嗎？自訂項目與自訂分類將會保留。", "pine", function() {
+      var customOnes = itemLibrary.filter(function(i){ return i.isCustom; });
+      itemLibrary = DEFAULT_ITEMS.map(function(i){ return Object.assign({}, i); }).concat(customOnes);
+      persist();
+      renderCatTabs();
+      renderSettingsList();
+      renderItemList();
+      renderSummary();
+      showToast("已重置為官方標準費率");
+    });
+  }
+  document.getElementById("topResetBtn").addEventListener("click", doResetDefaults);
+
+  document.getElementById("clearCalcBtn").addEventListener("click", function() {
+    openModal("全部清空", "確定要將所有已勾選項目的數量清空歸零嗎？", "alert", function() {
+      appState.quantities = {};
+      currentLoadedCase = null;
+      updateLoadedCaseIndicator();
+      persist();
+      renderCatTabs();
+      renderItemList();
+      renderSummary();
+      showToast("已清空所有試算項目");
+    });
+  });
+
+  /* ---------------- 通用確認模態視窗 ---------------- */
+  var modalVeil = document.getElementById("modalVeil");
+  var pendingConfirm = null;
+
+  function openModal(title, body, tone, onConfirm) {
+    document.getElementById("modalTitle").textContent = title;
+    document.getElementById("modalBody").textContent = body;
+    var confirmBtn = document.getElementById("modalConfirm");
+    confirmBtn.className = "confirm" + (tone === "pine" ? " pine" : "");
+    pendingConfirm = onConfirm;
+    modalVeil.classList.remove("hidden");
+  }
+
+  function closeModal() {
+    modalVeil.classList.add("hidden");
+    pendingConfirm = null;
+  }
+
+  document.getElementById("modalCancel").addEventListener("click", closeModal);
+  modalVeil.addEventListener("click", function(e) { if (e.target === modalVeil) closeModal(); });
+  document.getElementById("modalConfirm").addEventListener("click", function() {
+    var fn = pendingConfirm;
+    closeModal();
+    if (fn) fn();
+  });
+
+  document.addEventListener("keydown", function(e) {
+    if (e.key === "Escape" && !modalVeil.classList.contains("hidden")) closeModal();
+  });
+
+  /* ---------------- Toast 提示訊息 ---------------- */
+  var toastEl = document.getElementById("toast");
+  var toastTimer = null;
+  function showToast(msg) {
+    toastEl.textContent = msg;
+    toastEl.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toastEl.classList.remove("show"); }, 2200);
+  }
+
+  function escapeHtml(s) {
+    return String(s).replace(/[&<>"']/g, function(c){
+      return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];
+    });
+  }
+
+  loadAll();
+})();
+</script>
+</body>
+</html>
