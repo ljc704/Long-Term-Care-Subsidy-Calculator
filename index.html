@@ -215,7 +215,7 @@
     white-space: nowrap;
   }
 
-  /* ================= 自訂精緻下拉式選單 (Custom Select) ================= */
+  /* ================= 自訂精緻下拉式選單 ================= */
   .custom-select-wrap {
     position: relative;
     user-select: none;
@@ -352,7 +352,7 @@
     box-shadow: 0 1px 4px rgba(0,0,0,0.12);
   }
 
-  /* C 碼計算模式 (修復後緊湊且等寬好看) */
+  /* C 碼計算模式 */
   .c-mode-seg {
     display: inline-flex;
     width: fit-content;
@@ -861,7 +861,7 @@
     box-shadow: var(--shadow-md);
   }
 
-  /* ================= 5. 右側固定結算面版 ================= */
+  /* ================= 5. 右側固定結算面版 (大氣分行版面) ================= */
   .right-sidebar {
     height: 100%;
     min-height: 0;
@@ -925,15 +925,15 @@
     overflow: hidden;
   }
 
-  /* 剩餘額度主看盤 */
+  /* 剩餘額度主看盤 (大氣分行結構：上標題標籤、下大金額) */
   .hero-balance-box {
     background: linear-gradient(135deg, #194635 0%, #0E2F23 100%);
     border: 1px solid rgba(255, 255, 255, 0.16);
     border-radius: var(--radius-lg);
-    padding: 18px 20px;
+    padding: 16px 18px 14px;
     display: flex;
     flex-direction: column;
-    gap: 4px;
+    gap: 6px;
     position: relative;
     flex-shrink: 0;
     box-shadow: 0 6px 20px rgba(14, 47, 35, 0.22);
@@ -947,11 +947,13 @@
     box-shadow: 0 6px 20px rgba(185, 28, 28, 0.28);
   }
 
-  .hero-balance-top {
+  /* 上層：標題與狀態標籤 */
+  .hero-label-wrap {
     display: flex;
+    align-items: center;
     justify-content: space-between;
-    align-items: baseline;
     gap: 8px;
+    white-space: nowrap;
   }
 
   .hero-label {
@@ -959,13 +961,30 @@
     font-weight: 800;
     color: #9AE6B4;
     letter-spacing: 0.02em;
-    display: flex;
-    align-items: center;
-    gap: 6px;
   }
 
   .hero-balance-box.exceeded .hero-label {
     color: #FECACA;
+  }
+
+  .hero-exceeded-badge {
+    font-size: 11.5px;
+    font-weight: 800;
+    background: rgba(255, 255, 255, 0.2);
+    color: #FFFFFF;
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    padding: 2px 8px;
+    border-radius: 6px;
+    white-space: nowrap;
+    letter-spacing: 0.02em;
+  }
+
+  /* 下層：金額獨立成行 */
+  .hero-amount-row {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    margin-top: 2px;
   }
 
   .hero-amount {
@@ -974,6 +993,8 @@
     color: #FFFFFF;
     letter-spacing: -0.02em;
     text-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+    white-space: nowrap;
+    line-height: 1.1;
   }
 
   .hero-balance-box.exceeded .hero-amount {
@@ -1735,7 +1756,7 @@
     background: #6EE7B7;
   }
 
-  /* ================= 6.8 說明與設定視圖 (Info & Settings View) ================= */
+  /* ================= 6.8 說明與設定視圖 ================= */
   .info-layout {
     flex: 1;
     height: 100%;
@@ -2001,7 +2022,7 @@
           <div class="category-pill-row" id="catTabs"></div>
           
           <div class="filter-sub-bar">
-            <!-- 膠囊狀按鈕取代舊核取方塊 -->
+            <!-- 膠囊狀按鈕 -->
             <button type="button" class="capsule-toggle-btn" id="onlyCheckedCapsuleBtn">
               <span class="capsule-indicator-dot"></span>
               <span>僅顯示已勾選項目</span>
@@ -2024,7 +2045,7 @@
 
       </div>
 
-      <!-- 右側固定結算看板 -->
+      <!-- 右側固定結算看板 (大氣分行版面) -->
       <aside class="right-sidebar">
         <div class="summary-card">
           
@@ -2046,10 +2067,13 @@
 
           <div class="summary-card-body">
             
-            <!-- 補助剩餘額度主看盤 -->
+            <!-- 補助剩餘額度主看盤 (分行大氣呈現) -->
             <div class="hero-balance-box" id="heroBalanceCard">
-              <div class="hero-balance-top">
+              <div class="hero-label-wrap">
                 <span class="hero-label" id="heroLabelTitle">補助剩餘額度</span>
+                <span class="hero-exceeded-badge hidden" id="heroExceededTag">超額 100% 自費</span>
+              </div>
+              <div class="hero-amount-row">
                 <span class="hero-amount num" id="remainAmt">$10,020</span>
               </div>
             </div>
@@ -2207,10 +2231,10 @@
 
     </main>
 
-    <!-- 3.4 說明與設定檢視 (C碼計算模式設定已置頂於此處) -->
+    <!-- 3.4 說明與設定檢視 -->
     <main id="infoView" class="info-layout hidden">
       
-      <!-- C 碼計算模式設定卡片 (修復等寬緊湊顯示) -->
+      <!-- C 碼計算模式設定卡片 -->
       <div class="info-card">
         <div class="info-card-title serif">
           專業服務 (C 碼) 計算模式設定
@@ -2479,7 +2503,7 @@
   var itemLibrary = [];
   var savedCases = [];
   var currentLoadedCase = null;
-  var currentNewItemCat = "BA"; // 新增項目的選取分類
+  var currentNewItemCat = "BA";
 
   var appState = {
     cmsLevel: "2",
@@ -2520,6 +2544,7 @@
     copayRateBadge: document.getElementById("copayRateBadge"),
     heroBalanceCard: document.getElementById("heroBalanceCard"),
     heroLabelTitle: document.getElementById("heroLabelTitle"),
+    heroExceededTag: document.getElementById("heroExceededTag"),
     overCostRow: document.getElementById("overCostRow"),
     overCostAmt: document.getElementById("overCostAmt"),
     selectedBadgeCount: document.getElementById("selectedBadgeCount"),
@@ -3098,7 +3123,7 @@
     }).join("");
   }
 
-  /* ---------------- 結算看板與右側面板渲染 ---------------- */
+  /* ---------------- 結算看板與右側面板渲染 (大氣分行結構) ---------------- */
   function renderSummary() {
     var baseQuota = CMS_LEVELS[appState.cmsLevel] || 0;
     var quota = appState.foreignWorker ? Math.round(baseQuota * FOREIGN_WORKER_RATE) : baseQuota;
@@ -3152,12 +3177,17 @@
       els.overCostAmt.textContent = "$" + fmt(totalSelfPayPortion);
       if (totalQuotaClaimed > quota) {
         els.heroBalanceCard.classList.add("exceeded");
-        els.heroLabelTitle.textContent = "已超出補助額度 (超額 100% 自費)";
+        els.heroLabelTitle.textContent = "已超出補助額度";
+        if (els.heroExceededTag) {
+          els.heroExceededTag.classList.remove("hidden");
+          els.heroExceededTag.textContent = "超額 100% 自費";
+        }
         els.remainAmt.textContent = "-$" + fmt(exceededQuota);
         els.copayRateBadge.textContent = identity.badge + " + 自費";
       } else {
         els.heroBalanceCard.classList.remove("exceeded");
         els.heroLabelTitle.textContent = "補助剩餘額度";
+        if (els.heroExceededTag) els.heroExceededTag.classList.add("hidden");
         els.remainAmt.textContent = "$" + fmt(remain);
         els.copayRateBadge.textContent = identity.badge + (totalDirectSelfPay > 0 ? " + 自費" : "");
       }
@@ -3165,6 +3195,7 @@
       els.overCostRow.style.display = "none";
       els.heroBalanceCard.classList.remove("exceeded");
       els.heroLabelTitle.textContent = "補助剩餘額度";
+      if (els.heroExceededTag) els.heroExceededTag.classList.add("hidden");
       els.remainAmt.textContent = "$" + fmt(remain);
       els.copayRateBadge.textContent = identity.badge;
     }
