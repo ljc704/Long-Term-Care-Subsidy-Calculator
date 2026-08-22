@@ -118,16 +118,6 @@
     gap: 8px;
   }
 
-  .brand-badge {
-    font-size: 11px;
-    background: var(--gold);
-    color: #FFFFFF;
-    padding: 2px 8px;
-    border-radius: 12px;
-    font-weight: 700;
-    letter-spacing: 0.04em;
-  }
-
   /* 頂部中央 視圖切換頁籤 */
   .nav-center-tabs {
     display: flex;
@@ -142,7 +132,7 @@
     background: transparent;
     border: none;
     color: #D3E0D9;
-    padding: 7px 18px;
+    padding: 7px 16px;
     font-size: 13.5px;
     font-weight: 700;
     border-radius: 7px;
@@ -281,8 +271,8 @@
 
   /* C 碼計算模式 (實務單月拆堂 vs 衛福部整包登錄) */
   .c-mode-seg .seg-btn {
-    font-size: 12px;
-    padding: 5px 10px;
+    font-size: 12.5px;
+    padding: 6px 14px;
   }
 
   .c-mode-seg .seg-btn.active[data-cmode="SPLIT"] {
@@ -409,16 +399,16 @@
     overflow: hidden;
   }
 
-  /* 分類與搜尋卡片 (永久固定置頂) */
+  /* 分類面板卡片 */
   .filter-panel-card {
     background: #FFFFFF;
     border: 1px solid var(--border-color);
     border-radius: var(--radius-xl);
-    padding: 16px 18px;
+    padding: 14px 18px;
     box-shadow: var(--shadow-sm);
     display: flex;
     flex-direction: column;
-    gap: 14px;
+    gap: 12px;
     flex-shrink: 0;
   }
 
@@ -471,41 +461,6 @@
     color: #FFFFFF;
   }
 
-  /* 搜尋列 */
-  .search-input-wrap {
-    position: relative;
-    width: 100%;
-    max-width: 480px;
-    display: flex;
-    align-items: center;
-  }
-
-  .search-input-wrap .search-icon {
-    position: absolute;
-    left: 14px;
-    color: var(--text-light);
-    pointer-events: none;
-  }
-
-  .search-input {
-    width: 100%;
-    background: #F4F7F2;
-    border: 1.5px solid transparent;
-    border-radius: 10px;
-    padding: 9px 14px 9px 38px;
-    font-size: 13.5px;
-    color: var(--text-main);
-    outline: none;
-    transition: all 0.2s;
-    font-family: inherit;
-  }
-
-  .search-input:focus {
-    background: #FFFFFF;
-    border-color: var(--pine-primary);
-    box-shadow: 0 0 0 3px rgba(28, 68, 54, 0.1);
-  }
-
   /* 勾選篩選與數量統計列 */
   .filter-sub-bar {
     display: flex;
@@ -515,6 +470,8 @@
     color: var(--text-muted);
     font-weight: 600;
     padding: 0 2px;
+    border-top: 1px solid var(--border-subtle);
+    padding-top: 10px;
   }
 
   .only-checked-label {
@@ -772,7 +729,7 @@
     box-shadow: var(--shadow-md);
   }
 
-  /* ================= 5. 右側固定結算面版 (固定於畫面原地) ================= */
+  /* ================= 5. 右側固定結算面版 (極致精簡) ================= */
   .right-sidebar {
     height: 100%;
     min-height: 0;
@@ -836,15 +793,15 @@
     overflow: hidden;
   }
 
-  /* 剩餘額度主看盤 (超顯眼高對比森林綠主看盤) */
+  /* 剩餘額度主看盤 */
   .hero-balance-box {
     background: linear-gradient(135deg, #194635 0%, #0E2F23 100%);
     border: 1px solid rgba(255, 255, 255, 0.16);
     border-radius: var(--radius-lg);
-    padding: 16px 18px;
+    padding: 18px 20px;
     display: flex;
     flex-direction: column;
-    gap: 6px;
+    gap: 4px;
     position: relative;
     flex-shrink: 0;
     box-shadow: 0 6px 20px rgba(14, 47, 35, 0.22);
@@ -866,7 +823,7 @@
   }
 
   .hero-label {
-    font-size: 13px;
+    font-size: 13.5px;
     font-weight: 800;
     color: #9AE6B4;
     letter-spacing: 0.02em;
@@ -890,39 +847,6 @@
   .hero-balance-box.exceeded .hero-amount {
     color: #FFFFFF;
     text-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
-  }
-
-  .hero-progress-wrap {
-    height: 6px;
-    background: rgba(255, 255, 255, 0.2);
-    border-radius: 4px;
-    overflow: hidden;
-    margin: 4px 0 2px 0;
-  }
-
-  .hero-progress-bar {
-    height: 100%;
-    background: linear-gradient(90deg, #34D399 0%, #10B981 100%);
-    border-radius: 4px;
-    transition: width 0.3s ease, background 0.3s ease;
-    width: 0%;
-  }
-
-  .hero-balance-box.exceeded .hero-progress-bar {
-    background: linear-gradient(90deg, #F87171 0%, #EF4444 100%);
-  }
-
-  .hero-balance-sub {
-    font-size: 12px;
-    color: #E2F2E7;
-    font-weight: 600;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-  }
-
-  .hero-balance-box.exceeded .hero-balance-sub {
-    color: #FEE2E2;
   }
 
   /* 條列數值 */
@@ -991,7 +915,7 @@
     color: #8C640A;
   }
 
-  /* 已選項目清單 (自動填滿底部剩餘空間並滾動) */
+  /* 已選項目清單 */
   .selected-summary-box {
     border-top: 1px solid var(--border-color);
     padding-top: 12px;
@@ -1102,46 +1026,20 @@
     border-color: #FCA5A5;
   }
 
-  /* 免責聲明與警語區塊 */
-  .disclaimer-box {
-    margin-top: 6px;
-    padding: 8px 10px;
-    background: #FFFDF5;
-    border: 1px dashed var(--gold);
-    border-radius: 6px;
-    font-size: 11px;
-    line-height: 1.45;
-    color: var(--text-muted);
-    flex-shrink: 0;
-  }
-
-  .disclaimer-title {
-    font-weight: 700;
-    color: var(--gold-dark);
-    margin-bottom: 2px;
-    display: flex;
-    align-items: center;
-    gap: 4px;
-  }
-
-  .disclaimer-text {
-    color: #786C5A;
-  }
-
   .selected-empty-text {
     text-align: center;
     color: var(--text-light);
     font-size: 12.5px;
-    padding: 14px 0;
+    padding: 24px 0;
   }
 
-  /* ================= 6. 費率與代碼管理視圖 (左側固定，右側獨立滾動) ================= */
+  /* ================= 6. 費率與代碼管理視圖 ================= */
   .settings-layout {
     flex: 1;
     height: 100%;
     min-height: 0;
     display: grid;
-    grid-template-columns: 390px minmax(0, 1fr);
+    grid-template-columns: 400px minmax(0, 1fr);
     gap: 20px;
     align-items: stretch;
     overflow: hidden;
@@ -1409,6 +1307,33 @@
 
   .cases-search-wrap {
     width: 250px;
+    position: relative;
+    display: flex;
+    align-items: center;
+  }
+
+  .cases-search-wrap .search-icon {
+    position: absolute;
+    left: 12px;
+    color: var(--text-light);
+    pointer-events: none;
+  }
+
+  .cases-search-input {
+    width: 100%;
+    background: #F4F7F2;
+    border: 1.5px solid transparent;
+    border-radius: 8px;
+    padding: 8px 12px 8px 34px;
+    font-size: 13px;
+    color: var(--text-main);
+    outline: none;
+    transition: all 0.2s;
+  }
+
+  .cases-search-input:focus {
+    background: #FFFFFF;
+    border-color: var(--pine-primary);
   }
 
   .btn-new-calc {
@@ -1678,6 +1603,76 @@
     background: #6EE7B7;
   }
 
+  /* ================= 6.8 系統說明視圖 ================= */
+  .info-layout {
+    flex: 1;
+    height: 100%;
+    min-height: 0;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    padding-right: 6px;
+    scrollbar-gutter: stable;
+  }
+
+  .info-card {
+    background: #FFFFFF;
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-xl);
+    padding: 22px 26px;
+    box-shadow: var(--shadow-sm);
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .info-card-title {
+    font-size: 17px;
+    font-weight: 800;
+    color: var(--pine-dark);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    border-bottom: 1.5px solid var(--border-subtle);
+    padding-bottom: 10px;
+  }
+
+  .info-card-body {
+    font-size: 14px;
+    line-height: 1.7;
+    color: var(--text-main);
+  }
+
+  .info-disclaimer-highlight {
+    background: #FFFDF5;
+    border: 1.5px dashed var(--gold);
+    border-radius: var(--radius-md);
+    padding: 16px 20px;
+    font-size: 13.5px;
+    line-height: 1.7;
+    color: #634C10;
+  }
+
+  .info-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 8px;
+    font-size: 13.5px;
+  }
+
+  .info-table th, .info-table td {
+    border: 1px solid var(--border-color);
+    padding: 8px 12px;
+    text-align: left;
+  }
+
+  .info-table th {
+    background: #F4F7F2;
+    color: var(--pine-dark);
+    font-weight: 800;
+  }
+
   /* ================= 7. 模態視窗與 Toast ================= */
   .modal-veil {
     position: fixed;
@@ -1777,7 +1772,7 @@
 </head>
 <body>
 
-  <!-- 1. 頂部深綠主導航列 (無 Emoji) -->
+  <!-- 1. 頂部深綠主導航列 -->
   <header class="header-nav">
     <div class="brand-group">
       <div class="brand-title serif">
@@ -1794,6 +1789,9 @@
       </button>
       <button type="button" class="nav-tab-btn" data-view="settingsView">
         費率與代碼管理
+      </button>
+      <button type="button" class="nav-tab-btn" data-view="infoView">
+        系統說明
       </button>
     </div>
 
@@ -1833,20 +1831,11 @@
       </div>
 
       <!-- 聘僱外籍看護 Toggle -->
-      <div class="toggle-switch-wrap" id="fwToggleWrap" title="聘僱外籍看護額度為原本 30%">
+      <div class="toggle-switch-wrap" id="fwToggleWrap" title="聘僱外籍看護">
         <div class="toggle-switch">
           <div class="toggle-knob"></div>
         </div>
-        <span class="toggle-text" id="fwLabelText">聘僱外籍看護 (30% 額度上限)</span>
-      </div>
-
-      <!-- C 碼計算模式切換 (實務單月拆堂 vs 衛福部整包登錄) -->
-      <div class="filter-item" id="cCodeModeFilterItem">
-        <span class="filter-label">C 碼計算模式：</span>
-        <div class="segmented-control c-mode-seg" id="cCodeModeGroup">
-          <button type="button" class="seg-btn active" data-cmode="SPLIT" title="依本月實際排堂 ($1,500/次，CC01為$1,000) 精準試算當月額度">實務單月拆堂</button>
-          <button type="button" class="seg-btn" data-cmode="FULL" title="衛福部登錄：依官方整組組合價登錄試算">衛福部整包登錄</button>
-        </div>
+        <span class="toggle-text" id="fwLabelText">聘僱外籍看護</span>
       </div>
 
     </div>
@@ -1867,18 +1856,10 @@
       <!-- 左側項目列表區 -->
       <div class="left-workspace">
         
-        <!-- 分類與搜尋列面板 -->
+        <!-- 分類面板 -->
         <div class="filter-panel-card">
           <div class="category-pill-row" id="catTabs"></div>
           
-          <div class="search-input-wrap">
-            <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-              <circle cx="11" cy="11" r="8"></circle>
-              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
-            </svg>
-            <input type="text" id="searchInput" class="search-input" placeholder="搜尋代碼 (如 BA01, BD, CA, CB, CC, CD) 或名稱...">
-          </div>
-
           <div class="filter-sub-bar">
             <label class="only-checked-label">
               <input type="checkbox" id="onlyCheckedBox">
@@ -1893,7 +1874,7 @@
 
         <div id="emptyStateBox" class="empty-state-box hidden">
           <div class="empty-title">未找到符合條件的項目</div>
-          <div class="empty-sub">此分類目前暫無項目</div>
+          <div class="empty-sub">此分類目前暫無勾選或自訂項目</div>
           <button type="button" class="btn-show-all-items" id="btnShowAllItems">
             顯示所有服務項目
           </button>
@@ -1901,7 +1882,7 @@
 
       </div>
 
-      <!-- 右側固定結算看板 -->
+      <!-- 右側固定結算看板 (已移除補助金額、進度條、百分比與免責聲明) -->
       <aside class="right-sidebar">
         <div class="summary-card">
           
@@ -1923,17 +1904,11 @@
 
           <div class="summary-card-body">
             
-            <!-- 補助剩餘額度主看盤 -->
+            <!-- 補助剩餘額度主看盤 (簡約大氣) -->
             <div class="hero-balance-box" id="heroBalanceCard">
               <div class="hero-balance-top">
                 <span class="hero-label" id="heroLabelTitle">補助剩餘額度</span>
                 <span class="hero-amount num" id="remainAmt">$10,020</span>
-              </div>
-              <div class="hero-progress-wrap">
-                <div class="hero-progress-bar" id="heroProgressBar" style="width: 0%;"></div>
-              </div>
-              <div class="hero-balance-sub" id="heroBalanceSub">
-                <span>已用額度：<b id="usagePercentText" class="num">0%</b></span>
               </div>
             </div>
 
@@ -1946,10 +1921,6 @@
               <div class="stat-line">
                 <span class="lbl">本月核定額度</span>
                 <span class="val num" id="usedAmt">$0</span>
-              </div>
-              <div class="stat-line">
-                <span class="lbl">政府補助金額</span>
-                <span class="val num" id="govtSubsidyAmt" style="color:var(--pine-primary);">$0</span>
               </div>
               <div class="stat-line" id="overCostRow" style="display:none;">
                 <span class="lbl" style="color:var(--alert);font-weight:700;">超出額度 (100%自費)</span>
@@ -1977,14 +1948,6 @@
               </div>
             </div>
 
-            <!-- 免責聲明與注意事項警語 -->
-            <div class="disclaimer-box">
-              <div class="disclaimer-title">免責聲明與注意事項</div>
-              <div class="disclaimer-text">
-                本工具試算結果僅供照顧規劃與費用預估參考，不具任何法律效力。實際核定額度、給付項目及民眾自付金額，概以主管機關、長照管理中心及特約服務單位最終審核與實際核銷為準，本試算系統及開發者不負任何法律或財務責任。
-              </div>
-            </div>
-
           </div>
 
         </div>
@@ -1999,15 +1962,15 @@
         <div class="cases-header-card">
           <div class="cases-header-left">
             <div class="cases-main-title serif">個案試算紀錄庫</div>
-            <div class="cases-sub-title">已儲存 <span id="casesTotalCountText" class="num font-bold" style="font-weight:800;color:var(--pine-dark);">0</span> 筆個案紀錄，隨時點擊「還原此試算」即可完整載入個案當下的等級、身分與全部勾選項目。</div>
+            <div class="cases-sub-title">已儲存 <span id="casesTotalCountText" class="num font-bold" style="font-weight:800;color:var(--pine-dark);">0</span> 筆個案紀錄，點擊「還原此試算」即可完整載入個案當下的等級、身分與全部勾選項目。</div>
           </div>
           <div class="cases-header-right">
-            <div class="search-input-wrap cases-search-wrap">
+            <div class="cases-search-wrap">
               <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
                 <circle cx="11" cy="11" r="8"></circle>
                 <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
               </svg>
-              <input type="text" id="casesSearchInput" class="search-input" placeholder="搜尋個案姓名或備註...">
+              <input type="text" id="casesSearchInput" class="cases-search-input" placeholder="搜尋個案姓名或備註...">
             </div>
             <button type="button" class="btn-new-calc" id="btnNewCalcFromCases">
               ＋ 建立新個案試算
@@ -2030,10 +1993,29 @@
       </div>
     </main>
 
-    <!-- 3.2 費率與代碼管理檢視 -->
+    <!-- 3.3 費率與代碼管理檢視 -->
     <main id="settingsView" class="settings-layout hidden">
       
       <div class="settings-left-col">
+        
+        <!-- C 碼計算模式設定卡片 -->
+        <div class="settings-card">
+          <div class="settings-card-title serif">
+            專業服務 (C 碼) 計算模式設定
+          </div>
+          <div class="form-group">
+            <label>計算模式切換：</label>
+            <div class="segmented-control c-mode-seg" id="cCodeModeGroup" style="margin-top: 4px;">
+              <button type="button" class="seg-btn active" data-cmode="SPLIT" title="依本月實際排堂 ($1,500/次，CC01為$1,000) 精準試算當月額度">實務單月拆堂</button>
+              <button type="button" class="seg-btn" data-cmode="FULL" title="衛福部登錄：依官方整組組合價登錄試算">衛福部整包登錄</button>
+            </div>
+            <div style="font-size: 12px; color: var(--text-muted); line-height: 1.55; margin-top: 8px; background: #F6F9F4; padding: 8px 10px; border-radius: 6px;">
+              • <b>實務單月拆堂</b>：以每堂 $1,500（CC01為 $1,000）按月實際排定次數計入當月額度，符合照服實務排程。<br>
+              • <b>衛福部整包登錄</b>：依官方核定組合總價一次性登錄與扣抵額度。
+            </div>
+          </div>
+        </div>
+
         <!-- 新增自訂服務項目卡片 -->
         <div class="settings-card">
           <div class="settings-card-title serif">
@@ -2058,7 +2040,7 @@
           <button type="button" class="btn-primary" id="addItemBtn">確認新增項目</button>
         </div>
 
-        <!-- 新增自訂分類卡片 (無 Emoji 欄位) -->
+        <!-- 新增自訂分類卡片 -->
         <div class="settings-card">
           <div class="settings-card-title serif">
             新增自訂分類
@@ -2080,6 +2062,7 @@
             </div>
           </div>
         </div>
+
       </div>
 
       <!-- 右側管理清單 -->
@@ -2088,6 +2071,90 @@
           項目列表 (點擊展開/收合，修改立即生效)
         </div>
         <div id="settingsList"></div>
+      </div>
+
+    </main>
+
+    <!-- 3.4 系統說明檢視 -->
+    <main id="infoView" class="info-layout hidden">
+      
+      <!-- 免責聲明 -->
+      <div class="info-card">
+        <div class="info-card-title serif">
+          免責聲明與法規注意事項
+        </div>
+        <div class="info-disclaimer-highlight">
+          <b>重要聲明：</b>本工具之試算結果僅供照顧管理規劃、個案諮詢與費用預估參考，不具備任何法律效力或正式核銷依據。實際之失能等級認定、核定給付額度、各項照顧服務之給付項目及民眾應負擔自付額，概以主管機關（衛生福利部）、地方長期照顧管理中心及特約長照服務機構之最終審核、正式派案與實際核銷資料為準。本系統及開發者不承擔因使用本工具衍生之任何法律、行政或財務爭議責任。
+        </div>
+      </div>
+
+      <!-- 長照額度與身分別對照說明 -->
+      <div class="info-card">
+        <div class="info-card-title serif">
+          長照給付額度與部分負擔比率
+        </div>
+        <div class="info-card-body">
+          <p>長照 2.0 / 3.0 之照顧及專業服務給付額度（第一類）依失能等級（CMS 2～8 級）核定每月最高給付額度，各級給付上限如下：</p>
+          <table class="info-table num">
+            <thead>
+              <tr>
+                <th>CMS 失能等級</th>
+                <th>第 2 級</th>
+                <th>第 3 級</th>
+                <th>第 4 級</th>
+                <th>第 5 級</th>
+                <th>第 6 級</th>
+                <th>第 7 級</th>
+                <th>第 8 級</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><b>每月標準額度</b></td>
+                <td>$10,020</td>
+                <td>$15,480</td>
+                <td>$18,580</td>
+                <td>$24,100</td>
+                <td>$28,070</td>
+                <td>$32,090</td>
+                <td>$36,180</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <div style="margin-top: 14px;">
+            <p><b>福利身分部分負擔比例：</b></p>
+            <ul style="padding-left: 20px; margin-top: 4px;">
+              <li><b>一般戶</b>：政府補助 84%，民眾自付 <b>16%</b>。</li>
+              <li><b>中低收入戶</b>：政府補助 95%，民眾自付 <b>5%</b>。</li>
+              <li><b>低收入戶</b>：政府全額補助 100%，民眾自付 <b>0%</b>。</li>
+              <li><b>聘僱外籍家庭看護工者</b>：照顧及專業服務給付額度為原等級額度之 30% 上限。</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- 專業服務 (C 碼) 與特殊項目計算規則 -->
+      <div class="info-card">
+        <div class="info-card-title serif">
+          特殊項目與 C 碼專業服務規則
+        </div>
+        <div class="info-card-body">
+          <ul style="padding-left: 20px; display:flex; flex-direction:column; gap:8px;">
+            <li>
+              <b>專業服務 (C 碼) 計費：</b>
+              本系統支援「實務單月拆堂」與「衛福部整包登錄」兩種模式（可在「費率與代碼管理」中切換）。單月拆堂每堂為 $1,500（CC01 為 $1,000），方便社工與個管師按當月實際服務排程精準規劃額度。
+            </li>
+            <li>
+              <b>非獨居共用家務項目 (BA15-2 / BA16-2)：</b>
+              依長照支付規範，非獨居個案之共用區域家務及代購服務，採「50% 額度給付（計算部分負擔）+ 50% 民眾全額自費」拆分計算。
+            </li>
+            <li>
+              <b>超額自費：</b>
+              當月選取項目核定總額若超過核定給付額度，超出之額度將以 100% 全額自費列入民眾應自付金額中。
+            </li>
+          </ul>
+        </div>
       </div>
 
     </main>
@@ -2166,7 +2233,6 @@
     LOW: { label: "低收入戶", rate: 0.00, badge: "0%" }
   };
 
-  /* 預設標準分類 (無 Emoji) */
   var DEFAULT_CATEGORIES = [
     { id: "BA", label: "BA 居家服務", isDefault: true },
     { id: "BB", label: "BB 日間照顧", isDefault: true },
@@ -2193,7 +2259,6 @@
     "8": { full: 1040, half: 520 }
   };
 
-  /* 最新官方標準項目庫 (BD併入BB與BC，C碼全系列整合) */
   var DEFAULT_ITEMS = [
     /* BA 居家服務 (27項) */
     {itemId:"BA01", code:"BA01", name:"基本身體清潔", unitPrice:260, isCustom:false, category:"BA"},
@@ -2226,21 +2291,21 @@
     {itemId:"BA23", code:"BA23", name:"協助洗頭", unitPrice:200, isCustom:false, category:"BA"},
     {itemId:"BA24", code:"BA24", name:"協助排泄", unitPrice:220, isCustom:false, category:"BA"},
 
-    /* BB 日間照顧 (含BD社區服務，共5項) */
+    /* BB 日間照顧 (共5項) */
     {itemId:"BB_FULL", code:"BB", name:"日間照顧－全天 (依等級)", unitPrice:0, isCustom:false, category:"BB", dynamic:"daycare", priceKey:"full", noWeekly:false},
     {itemId:"BB_HALF", code:"BB", name:"日間照顧－半天 (依等級)", unitPrice:0, isCustom:false, category:"BB", dynamic:"daycare", priceKey:"half", noWeekly:false},
     {itemId:"BB_BD01", code:"BD01", name:"社區式協助沐浴", unitPrice:200, isCustom:false, category:"BB"},
     {itemId:"BB_BD02", code:"BD02", name:"社區式晚餐", unitPrice:150, isCustom:false, category:"BB"},
     {itemId:"BB_BD03", code:"BD03", name:"社區式服務交通接送", unitPrice:115, isCustom:false, category:"BB"},
     
-    /* BC 家庭托顧 (含BD社區服務，共5項) */
+    /* BC 家庭托顧 (共5項) */
     {itemId:"BC_FULL", code:"BC", name:"家庭托顧－全天 (依等級)", unitPrice:0, isCustom:false, category:"BC", dynamic:"foster", priceKey:"full", noWeekly:false},
     {itemId:"BC_HALF", code:"BC", name:"家庭托顧－半天 (依等級)", unitPrice:0, isCustom:false, category:"BC", dynamic:"foster", priceKey:"half", noWeekly:false},
     {itemId:"BC_BD01", code:"BD01", name:"社區式協助沐浴", unitPrice:200, isCustom:false, category:"BC"},
     {itemId:"BC_BD02", code:"BD02", name:"社區式晚餐", unitPrice:150, isCustom:false, category:"BC"},
     {itemId:"BC_BD03", code:"BD03", name:"社區式服務交通接送", unitPrice:115, isCustom:false, category:"BC"},
 
-    /* CA~CD 專業服務 (全部C碼放一起，共8項) */
+    /* CA~CD 專業服務 (共8項) */
     {itemId:"CA07", code:"CA07", name:"IADLs 復能、ADLs 復能照護", unitPrice:4500, sessionPrice:1500, totalSessions:3, isCustom:false, category:"CA", isCCode:true, noWeekly:true},
     {itemId:"CA08", code:"CA08", name:"個別化服務計畫 (ISP) 擬定與執行", unitPrice:6000, sessionPrice:1500, totalSessions:4, isCustom:false, category:"CA", isCCode:true, noWeekly:true},
     {itemId:"CB01a", code:"CB01a", name:"營養照護", unitPrice:4500, sessionPrice:1500, totalSessions:3, isCustom:false, category:"CA", isCCode:true, noWeekly:true},
@@ -2262,10 +2327,9 @@
     cmsLevel: "2",
     identityType: "NORMAL",
     foreignWorker: false,
-    cCodeMode: "SPLIT", // "SPLIT" (實務單月拆堂) 或 "FULL" (衛福部整包登錄)
+    cCodeMode: "SPLIT",
     quantities: {},
     activeCategory: "ALL",
-    searchTerm: "",
     onlyChecked: false,
     collapsedGroups: {}
   };
@@ -2281,7 +2345,6 @@
     cCodeModeGroup: document.getElementById("cCodeModeGroup"),
     quotaHint: document.getElementById("quotaHint"),
     catTabs: document.getElementById("catTabs"),
-    searchInput: document.getElementById("searchInput"),
     onlyCheckedBox: document.getElementById("onlyCheckedBox"),
     checkedCountSpan: document.getElementById("checkedCountSpan"),
     filterTotalCountText: document.getElementById("filterTotalCountText"),
@@ -2293,12 +2356,8 @@
     usedAmt: document.getElementById("usedAmt"),
     copayAmt: document.getElementById("copayAmt"),
     copayRateBadge: document.getElementById("copayRateBadge"),
-    usagePercentText: document.getElementById("usagePercentText"),
     heroBalanceCard: document.getElementById("heroBalanceCard"),
     heroLabelTitle: document.getElementById("heroLabelTitle"),
-    heroBalanceSub: document.getElementById("heroBalanceSub"),
-    heroProgressBar: document.getElementById("heroProgressBar"),
-    govtSubsidyAmt: document.getElementById("govtSubsidyAmt"),
     overCostRow: document.getElementById("overCostRow"),
     overCostAmt: document.getElementById("overCostAmt"),
     selectedBadgeCount: document.getElementById("selectedBadgeCount"),
@@ -2371,7 +2430,7 @@
 
   function cloneItem(i) { return Object.assign({}, i); }
 
-  /* ---------------- 儲存與讀取 (v7: 包含個案紀錄庫) ---------------- */
+  /* ---------------- 儲存與讀取 ---------------- */
   function loadAll() {
     var rawLib = null;
     var rawState = null;
@@ -2427,9 +2486,7 @@
     var savedMap = {};
     var customItems = [];
     loadedItems.forEach(function(it){
-      if (it.category === "GA" || (it.itemId && it.itemId.indexOf("GA") === 0)) {
-        return;
-      }
+      if (it.category === "GA" || (it.itemId && it.itemId.indexOf("GA") === 0)) return;
       if (it.isCustom) {
         customItems.push(it);
       } else {
@@ -2464,9 +2521,7 @@
       if (st) {
         if (st.activeCategory === "GA") st.activeCategory = "ALL";
         if (st.quantities && st.quantities["BA16"]) {
-          if (!st.quantities["BA16_1"]) {
-            st.quantities["BA16_1"] = st.quantities["BA16"];
-          }
+          if (!st.quantities["BA16_1"]) st.quantities["BA16_1"] = st.quantities["BA16"];
           delete st.quantities["BA16"];
         }
         appState = Object.assign(appState, st);
@@ -2563,6 +2618,7 @@
     renderSummary();
   });
 
+  /* C 碼計算模式切換事件 (位於設定中) */
   if (els.cCodeModeGroup) {
     els.cCodeModeGroup.addEventListener("click", function(e) {
       var btn = e.target.closest(".seg-btn");
@@ -2574,7 +2630,7 @@
         persist();
         renderItemList();
         renderSummary();
-        showToast(mode === "SPLIT" ? "已切換為「實務單月拆堂模式」" : "已切換為「衛福部整包登錄模式」");
+        showToast(mode === "SPLIT" ? "已將 C 碼模式設定為「實務單月拆堂」" : "已將 C 碼模式設定為「衛福部整包登錄」");
       }
     });
   }
@@ -2611,6 +2667,7 @@
     document.getElementById("calcView").classList.toggle("hidden", targetViewId !== "calcView");
     document.getElementById("casesView").classList.toggle("hidden", targetViewId !== "casesView");
     document.getElementById("settingsView").classList.toggle("hidden", targetViewId !== "settingsView");
+    document.getElementById("infoView").classList.toggle("hidden", targetViewId !== "infoView");
 
     if (targetViewId === "casesView") {
       renderCasesList();
@@ -2654,12 +2711,7 @@
     renderItemList();
   });
 
-  /* 搜尋與篩選勾選項目 */
-  els.searchInput.addEventListener("input", function(e) {
-    appState.searchTerm = e.target.value.trim().toLowerCase();
-    renderItemList();
-  });
-
+  /* 篩選勾選項目 */
   els.onlyCheckedBox.addEventListener("change", function(e) {
     appState.onlyChecked = e.target.checked;
     renderItemList();
@@ -2667,9 +2719,7 @@
 
   els.btnShowAllItems.addEventListener("click", function() {
     appState.activeCategory = "ALL";
-    appState.searchTerm = "";
     appState.onlyChecked = false;
-    els.searchInput.value = "";
     els.onlyCheckedBox.checked = false;
     persist();
     renderCatTabs();
@@ -2692,11 +2742,6 @@
       var qty = clampInt(appState.quantities[item.itemId]);
       if (appState.onlyChecked && qty <= 0) {
         return false;
-      }
-      if (appState.searchTerm) {
-        var matchCode = (item.code || "").toLowerCase().indexOf(appState.searchTerm) > -1;
-        var matchName = (item.name || "").toLowerCase().indexOf(appState.searchTerm) > -1;
-        if (!matchCode && !matchName) return false;
       }
       return true;
     });
@@ -2816,7 +2861,7 @@
     }).join("");
   }
 
-  /* ---------------- 結算看板與右側面板渲染 (超出額度 100% 全額自付，BA15-2 拆半) ---------------- */
+  /* ---------------- 結算看板與右側面板渲染 (簡約設計) ---------------- */
   function renderSummary() {
     var baseQuota = CMS_LEVELS[appState.cmsLevel] || 0;
     var quota = appState.foreignWorker ? Math.round(baseQuota * FOREIGN_WORKER_RATE) : baseQuota;
@@ -2853,35 +2898,17 @@
       }
     });
 
-    // 額度內與超出額度拆解 (超出部分 100% 全額自費)
     var withinQuota = Math.min(totalQuotaClaimed, quota);
     var exceededQuota = Math.max(0, totalQuotaClaimed - quota);
-
-    // 額度內部分負擔 (16% / 5% / 0%)
     var withinCopay = Math.round(withinQuota * identity.rate);
-
-    // 政府補助金額 (額度內總額 - 額度內民眾自付)
-    var govtSubsidy = withinQuota - withinCopay;
-
-    // 超出額度自費金額 (100% 由民眾全額負擔) + 項目固定自費 (如 BA15-2 的 50%)
     var totalSelfPayPortion = exceededQuota + totalDirectSelfPay;
-
-    // 民眾總應自付 = 額度內部分負擔 + 超額自費 + 固定自費
     var totalUserPay = withinCopay + totalSelfPayPortion;
-
-    // 補助剩餘額度
     var remain = quota - totalQuotaClaimed;
 
     els.quotaHint.textContent = "$" + fmt(quota);
     els.sidebarQuotaVal.textContent = "$" + fmt(quota);
     els.usedAmt.textContent = "$" + fmt(totalBilled);
-    els.govtSubsidyAmt.textContent = "$" + fmt(govtSubsidy);
     els.copayAmt.textContent = "$" + fmt(totalUserPay);
-
-    var usagePct = quota > 0 ? Math.min(100, Math.round((totalQuotaClaimed / quota) * 100)) : 0;
-    if (els.heroProgressBar) {
-      els.heroProgressBar.style.width = usagePct + "%";
-    }
 
     if (totalQuotaClaimed > quota || totalDirectSelfPay > 0) {
       els.overCostRow.style.display = "flex";
@@ -2890,16 +2917,11 @@
         els.heroBalanceCard.classList.add("exceeded");
         els.heroLabelTitle.textContent = "已超出補助額度 (超額 100% 自費)";
         els.remainAmt.textContent = "-$" + fmt(exceededQuota);
-        var overPct = quota > 0 ? Math.round((totalQuotaClaimed / quota) * 100) : 0;
-        els.heroBalanceSub.innerHTML = '<span>已用額度：<b class="num">' + overPct + '%</b> (超額 $' + fmt(exceededQuota) + ')</span>';
         els.copayRateBadge.textContent = identity.badge + " + 自費";
-        if (els.heroProgressBar) els.heroProgressBar.style.width = "100%";
       } else {
         els.heroBalanceCard.classList.remove("exceeded");
         els.heroLabelTitle.textContent = "補助剩餘額度";
         els.remainAmt.textContent = "$" + fmt(remain);
-        var pct = quota > 0 ? Math.round((totalQuotaClaimed / quota) * 100) : 0;
-        els.heroBalanceSub.innerHTML = '<span>已用額度：<b class="num">' + pct + '%</b> (含自費 $' + fmt(totalDirectSelfPay) + ')</span>';
         els.copayRateBadge.textContent = identity.badge + (totalDirectSelfPay > 0 ? " + 自費" : "");
       }
     } else {
@@ -2907,8 +2929,6 @@
       els.heroBalanceCard.classList.remove("exceeded");
       els.heroLabelTitle.textContent = "補助剩餘額度";
       els.remainAmt.textContent = "$" + fmt(remain);
-      var pct2 = quota > 0 ? Math.round((totalQuotaClaimed / quota) * 100) : 0;
-      els.heroBalanceSub.innerHTML = '<span>已用額度：<b class="num">' + pct2 + '%</b></span>';
       els.copayRateBadge.textContent = identity.badge;
     }
 
@@ -3000,20 +3020,10 @@
       var targetItem = itemLibrary.find(function(i){ return i.itemId === jumpId; });
       if (!targetItem) return;
 
-      // 若目前所處分類不含該項目，或被搜尋條件過濾，自動切換至該分類並清空搜尋以確保看得到卡片
       var needReRender = false;
       if (appState.activeCategory !== "ALL" && appState.activeCategory !== targetItem.category) {
         appState.activeCategory = targetItem.category;
         needReRender = true;
-      }
-      if (appState.searchTerm) {
-        var matchCode = (targetItem.code || "").toLowerCase().indexOf(appState.searchTerm) > -1;
-        var matchName = (targetItem.name || "").toLowerCase().indexOf(appState.searchTerm) > -1;
-        if (!matchCode && !matchName) {
-          appState.searchTerm = "";
-          els.searchInput.value = "";
-          needReRender = true;
-        }
       }
 
       if (needReRender) {
@@ -3021,13 +3031,12 @@
         renderItemList();
       }
 
-      // 平滑滾動至該項目卡片並觸發高亮提示
       setTimeout(function() {
         var targetCard = els.itemList.querySelector('.item-card[data-item-id="' + jumpId + '"]');
         if (targetCard) {
           targetCard.scrollIntoView({ behavior: "smooth", block: "center" });
           targetCard.classList.remove("highlight-flash");
-          void targetCard.offsetWidth; // 強制重繪以重播動畫
+          void targetCard.offsetWidth;
           targetCard.classList.add("highlight-flash");
           setTimeout(function(){
             targetCard.classList.remove("highlight-flash");
@@ -3103,7 +3112,7 @@
     els.settingsList.innerHTML = html;
   }
 
-  /* ---------------- 新增與管理自訂分類 (無 Emoji) ---------------- */
+  /* ---------------- 新增與管理自訂分類 ---------------- */
   document.getElementById("addCategoryBtn").addEventListener("click", function() {
     var catId = els.newCatId.value.trim().toUpperCase();
     var catLabel = els.newCatLabel.value.trim();
@@ -3275,7 +3284,7 @@
     if (els.casesListGrid) {
       els.casesListGrid.innerHTML = filtered.map(function(c) {
         var identityObj = IDENTITIES[c.identityType] || IDENTITIES.NORMAL;
-        var fwBadge = c.foreignWorker ? '<span class="case-badge fw">外看30%</span>' : '';
+        var fwBadge = c.foreignWorker ? '<span class="case-badge fw">外籍看護</span>' : '';
         var cmodeBadge = '<span class="case-badge cmode">' + (c.cCodeMode === 'FULL' ? 'C碼: 衛福部整包' : 'C碼: 單月拆堂') + '</span>';
         
         var itemsChips = (Array.isArray(c.selectedSnapshot) ? c.selectedSnapshot : []).map(function(s){
@@ -3354,7 +3363,7 @@
     if (els.saveModalCms) els.saveModalCms.textContent = "第 " + appState.cmsLevel + " 級";
     if (els.saveModalIdentity) els.saveModalIdentity.textContent = identity.label + " (" + identity.badge + ")";
     if (els.saveModalCMode) els.saveModalCMode.textContent = (appState.cCodeMode === "FULL" ? "衛福部整包登錄" : "實務單月拆堂");
-    if (els.saveModalFw) els.saveModalFw.textContent = appState.foreignWorker ? "有 (30%上限)" : "無";
+    if (els.saveModalFw) els.saveModalFw.textContent = appState.foreignWorker ? "有" : "無";
     if (els.saveModalItemsCount) els.saveModalItemsCount.textContent = count + " 項";
     if (els.saveModalUsed) els.saveModalUsed.textContent = "$" + fmt(totalBilled);
     if (els.saveModalCopay) els.saveModalCopay.textContent = "$" + fmt(totalUserPay);
@@ -3431,7 +3440,6 @@
 
     if (!Array.isArray(savedCases)) savedCases = [];
 
-    // 檢查是否有同名個案 (同名個案直接更新覆蓋，不產生重複紀錄)
     var existingIndex = -1;
     for (var i = 0; i < savedCases.length; i++) {
       var c = savedCases[i];
