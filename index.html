@@ -861,7 +861,7 @@
     box-shadow: var(--shadow-md);
   }
 
-  /* ================= 5. 右側固定結算面版 (大氣分行版面) ================= */
+  /* ================= 5. 右側固定結算面版 ================= */
   .right-sidebar {
     height: 100%;
     min-height: 0;
@@ -1929,7 +1929,7 @@
   <header class="header-nav">
     <div class="brand-group">
       <div class="brand-title serif">
-        長照 3.0 額度試算系統
+        照顧及專業服務試算系統
       </div>
     </div>
 
@@ -3123,7 +3123,7 @@
     }).join("");
   }
 
-  /* ---------------- 結算看板與右側面板渲染 (大氣分行結構) ---------------- */
+  /* ---------------- 結算看板與右側面板渲染 ---------------- */
   function renderSummary() {
     var baseQuota = CMS_LEVELS[appState.cmsLevel] || 0;
     var quota = appState.foreignWorker ? Math.round(baseQuota * FOREIGN_WORKER_RATE) : baseQuota;
