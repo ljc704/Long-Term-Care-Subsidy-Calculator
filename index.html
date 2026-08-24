@@ -553,7 +553,7 @@
   }
 
   .dash-col {
-    padding: 18px 24px;
+    padding: 12px 20px;
     display: flex;
     flex-direction: column;
     justify-content: center;
@@ -636,7 +636,7 @@
   }
 
   .hero-val {
-    font-size: 38px;
+    font-size: 32px;
     font-weight: 900;
     font-family: 'JetBrains Mono', monospace;
     color: #FFEA9E; /* 柔和且高對比的淡金色 */
@@ -658,11 +658,23 @@
     gap: 8px;
     border-right: 1px solid var(--border-color);
   }
+  
   .stat-row {
     display: flex;
     justify-content: space-between;
     align-items: center;
+    padding: 12px 16px;
+    background: #F4F7F2;
+    border: 1px solid var(--border-subtle);
+    border-radius: 8px;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.02);
     font-size: 13.5px;
+  }
+  .dash-col-stats {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 12px;
   }
   .stat-row .lbl {
     color: var(--text-muted);
@@ -697,7 +709,7 @@
     font-weight: 800;
   }
   .copay-val {
-    font-size: 28px;
+    font-size: 24px;
     font-weight: 900;
     color: var(--gold-dark);
     font-family: 'JetBrains Mono', monospace;
@@ -1100,8 +1112,9 @@
 
   .summary-title-group {
     display: flex;
-    flex-direction: column;
-    gap: 2px;
+    flex-direction: row;
+    align-items: center;
+    gap: 10px;
   }
 
   .summary-title {
@@ -1784,6 +1797,21 @@
     color: #FFFFFF;
   }
 
+  .btn-edit-case {
+    background: var(--bg-card-subtle);
+    color: var(--pine-dark);
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    padding: 7px 10px;
+    font-size: 12.5px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .btn-edit-case:hover {
+    background: var(--border-subtle);
+  }
+
   .cases-nav-badge {
     background: rgba(255, 255, 255, 0.25);
     color: #FFFFFF;
@@ -2025,6 +2053,38 @@
   .hidden {
     display: none !important;
   }
+
+  .toast-progress {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    height: 3px;
+    background: var(--gold);
+    width: 100%;
+    border-radius: 0 0 8px 8px;
+    animation: toast-countdown 5s linear forwards;
+  }
+  @keyframes toast-countdown {
+    from { width: 100%; }
+    to { width: 0%; }
+  }
+  .toast-action-btn {
+    margin-left: 15px;
+    color: var(--gold);
+    text-decoration: underline;
+    cursor: pointer;
+    font-weight: bold;
+    background: none;
+    border: none;
+    padding: 0;
+    font-size: 14px;
+    pointer-events: auto;
+  }
+  .toast-action-btn:hover {
+    color: #FFFFFF;
+  }
+  #toast { overflow: hidden; pointer-events: none; }
+
 </style>
 </head>
 <body>
@@ -2474,6 +2534,22 @@
   </div>
 
   <!-- 確認模態視窗 -->
+  
+  <!-- Rename Case Modal -->
+  <div class="modal-veil hidden" id="renameCaseModal">
+    <div class="modal-card" style="max-width: 400px;">
+      <h3 style="margin-bottom:16px;">更改名稱</h3>
+      <div class="form-group" style="margin-bottom: 20px;">
+        <label for="renameCaseInput">新的個案名稱</label>
+        <input type="text" id="renameCaseInput" placeholder="例如：王阿姨">
+      </div>
+      <div class="modal-btns">
+        <button type="button" class="cancel" id="cancelRenameBtn">取消</button>
+        <button type="button" class="confirm pine" id="confirmRenameBtn">儲存</button>
+      </div>
+    </div>
+  </div>
+
   <div class="modal-veil hidden" id="modalVeil">
     <div class="modal-card">
       <h3 id="modalTitle">確認操作</h3>
@@ -3740,11 +3816,11 @@
               '</div>' +
             '</div>' +
             '<div class="case-card-footer">' +
-              '<button type="button" class="btn-restore-case" data-case-id="' + c.id + '">還原此試算</button>' +
+              '<button type="button" class="btn-restore-case" data-case-id="' + c.id + '">讀取此試算</button>' +
+              '<button type="button" class="btn-edit-case" data-edit-case-id="' + c.id + '">更改名稱</button>' +
               '<button type="button" class="btn-delete-case" data-del-case-id="' + c.id + '">刪除</button>' +
             '</div>' +
-          '</div>'
-        );
+          '</div>');
       }).join("");
     }
   }
@@ -3889,11 +3965,16 @@
       };
 
       savedCases[existingIndex] = updatedRecord;
-      currentLoadedCase = { id: updatedRecord.id, clientName: name };
+      appState.quantities = {};
+      currentLoadedCase = null;
       updateLoadedCaseIndicator();
+      persist();
       persistCases();
       renderCasesList();
       closeSaveCaseModal();
+      renderCatTabs();
+      renderItemList();
+      renderSummary();
       showToast("已成功更新【" + name + "】的試算紀錄！");
     } else {
       var caseId = "case_" + Date.now();
@@ -3914,11 +3995,16 @@
       };
 
       savedCases.unshift(newRecord);
-      currentLoadedCase = { id: caseId, clientName: name };
+      appState.quantities = {};
+      currentLoadedCase = null;
       updateLoadedCaseIndicator();
+      persist();
       persistCases();
       renderCasesList();
       closeSaveCaseModal();
+      renderCatTabs();
+      renderItemList();
+      renderSummary();
       showToast("已成功儲存【" + name + "】的個案試算紀錄！");
     }
   }
@@ -4005,6 +4091,12 @@
         restoreCaseRecord(cid);
         return;
       }
+      var editBtn = e.target.closest(".btn-edit-case");
+      if (editBtn) {
+        var eid = editBtn.getAttribute("data-edit-case-id");
+        renameCaseRecord(eid);
+        return;
+      }
       var delBtn = e.target.closest(".btn-delete-case");
       if (delBtn) {
         var did = delBtn.getAttribute("data-del-case-id");
@@ -4033,16 +4125,38 @@
   }
 
   document.getElementById("clearCalcBtn").addEventListener("click", function() {
-    openModal("全部清空", "確定要將所有選選項目的數量清空歸零嗎？", "alert", function() {
-      appState.quantities = {};
-      currentLoadedCase = null;
-      updateLoadedCaseIndicator();
-      persist();
-      renderCatTabs();
-      renderItemList();
-      renderSummary();
-      showToast("已清空所有試算項目");
+    var snapshot = Object.assign({}, appState.quantities);
+    var oldLoadedCase = currentLoadedCase ? Object.assign({}, currentLoadedCase) : null;
+    
+    appState.quantities = {};
+    currentLoadedCase = null;
+    updateLoadedCaseIndicator();
+    persist();
+    renderCatTabs();
+    renderItemList();
+    renderSummary();
+    
+    showToast('已清空所有選項 <button id="undoClearBtn" class="toast-action-btn">復原</button><div class="toast-progress"></div>', {
+      html: true,
+      interactive: true,
+      duration: 5000
     });
+    
+    setTimeout(function() {
+      var undoBtn = document.getElementById("undoClearBtn");
+      if (undoBtn) {
+        undoBtn.addEventListener("click", function() {
+          appState.quantities = snapshot;
+          currentLoadedCase = oldLoadedCase;
+          updateLoadedCaseIndicator();
+          persist();
+          renderCatTabs();
+          renderItemList();
+          renderSummary();
+          showToast("已復原！");
+        });
+      }
+    }, 10);
   });
 
   var modalVeil = document.getElementById("modalVeil");
@@ -4087,6 +4201,48 @@
     return String(s).replace(/[&<>"']/g, function(c){
       return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];
     });
+  }
+
+  var renameCaseModal = document.getElementById("renameCaseModal");
+  var renameCaseInput = document.getElementById("renameCaseInput");
+  var pendingRenameCaseId = null;
+
+  document.getElementById("cancelRenameBtn").addEventListener("click", function() {
+    renameCaseModal.classList.add("hidden");
+  });
+  renameCaseModal.addEventListener("click", function(e) {
+    if (e.target === renameCaseModal) renameCaseModal.classList.add("hidden");
+  });
+  renameCaseInput.addEventListener("keydown", function(e) {
+    if (e.key === "Enter") document.getElementById("confirmRenameBtn").click();
+  });
+
+  document.getElementById("confirmRenameBtn").addEventListener("click", function() {
+    if (!pendingRenameCaseId) return;
+    var newName = renameCaseInput.value.trim() || "未命名個案";
+    var caseId = pendingRenameCaseId;
+    
+    var c = savedCases.find(function(rec) { return rec.id === caseId; });
+    if (c) {
+      c.clientName = newName;
+      if (currentLoadedCase && currentLoadedCase.id === caseId) {
+        currentLoadedCase.clientName = newName;
+        updateLoadedCaseIndicator();
+      }
+      persistCases();
+      renderCasesList();
+      showToast("已更改名稱為 " + newName);
+    }
+    renameCaseModal.classList.add("hidden");
+  });
+
+  function renameCaseRecord(caseId) {
+    var c = savedCases.find(function(rec) { return rec.id === caseId; });
+    if (!c) return;
+    pendingRenameCaseId = caseId;
+    renameCaseInput.value = c.clientName;
+    renameCaseModal.classList.remove("hidden");
+    setTimeout(function() { renameCaseInput.focus(); renameCaseInput.select(); }, 50);
   }
 
   loadAll();
