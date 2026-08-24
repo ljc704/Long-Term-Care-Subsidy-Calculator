@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="zh-Hant">
+<html lang="zh-Hant" data-theme="blue">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -509,7 +509,7 @@
 
   /* ================= 3. 主版面容器 ================= */
   .app-main {
-    max-width: 1540px;
+    max-width: none;
     width: 100%;
     margin: 0 auto;
     padding: 10px 24px 16px;
@@ -544,19 +544,18 @@
   /* ================= 5. 頂部額度儀表板 (統一面板設計) ================= */
   .unified-dashboard {
     display: flex;
-    background: #FFFFFF;
-    border-radius: var(--radius-xl);
-    border: 1px solid var(--border-color);
-    box-shadow: var(--shadow-sm);
-    overflow: hidden;
+    gap: 12px;
     flex-shrink: 0;
   }
 
   .dash-col {
-    padding: 8px 20px;
+    padding: 12px 20px;
     display: flex;
     flex-direction: column;
     justify-content: center;
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--border-color);
+    box-shadow: var(--shadow-sm);
   }
 
   /* 1. 剩餘額度主視覺 (左) */
@@ -597,16 +596,7 @@
     pointer-events: none;
   }
 
-  .dash-col-hero::after {
-    content: '';
-    position: absolute;
-    top: 0;
-    bottom: 0;
-    right: 0;
-    width: 8px;
-    pointer-events: none;
-    background: linear-gradient(to left, rgba(0,0,0,0.18), transparent);
-  }
+  .dash-col-hero::after { display: none; }
 
   .hero-lbl {
     font-size: 15.5px;
@@ -652,11 +642,10 @@
   /* 2. 額度統計 (中) */
   .dash-col-stats {
     flex: 1;
-    background: #FFFFFF;
+    background: var(--bg-card);
     display: flex;
     flex-direction: column;
     gap: 8px;
-    border-right: 1px solid var(--border-color);
   }
   
   .stat-row {
@@ -689,7 +678,7 @@
   /* 3. 民眾自付 (右) */
   .dash-col-copay {
     flex: 1;
-    background: #FFFDF8;
+    background: var(--bg-card-hover);
   }
   .copay-lbl {
     font-size: 13.5px;
@@ -898,13 +887,15 @@
     border: 1px solid var(--gold-border);
     padding: 2px 8px;
     border-radius: 5px;
-  }
+    white-space: nowrap;
+}
 
   .card-price {
     font-size: 14.5px;
     font-weight: 800;
     color: var(--pine-primary);
-  }
+    text-align: right;
+}
 
   .card-title {
     font-size: 15.5px;
@@ -2091,6 +2082,58 @@
   }
   #toast { overflow: hidden; pointer-events: none; }
 
+
+.tour-overlay-active { overflow: hidden !important; }
+.tour-click-blocker {
+  position: fixed; inset: 0; z-index: 99994; background: transparent; cursor: default;
+}
+.tour-highlight-box {
+  position: fixed;
+  z-index: 99995;
+  border-radius: 12px;
+  box-shadow: 0 0 0 9999px rgba(18, 38, 30, 0.75), 0 0 0 4px #FFFFFF, 0 4px 20px rgba(0,0,0,0.4);
+  transition: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+  pointer-events: none;
+  opacity: 0;
+}
+.tour-highlight-box.show { opacity: 1; }
+.tour-popover {
+  position: fixed;
+  z-index: 99999;
+  background: #FFFFFF;
+  border-radius: 20px;
+  width: 400px;
+  padding: 24px;
+  box-sizing: border-box;
+  box-shadow: 0 12px 40px rgba(0,0,0,0.25);
+  border: 1px solid rgba(0,0,0,0.05);
+  transition: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+  opacity: 0;
+  transform: translateY(15px) scale(0.95);
+  pointer-events: none;
+}
+.tour-popover.show {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  pointer-events: auto;
+}
+.tour-popover-header {
+  display: flex; align-items: center; gap: 14px; margin-bottom: 12px;
+}
+.tour-popover h3 { margin: 0; font-size: 18px; font-weight: 800; color: var(--pine-dark); }
+.tour-popover p { margin: 0 0 24px 0; font-size: 14.5px; color: var(--text-main); line-height: 1.6; }
+.tour-popover-footer { display: flex; justify-content: space-between; align-items: center; }
+.tour-popover-dots { display: flex; gap: 6px; }
+.tour-popover-dot { width: 8px; height: 8px; border-radius: 50%; background: #E5E7EB; transition: 0.3s; }
+.tour-popover-dot.active { background: var(--pine-primary); transform: scale(1.3); }
+.tour-btn {
+  padding: 8px 18px; border-radius: 20px; font-size: 14px; font-weight: 700; cursor: pointer; border: none; transition: 0.2s;
+}
+.tour-btn-skip { background: transparent; color: var(--text-muted); }
+.tour-btn-skip:hover { color: var(--pine-dark); background: #F3F4F6; }
+.tour-btn-next { background: var(--pine-primary); color: #FFFFFF; box-shadow: 0 4px 12px rgba(35, 78, 61, 0.25); }
+.tour-btn-next:hover { background: var(--pine-dark); transform: translateY(-1px); }
+
 </style>
 </head>
 <body>
@@ -2531,6 +2574,21 @@
         </div>
       </div>
 
+    
+      <!-- 重新導覽 -->
+      <div class="info-card">
+        <div class="info-card-title serif">
+          系統操作導覽
+        </div>
+        <div class="info-card-body">
+          <ul style="padding-left: 20px; margin-bottom: 16px;">
+            <li>如果您忘記了系統的操作方式，可以點擊下方按鈕重新觀看系統的新手互動教學。</li>
+          </ul>
+          <div style="padding-left: 20px;">
+            <button type="button" class="btn-save-case" onclick="window.interactiveTour.start()" style="padding: 10px 24px; font-size: 14.5px; border-radius: 8px; box-shadow: 0 4px 12px rgba(35, 78, 61, 0.2);">▶ 重新開始導覽</button>
+          </div>
+        </div>
+      </div>
     </main>
 
   </div>
@@ -2676,9 +2734,9 @@
     {itemId:"BA13", code:"BA13", name:"陪同外出", unitPrice:195, isCustom:false, category:"BA"},
     {itemId:"BA14", code:"BA14", name:"陪同就醫", unitPrice:685, isCustom:false, category:"BA"},
     {itemId:"BA15_1", code:"BA15-1", name:"家務協助－獨居或專用區域", unitPrice:195, isCustom:false, category:"BA", quotaRatio:1.0, selfPayRatio:0.0},
-    {itemId:"BA15_2", code:"BA15-2", name:"家務協助－非獨居共用區域 (50%自費+50%額度)", unitPrice:195, isCustom:false, category:"BA", quotaRatio:0.5, selfPayRatio:0.5},
+    {itemId:"BA15_2", code:"BA15-2", name:"家務協助－非獨居共用區域", unitPrice:195, isCustom:false, category:"BA", quotaRatio:0.5, selfPayRatio:0.5},
     {itemId:"BA16_1", code:"BA16-1", name:"代購或代領或代送服務－獨居或專用", unitPrice:130, isCustom:false, category:"BA", quotaRatio:1.0, selfPayRatio:0.0},
-    {itemId:"BA16_2", code:"BA16-2", name:"代購或代領或代送服務－非獨居共用 (50%自費+50%額度)", unitPrice:130, isCustom:false, category:"BA", quotaRatio:0.5, selfPayRatio:0.5},
+    {itemId:"BA16_2", code:"BA16-2", name:"代購或代領或代送服務－非獨居共用", unitPrice:130, isCustom:false, category:"BA", quotaRatio:0.5, selfPayRatio:0.5},
     {itemId:"BA17a", code:"BA17a", name:"人工氣道管內分泌物抽吸", unitPrice:75, isCustom:false, category:"BA"},
     {itemId:"BA17b", code:"BA17b", name:"口腔內分泌物抽吸", unitPrice:65, isCustom:false, category:"BA"},
     {itemId:"BA17c", code:"BA17c", name:"尿管及鼻胃管之清潔與固定", unitPrice:50, isCustom:false, category:"BA"},
@@ -2713,7 +2771,7 @@
     {itemId:"CB03", code:"CB03", name:"困擾行為照護", unitPrice:4500, sessionPrice:1500, totalSessions:3, isCustom:false, category:"CA", isCCode:true, noWeekly:true},
     {itemId:"CB04", code:"CB04", name:"臥床或長期活動受限照護", unitPrice:9000, sessionPrice:1500, totalSessions:6, isCustom:false, category:"CA", isCCode:true, noWeekly:true},
     {itemId:"CC01", code:"CC01", name:"居家環境安全或無障礙空間規劃", unitPrice:1000, sessionPrice:1000, totalSessions:1, isCustom:false, category:"CA", isCCode:true, noWeekly:true},
-    {itemId:"CD02", code:"CD02", name:"居家護理指導與諮詢", unitPrice:6000, sessionPrice:1500, totalSessions:4, isCustom:false, category:"CA", isCCode:true, noWeekly:true}
+    {itemId:"CC02", code:"CC02", name:"居家護理指導與諮詢", unitPrice:6000, sessionPrice:1500, totalSessions:4, isCustom:false, category:"CA", isCCode:true, noWeekly:true}
   ];
 
   var WEEK_CHIPS = [1, 3, 5, 7];
@@ -3305,11 +3363,11 @@
       if (item.dynamic) {
         priceLine = '依CMS ' + appState.cmsLevel + ' 級';
       } else if (item.selfPayRatio) {
-        priceLine = '$' + fmt(price) + ' (50%額度+50%自費)';
+        priceLine = '<span style="font-size:11.5px;color:var(--text-light);font-weight:600;white-space:nowrap;margin-right:6px;">(50%額度+50%自費)</span>$' + fmt(price);
       } else if (isC) {
         if (appState.cCodeMode === "SPLIT") {
           var sPrice = (typeof item.sessionPrice === "number") ? item.sessionPrice : 1500;
-          priceLine = '單堂 $' + fmt(sPrice) + ' <span style="font-size:11px;color:var(--text-light);font-weight:600;">(全套' + (item.totalSessions || 1) + '次$' + fmt(item.unitPrice) + ')</span>';
+          priceLine = '單堂 $' + fmt(sPrice) + '<br><span style="font-size:11px;color:var(--text-light);font-weight:600;">(全套' + (item.totalSessions || 1) + '次$' + fmt(item.unitPrice) + ')</span>';
         } else {
           priceLine = '組合價 $' + fmt(item.unitPrice) + ' <span style="font-size:11px;color:var(--text-light);font-weight:600;">(全套' + (item.totalSessions || 1) + '次)</span>';
         }
@@ -4253,6 +4311,184 @@ els.heroBalanceCard.classList.remove("exceeded");
     renameCaseModal.classList.remove("hidden");
     setTimeout(function() { renameCaseInput.focus(); renameCaseInput.select(); }, 50);
   }
+
+
+  window.interactiveTour = {
+    steps: [
+      { target: '.nav-tab-btn[data-view="casesView"]', title: "個案紀錄庫", text: "您儲存的所有試算資料都會放在這裡，隨時可以點擊進入還原舊紀錄或進行修改。", placement: "bottom" },
+      { target: '.nav-tab-btn[data-view="settingsView"]', title: "費率與代碼管理", text: "您可以在這裡新增自訂服務項目，或自由調整現有項目的「單價」與「給付點值」。", placement: "bottom" },
+      { target: '.nav-tab-btn[data-view="infoView"]', title: "說明與設定", text: "這裡收錄了長照系統的核心給付規則，若對費用計算方式有疑問，可來此查看詳細說明。", placement: "bottom" },
+      { target: ".filter-header-bar", title: "設定個案條件", text: "請先設定個案的「失能等級」、「身分」與「外籍看護」狀態，系統將會自動精算每月的最高補助額度。", placement: "bottom" },
+      { target: ".unified-dashboard", title: "隨時掌握預算", text: "這裡會即時顯示「剩餘額度」與民眾的「應自付金額」，讓您在安排服務時輕鬆掌握預算，絕不超支！", placement: "bottom" },
+      { target: ".filter-panel-card", title: "快速切換分類", text: "您可以透過這裡的分類頁籤（如：BA、BB）快速切換不同類別，或是開啟左下角的開關，只顯示目前已勾選的項目。", placement: "top" },
+      { target: ".item-list-container", title: "安排照顧計畫", text: "找到需要的項目後，點擊右側的「＋」或「－」來增減服務次數。單項小計與總費用都會立刻反映到上方的儀表板中喔！", placement: "top" },
+      { target: ".summary-card-body", title: "檢視已選清單", text: "您勾選的服務都會彙整在這裡，方便一目了然地確認次數與金額，也可點擊「✕」快速移除不需要的項目。", placement: "top" },
+      { target: ".summary-header-btns", title: "儲存與清空", text: "點擊「儲存」可將資料存入紀錄庫，或點擊「清空」重新來過。<br><br>若想再次觀看本教學，可隨時在「說明與設定」頁籤中點擊「重新開始導覽」。準備好就開始吧！", placement: "bottom" }
+    ],
+    currentIndex: 0,
+    highlightEl: null,
+    popoverEl: null,
+    blockerEl: null,
+    
+    init: function() {
+      if (document.getElementById("tourHighlightBox")) return;
+      
+      this.blockerEl = document.createElement("div");
+      this.blockerEl.className = "tour-click-blocker";
+      this.blockerEl.id = "tourClickBlocker";
+      
+      this.highlightEl = document.createElement("div");
+      this.highlightEl.className = "tour-highlight-box";
+      this.highlightEl.id = "tourHighlightBox";
+      
+      this.popoverEl = document.createElement("div");
+      this.popoverEl.className = "tour-popover";
+      this.popoverEl.id = "tourPopoverBox";
+      
+      document.body.appendChild(this.blockerEl);
+      document.body.appendChild(this.highlightEl);
+      document.body.appendChild(this.popoverEl);
+      
+      var _this = this;
+      window.addEventListener("resize", function() { if(_this.popoverEl.classList.contains("show")) _this.positionElements(); });
+    },
+    
+    start: function() {
+      this.init();
+      this.currentIndex = 0;
+      document.body.classList.add("tour-overlay-active");
+      
+      this.blockerEl.style.display = "block";
+      this.highlightEl.style.display = "block";
+      this.popoverEl.style.display = "block";
+      
+      var calcTab = document.querySelector('.nav-tab-btn[data-view="calcView"]');
+      if(calcTab) calcTab.click();
+      
+      setTimeout(function() { 
+        window.interactiveTour.renderStep(); 
+      }, 50);
+    },
+    
+    end: function() {
+      document.body.classList.remove("tour-overlay-active");
+      if(this.blockerEl) this.blockerEl.style.display = "none";
+      if(this.highlightEl) {
+        this.highlightEl.classList.remove("show");
+        setTimeout(function(){ window.interactiveTour.highlightEl.style.display = "none"; }, 400);
+      }
+      if(this.popoverEl) {
+        this.popoverEl.classList.remove("show");
+        setTimeout(function(){ window.interactiveTour.popoverEl.style.display = "none"; }, 400);
+      }
+      localStorage.setItem("ltc3_has_seen_interactive_tour", "true");
+    },
+    
+    renderStep: function() {
+      var step = this.steps[this.currentIndex];
+      var target = document.querySelector(step.target);
+      
+      if(!target) { 
+        this.next(); 
+        return; 
+      }
+      
+      this.popoverEl.classList.remove("show");
+      
+      var dotsHtml = this.steps.map(function(s, i) {
+        return '<span class="tour-popover-dot ' + (i===window.interactiveTour.currentIndex ? 'active' : '') + '"></span>';
+      }).join("");
+      
+      var isFirst = (this.currentIndex === 0);
+      var isLast = (this.currentIndex === this.steps.length - 1);
+      
+      var prevBtnHtml = isFirst ? '' : '<button type="button" class="tour-btn tour-btn-skip" style="margin-right:4px;" onclick="window.interactiveTour.prev()">上一步</button>';
+      var skipBtnHtml = isLast ? '' : '<button type="button" class="tour-btn tour-btn-skip" style="margin-right:4px;" onclick="window.interactiveTour.end()">跳過</button>';
+      
+      this.popoverEl.innerHTML = 
+        '<div class="tour-popover-header">' +
+          '<h3>' + step.title + '</h3>' +
+        '</div>' +
+        '<p>' + step.text + '</p>' +
+        '<div class="tour-popover-footer">' +
+          '<div class="tour-popover-dots">' + dotsHtml + '</div>' +
+          '<div style="display:flex; align-items:center;">' +
+            prevBtnHtml +
+            skipBtnHtml +
+            '<button type="button" class="tour-btn tour-btn-next" onclick="window.interactiveTour.next()">' + (isLast ? '完成' : '下一步') + '</button>' +
+          '</div>' +
+        '</div>';
+      
+      setTimeout(function() {
+        window.interactiveTour.positionElements();
+        window.interactiveTour.highlightEl.classList.add("show");
+        window.interactiveTour.popoverEl.classList.add("show");
+      }, 50); 
+    },
+    
+    prev: function() {
+      if (this.currentIndex > 0) {
+        this.currentIndex--;
+        this.renderStep();
+      }
+    },
+    
+    positionElements: function() {
+      var step = this.steps[this.currentIndex];
+      var target = document.querySelector(step.target);
+      if(!target) return;
+      
+      var rect = target.getBoundingClientRect();
+      var pad = 8;
+      
+      this.highlightEl.style.top = (rect.top - pad) + "px";
+      this.highlightEl.style.left = (rect.left - pad) + "px";
+      this.highlightEl.style.width = (rect.width + pad*2) + "px";
+      this.highlightEl.style.height = (rect.height + pad*2) + "px";
+      
+      var popRect = this.popoverEl.getBoundingClientRect();
+      var vpWidth = window.innerWidth;
+      var vpHeight = window.innerHeight;
+      
+      var popTop;
+      if (step.placement === "top") {
+        popTop = rect.top - pad - 15 - popRect.height;
+        if (popTop < 10) {
+          popTop = rect.bottom + pad + 15;
+        }
+      } else {
+        popTop = rect.bottom + pad + 15;
+        if (popTop + popRect.height > vpHeight - 10) {
+          popTop = rect.top - pad - 15 - popRect.height;
+        }
+      }
+      
+      if (popTop < 10) popTop = 10;
+      if (popTop + popRect.height > vpHeight - 10) popTop = vpHeight - popRect.height - 10;
+      
+      var popLeft = rect.left + (rect.width / 2) - (popRect.width / 2);
+      if (popLeft < 10) popLeft = 10;
+      if (popLeft + popRect.width > vpWidth - 10) popLeft = vpWidth - popRect.width - 10;
+      
+      this.popoverEl.style.top = popTop + "px";
+      this.popoverEl.style.left = popLeft + "px";
+    },
+    
+    next: function() {
+      if (this.currentIndex < this.steps.length - 1) {
+        this.currentIndex++;
+        this.renderStep();
+      } else {
+        this.end();
+      }
+    }
+  };
+
+  setTimeout(function() {
+    if (!localStorage.getItem("ltc3_has_seen_interactive_tour")) {
+      window.interactiveTour.start();
+    }
+  }, 600);
 
   loadAll();
 })();
