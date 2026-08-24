@@ -2761,7 +2761,6 @@
     heroBalanceCard: document.getElementById("heroBalanceCard"),
     heroLabelTitle: document.getElementById("heroLabelTitle"),
     heroExceededTag: document.getElementById("heroExceededTag"),
-overCostAmt: document.getElementById("overCostAmt"),
     
     selectedBadgeCount: document.getElementById("selectedBadgeCount"),
     selectedItemsScroll: document.getElementById("selectedItemsScroll"),
@@ -3400,7 +3399,6 @@ overCostAmt: document.getElementById("overCostAmt"),
     els.copayAmt.textContent = "$" + fmt(totalUserPay);
 
     if (totalQuotaClaimed > quota || totalDirectSelfPay > 0) {
-els.overCostAmt.textContent = "$" + fmt(totalSelfPayPortion);
       if (totalQuotaClaimed > quota) {
         els.heroBalanceCard.classList.add("exceeded");
         els.heroLabelTitle.textContent = "已超出補助額度";
