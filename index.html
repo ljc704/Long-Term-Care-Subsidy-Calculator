@@ -2198,10 +2198,6 @@
               <span class="lbl">本月核定額度</span>
               <span class="val num" id="usedAmt">$0</span>
             </div>
-            <div class="stat-row" id="overCostRow" style="display:none; color:var(--alert);">
-              <span class="lbl">超出額度自費</span>
-              <span class="val num" id="overCostAmt">$0</span>
-            </div>
           </div>
 
           <!-- 3. 民眾自付 (右) -->
@@ -2765,8 +2761,7 @@
     heroBalanceCard: document.getElementById("heroBalanceCard"),
     heroLabelTitle: document.getElementById("heroLabelTitle"),
     heroExceededTag: document.getElementById("heroExceededTag"),
-    overCostRow: document.getElementById("overCostRow"),
-    overCostAmt: document.getElementById("overCostAmt"),
+overCostAmt: document.getElementById("overCostAmt"),
     
     selectedBadgeCount: document.getElementById("selectedBadgeCount"),
     selectedItemsScroll: document.getElementById("selectedItemsScroll"),
@@ -3405,8 +3400,7 @@
     els.copayAmt.textContent = "$" + fmt(totalUserPay);
 
     if (totalQuotaClaimed > quota || totalDirectSelfPay > 0) {
-      els.overCostRow.style.display = "flex";
-      els.overCostAmt.textContent = "$" + fmt(totalSelfPayPortion);
+els.overCostAmt.textContent = "$" + fmt(totalSelfPayPortion);
       if (totalQuotaClaimed > quota) {
         els.heroBalanceCard.classList.add("exceeded");
         els.heroLabelTitle.textContent = "已超出補助額度";
@@ -3424,8 +3418,7 @@
         els.copayRateBadge.textContent = identity.badge + (totalDirectSelfPay > 0 ? " + 自費" : "");
       }
     } else {
-      els.overCostRow.style.display = "none";
-      els.heroBalanceCard.classList.remove("exceeded");
+els.heroBalanceCard.classList.remove("exceeded");
       els.heroLabelTitle.textContent = "補助剩餘額度";
       if (els.heroExceededTag) els.heroExceededTag.classList.add("hidden");
       els.remainAmt.textContent = "$" + fmt(remain);
