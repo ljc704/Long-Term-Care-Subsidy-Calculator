@@ -198,7 +198,7 @@
   .header-nav {
     background: var(--header-bg);
     color: #FFFFFF;
-    height: 60px;
+    height: 56px;
     padding: 0 24px;
     display: flex;
     align-items: center;
@@ -262,7 +262,7 @@
   .filter-header-bar {
     background: #FFFFFF;
     border-bottom: 1px solid var(--border-color);
-    padding: 10px 24px;
+    padding: 8px 24px;
     display: flex;
     align-items: center;
     justify-content: flex-start;
@@ -512,7 +512,7 @@
     max-width: 1540px;
     width: 100%;
     margin: 0 auto;
-    padding: 16px 24px 16px;
+    padding: 10px 24px 16px;
     flex: 1;
     height: calc(100vh - 114px);
     overflow: hidden;
@@ -537,7 +537,7 @@
     min-height: 0;
     display: flex;
     flex-direction: column;
-    gap: 14px;
+    gap: 8px;
     overflow: hidden;
   }
 
@@ -553,7 +553,7 @@
   }
 
   .dash-col {
-    padding: 12px 20px;
+    padding: 8px 20px;
     display: flex;
     flex-direction: column;
     justify-content: center;
@@ -636,7 +636,7 @@
   }
 
   .hero-val {
-    font-size: 32px;
+    font-size: 30px;
     font-weight: 900;
     font-family: 'JetBrains Mono', monospace;
     color: #FFEA9E; /* 柔和且高對比的淡金色 */
@@ -663,7 +663,7 @@
     display: flex;
     justify-content: space-between;
     align-items: center;
-    padding: 12px 16px;
+    padding: 8px 16px;
     background: #F4F7F2;
     border: 1px solid var(--border-subtle);
     border-radius: 8px;
@@ -674,7 +674,7 @@
     display: flex;
     flex-direction: column;
     justify-content: center;
-    gap: 12px;
+    gap: 8px;
   }
   .stat-row .lbl {
     color: var(--text-muted);
@@ -695,7 +695,7 @@
     font-size: 13.5px;
     font-weight: 700;
     color: var(--gold-dark);
-    margin-bottom: 6px;
+    margin-bottom: 4px;
     display: flex;
     align-items: center;
     gap: 8px;
@@ -721,11 +721,11 @@
     background: #FFFFFF;
     border: 1px solid var(--border-color);
     border-radius: var(--radius-xl);
-    padding: 14px 18px;
+    padding: 10px 14px;
     box-shadow: var(--shadow-sm);
     display: flex;
     flex-direction: column;
-    gap: 12px;
+    gap: 8px;
     flex-shrink: 0;
   }
 
@@ -786,7 +786,7 @@
     font-weight: 600;
     padding: 0 2px;
     border-top: 1px solid var(--border-subtle);
-    padding-top: 10px;
+    padding-top: 8px;
   }
 
   .capsule-toggle-btn {
@@ -887,7 +887,7 @@
     display: flex;
     justify-content: space-between;
     align-items: center;
-    margin-bottom: 6px;
+    margin-bottom: 4px;
   }
 
   .card-code {
@@ -2030,8 +2030,9 @@
 
   .toast {
     position: fixed;
-    right: 28px;
-    bottom: 28px;
+    bottom: 40px;
+    left: 50%;
+    transform: translate(-50%, 20px);
     z-index: 2000;
     background: var(--pine-dark);
     color: #FFFFFF;
@@ -2042,8 +2043,13 @@
     box-shadow: var(--shadow-lg);
     border: 1px solid rgba(255, 255, 255, 0.2);
     opacity: 0;
-    transition: opacity 0.2s ease;
+    transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
     pointer-events: none;
+    overflow: hidden;
+  }
+  .toast.show {
+    opacity: 1;
+    transform: translate(-50%, 0);
   }
 
   .toast.show {
@@ -2071,7 +2077,7 @@
   .toast-action-btn {
     margin-left: 15px;
     color: var(--gold);
-    text-decoration: underline;
+    text-decoration: none;
     cursor: pointer;
     font-weight: bold;
     background: none;
@@ -4119,35 +4125,41 @@ els.heroBalanceCard.classList.remove("exceeded");
     var snapshot = Object.assign({}, appState.quantities);
     var oldLoadedCase = currentLoadedCase ? Object.assign({}, currentLoadedCase) : null;
     
-    appState.quantities = {};
-    currentLoadedCase = null;
-    updateLoadedCaseIndicator();
-    persist();
-    renderCatTabs();
-    renderItemList();
-    renderSummary();
+    if (Object.keys(snapshot).length === 0 && !oldLoadedCase) {
+      return; // Nothing to clear!
+    }
     
-    showToast('已清空所有選項 <button id="undoClearBtn" class="toast-action-btn">復原</button><div class="toast-progress"></div>', {
-      html: true,
-      interactive: true,
-      duration: 5000
+    openModal("清空選項", "確定要將所有已選取的項目清零嗎？", "alert", function() {
+      appState.quantities = {};
+      currentLoadedCase = null;
+      updateLoadedCaseIndicator();
+      persist();
+      renderCatTabs();
+      renderItemList();
+      renderSummary();
+      
+      showToast('已清空所有選項 <button id="undoClearBtn" class="toast-action-btn">復原</button><div class="toast-progress"></div>', {
+        html: true,
+        interactive: true,
+        duration: 5000
+      });
+      
+      setTimeout(function() {
+        var undoBtn = document.getElementById("undoClearBtn");
+        if (undoBtn) {
+          undoBtn.addEventListener("click", function() {
+            appState.quantities = snapshot;
+            currentLoadedCase = oldLoadedCase;
+            updateLoadedCaseIndicator();
+            persist();
+            renderCatTabs();
+            renderItemList();
+            renderSummary();
+            showToast("已復原！");
+          });
+        }
+      }, 10);
     });
-    
-    setTimeout(function() {
-      var undoBtn = document.getElementById("undoClearBtn");
-      if (undoBtn) {
-        undoBtn.addEventListener("click", function() {
-          appState.quantities = snapshot;
-          currentLoadedCase = oldLoadedCase;
-          updateLoadedCaseIndicator();
-          persist();
-          renderCatTabs();
-          renderItemList();
-          renderSummary();
-          showToast("已復原！");
-        });
-      }
-    }, 10);
   });
 
   var modalVeil = document.getElementById("modalVeil");
@@ -4181,11 +4193,17 @@ els.heroBalanceCard.classList.remove("exceeded");
 
   var toastEl = document.getElementById("toast");
   var toastTimer = null;
-  function showToast(msg) {
-    toastEl.textContent = msg;
+  function showToast(msg, options) {
+    if (options && options.html) {
+      toastEl.innerHTML = msg;
+    } else {
+      toastEl.textContent = msg;
+    }
     toastEl.classList.add("show");
+    toastEl.style.pointerEvents = (options && options.interactive) ? "auto" : "none";
     clearTimeout(toastTimer);
-    toastTimer = setTimeout(function(){ toastEl.classList.remove("show"); }, 2200);
+    var duration = (options && options.duration) ? options.duration : 2200;
+    toastTimer = setTimeout(function(){ toastEl.classList.remove("show"); }, duration);
   }
 
   function escapeHtml(s) {
