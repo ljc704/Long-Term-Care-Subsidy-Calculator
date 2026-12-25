@@ -117,7 +117,6 @@ export function QuantityKeypadDialog({
   const isC = isCCodeItem(item)
   const catStyle = getCategoryStyle(item.category)
   const quotaRatio = typeof item.quotaRatio === 'number' ? item.quotaRatio : 1.0
-  const selfPayRatio = typeof item.selfPayRatio === 'number' ? item.selfPayRatio : 0.0
 
   const subtotal = value * price
   const currentQuotaContribution = currentQty * price * quotaRatio
@@ -145,7 +144,6 @@ export function QuantityKeypadDialog({
             <span className="font-mono text-sm font-black text-[var(--ink)] tabular-nums">
               ${fmt(price)}/{unit}
             </span>
-            {selfPayRatio > 0 && <Badge variant="warn">50%自費</Badge>}
             {isC && item.totalSessions && (
               <Badge variant="neutral">全套 {item.totalSessions} 次</Badge>
             )}

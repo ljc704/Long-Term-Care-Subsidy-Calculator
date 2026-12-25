@@ -90,11 +90,6 @@ export function SelectedSummaryPanel({
                       >
                         {line.item.code}
                       </span>
-                      {line.selfPayPart > 0 && (
-                        <span className="shrink-0 whitespace-nowrap rounded bg-[var(--warn-soft)] px-1 py-0.5 text-[10px] font-bold text-[var(--warn)]">
-                          自費${fmt(line.selfPayPart)}
-                        </span>
-                      )}
                     </div>
                     <div className="mt-0.5 truncate text-[13px] font-bold text-[var(--ink)]">{line.item.name}</div>
                   </div>

@@ -41,21 +41,21 @@ export function CasesView({
 
   return (
     <div className="w-full px-2.5 pb-8 pt-2.5 sm:px-4">
-      <div className="mb-3 flex flex-col gap-2.5 rounded-xl border border-[var(--line)] bg-[var(--surface)] px-4 py-3 md:flex-row md:items-center md:justify-between">
+      <div className="mb-3 flex flex-col gap-2 rounded-xl border border-[var(--line)] bg-[var(--surface)] px-3.5 py-2.5 md:flex-row md:items-center md:justify-between">
         <div className="flex items-center gap-2">
-          <h1 className="text-lg font-extrabold tracking-tight text-[var(--ink)]">個案紀錄</h1>
+          <h1 className="text-base font-extrabold tracking-tight text-[var(--ink)]">個案紀錄</h1>
           <Badge variant="primary" className="font-mono text-xs font-extrabold tabular-nums">
             {cases.length} 筆
           </Badge>
         </div>
-        <div className="flex flex-wrap items-center gap-2">
-          <div className="relative flex-1 sm:w-56 sm:flex-none">
+        <div className="flex flex-wrap items-center gap-1.5">
+          <div className="relative flex-1 sm:w-52 sm:flex-none">
             <Search className="pointer-events-none absolute left-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-[var(--ink-muted)]" />
             <Input
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
               placeholder="搜尋姓名、備註或代碼"
-              className="h-9 pl-8 pr-7 text-xs"
+              className="h-8.5 pl-8 pr-7 text-xs"
               aria-label="搜尋個案紀錄"
             />
             {searchTerm && (
@@ -69,11 +69,11 @@ export function CasesView({
               </button>
             )}
           </div>
-          <Button variant="outline" size="sm" onClick={onOpenSync} className="h-9">
+          <Button variant="outline" size="sm" onClick={onOpenSync} className="h-8.5">
             <UploadCloud className="h-3.5 w-3.5" />
             雲端同步
           </Button>
-          <Button size="sm" onClick={onNewBlankCalc} className="h-9">
+          <Button size="sm" onClick={onNewBlankCalc} className="h-8.5">
             <Plus className="h-3.5 w-3.5" />
             新增試算
           </Button>
@@ -81,24 +81,17 @@ export function CasesView({
       </div>
 
       {filtered.length === 0 ? (
-        <div className="flex flex-col items-center justify-center rounded-2xl border border-dashed border-[var(--line-strong)] bg-[var(--surface)] px-6 py-16 text-center">
-          <div className="mb-3 flex h-12 w-12 items-center justify-center rounded-2xl bg-[var(--surface-muted)] text-[var(--ink-muted)]">
-            <FolderOpen className="h-6 w-6" />
-          </div>
-          <h2 className="text-base font-bold text-[var(--ink)]">
-            {cases.length === 0 ? '尚無儲存的個案紀錄' : '找不到符合搜尋條件的個案'}
+        <div className="flex flex-col items-center justify-center rounded-xl border border-dashed border-[var(--line-strong)] bg-[var(--surface)] px-6 py-12 text-center">
+          <FolderOpen className="mb-2 h-8 w-8 text-[var(--ink-muted)]" />
+          <h2 className="text-sm font-bold text-[var(--ink)]">
+            {cases.length === 0 ? '尚無個案紀錄' : '查無符合紀錄'}
           </h2>
-          <p className="mt-1.5 max-w-md text-sm text-[var(--ink-muted)]">
-            {cases.length === 0
-              ? '到「額度試算」選擇服務與次數後，按下「儲存個案紀錄」，就能隨時在這裡快速叫出。'
-              : '試著更換關鍵字或清除搜尋條件。'}
-          </p>
-          <Button variant="soft" className="mt-5" onClick={cases.length === 0 ? onNewBlankCalc : () => setSearchTerm('')}>
-            {cases.length === 0 ? '前往額度試算' : '清除搜尋'}
+          <Button variant="soft" size="sm" className="mt-3" onClick={cases.length === 0 ? onNewBlankCalc : () => setSearchTerm('')}>
+            {cases.length === 0 ? '開始試算' : '清除搜尋'}
           </Button>
         </div>
       ) : (
-        <div className="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3">
+        <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 2xl:grid-cols-5">
           {filtered.map((record) => {
             const identity = IDENTITIES[record.identityType] || IDENTITIES.NORMAL
             const count = record.itemCount || record.selectedSnapshot?.length || 0
@@ -106,79 +99,92 @@ export function CasesView({
             return (
               <article
                 key={record.id}
-                className="flex flex-col justify-between gap-4 rounded-2xl border border-[var(--line)] bg-[var(--surface)] p-5 shadow-2xs transition-shadow hover:shadow-sm"
+                className="flex flex-col justify-between gap-2 rounded-xl border border-[var(--line)] bg-[var(--surface)] p-3 shadow-2xs transition-colors hover:border-[var(--line-strong)]"
               >
-                <div className="flex flex-col gap-3.5">
-                  <div className="flex items-start justify-between gap-3">
+                <div className="flex flex-col gap-2">
+                  {/* Compact title + CMS level */}
+                  <div className="flex items-start justify-between gap-2">
                     <div className="min-w-0">
-                      <h2 className="truncate text-base font-bold text-[var(--ink)]">{record.clientName}</h2>
+                      <h2 className="truncate text-[15px] font-extrabold leading-tight text-[var(--ink)]">
+                        {record.clientName}
+                      </h2>
                       <p className="mt-0.5 font-mono text-[11px] text-[var(--ink-muted)] tabular-nums">
                         {record.savedAt}
                       </p>
                     </div>
-                    <Badge variant="primary">CMS 第 {record.cmsLevel} 級</Badge>
+                    <Badge variant="primary" className="shrink-0 text-[11px]">
+                      CMS {record.cmsLevel} 級
+                    </Badge>
                   </div>
 
-                  <div className="flex flex-wrap gap-1.5">
-                    <Badge variant="neutral">{identity.label}</Badge>
-                    {record.foreignWorker && <Badge variant="warn">外籍看護 30%</Badge>}
-                    <Badge variant="outline">{record.cCodeMode === 'FULL' ? 'C碼整包' : 'C碼拆堂'}</Badge>
+                  {/* Inline tags */}
+                  <div className="flex flex-wrap gap-1">
+                    <Badge variant="neutral" className="px-1.5 py-0 text-[11px]">
+                      {identity.label}
+                    </Badge>
+                    {record.foreignWorker && (
+                      <Badge variant="warn" className="px-1.5 py-0 text-[11px]">
+                        外籍看護
+                      </Badge>
+                    )}
+                    <Badge variant="outline" className="px-1.5 py-0 text-[11px]">
+                      {record.cCodeMode === 'FULL' ? '整包' : '拆堂'}
+                    </Badge>
                   </div>
 
-                  <div className="grid grid-cols-3 gap-2 rounded-xl bg-[var(--surface-subtle)] p-3 text-center">
-                    <div>
-                      <div className="text-[11px] text-[var(--ink-muted)]">核定總額</div>
-                      <div className="mt-0.5 font-mono text-sm font-bold text-[var(--ink)] tabular-nums">
+                  {/* Compact numbers strip */}
+                  <div className="grid grid-cols-3 divide-x divide-[var(--line)] rounded-lg bg-[var(--surface-subtle)] py-1.5 text-center">
+                    <div className="px-1">
+                      <div className="text-[10px] font-semibold text-[var(--ink-muted)]">核定</div>
+                      <div className="font-mono text-sm font-black text-[var(--ink)] tabular-nums">
                         ${fmt(record.totalBilled)}
                       </div>
                     </div>
-                    <div className="border-x border-[var(--line)]">
-                      <div className="text-[11px] text-[var(--ink-muted)]">預估自付</div>
-                      <div className="mt-0.5 font-mono text-sm font-bold text-[var(--primary-ink)] tabular-nums">
+                    <div className="px-1">
+                      <div className="text-[10px] font-semibold text-[var(--ink-muted)]">自付</div>
+                      <div className="font-mono text-sm font-black text-[var(--accent-warm-ink)] tabular-nums">
                         ${fmt(record.totalUserPay)}
                       </div>
                     </div>
-                    <div>
-                      <div className="text-[11px] text-[var(--ink-muted)]">已選項目</div>
-                      <div className="mt-0.5 font-mono text-sm font-bold text-[var(--ink)] tabular-nums">{count} 項</div>
+                    <div className="px-1">
+                      <div className="text-[10px] font-semibold text-[var(--ink-muted)]">項目</div>
+                      <div className="font-mono text-sm font-black text-[var(--ink)] tabular-nums">{count}項</div>
                     </div>
                   </div>
 
                   {record.note && (
-                    <p className="rounded-lg bg-[var(--surface-muted)]/60 px-3 py-2 text-xs leading-relaxed text-[var(--ink-secondary)]">
+                    <p className="truncate rounded-md bg-[var(--surface-muted)]/60 px-2 py-1 text-xs text-[var(--ink-secondary)]">
                       {record.note}
                     </p>
                   )}
 
-                  {record.selectedSnapshot?.length > 0 ? (
-                    <div className="flex flex-wrap gap-1.5">
-                      {record.selectedSnapshot.slice(0, 8).map((s) => (
+                  {record.selectedSnapshot?.length > 0 && (
+                    <div className="flex flex-wrap gap-1">
+                      {record.selectedSnapshot.slice(0, 6).map((s) => (
                         <span
                           key={`${record.id}-${s.itemId}`}
-                          className="rounded-md bg-[var(--surface-muted)] px-2 py-0.5 font-mono text-[11px] font-semibold text-[var(--ink-secondary)] tabular-nums"
+                          className="rounded bg-[var(--surface-muted)] px-1.5 py-0.5 font-mono text-[11px] font-bold text-[var(--ink-secondary)] tabular-nums"
                         >
-                          {s.code} ×{s.qty}
+                          {s.code}×{s.qty}
                         </span>
                       ))}
-                      {record.selectedSnapshot.length > 8 && (
-                        <span className="rounded-md px-1.5 py-0.5 text-[11px] font-medium text-[var(--ink-muted)]">
-                          +{record.selectedSnapshot.length - 8} 項
+                      {record.selectedSnapshot.length > 6 && (
+                        <span className="px-1 text-[11px] font-semibold text-[var(--ink-muted)]">
+                          +{record.selectedSnapshot.length - 6}
                         </span>
                       )}
                     </div>
-                  ) : (
-                    <p className="text-xs text-[var(--ink-muted)]">未選取任何項目</p>
                   )}
                 </div>
 
-                <div className="flex items-center gap-2 border-t border-[var(--line)] pt-3.5">
-                  <Button size="sm" className="flex-1 h-9 rounded-xl" onClick={() => onRestoreCase(record.id)}>
-                    載入此試算
+                <div className="flex items-center gap-1.5 border-t border-[var(--line)] pt-2">
+                  <Button size="sm" className="h-8 flex-1 rounded-lg text-xs font-extrabold" onClick={() => onRestoreCase(record.id)}>
+                    載入
                   </Button>
                   <Button
                     size="sm"
                     variant="outline"
-                    className="h-9 rounded-xl"
+                    className="h-8 rounded-lg px-2.5 text-xs"
                     onClick={() => onRenameCase(record.id)}
                     aria-label={`重新命名 ${record.clientName}`}
                   >
@@ -188,11 +194,11 @@ export function CasesView({
                   <Button
                     size="sm"
                     variant="ghost"
-                    className="h-9 w-9 rounded-xl px-0 hover:bg-[var(--danger-soft)] hover:text-[var(--danger)]"
+                    className="h-8 w-8 rounded-lg px-0 hover:bg-[var(--danger-soft)] hover:text-[var(--danger)]"
                     onClick={() => onDeleteCase(record.id)}
                     aria-label={`刪除 ${record.clientName}`}
                   >
-                    <Trash2 className="h-4 w-4" />
+                    <Trash2 className="h-3.5 w-3.5" />
                   </Button>
                 </div>
               </article>

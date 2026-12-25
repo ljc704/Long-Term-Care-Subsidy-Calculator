@@ -33,7 +33,7 @@ export function ServiceItemCard({
       aria-label={`${item.code} ${item.name} $${fmt(price)}`}
       title={`${item.code} ${item.name} ($${fmt(price)}/${unit})`}
       className={cn(
-        'group flex h-full min-h-[48px] xl:min-h-[54px] w-full flex-col justify-center gap-0.5 rounded-lg border px-2 py-1 text-left transition-transform duration-100 cursor-pointer select-none active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--primary)]',
+        'group flex w-full flex-col justify-center gap-1 rounded-lg border px-2.5 py-1.5 text-left transition-transform duration-100 cursor-pointer select-none active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--primary)]',
         isSelected
           ? catStyle.selectedTile
           : cn(catStyle.tileBg, catStyle.tileBorder, catStyle.tileHover)
@@ -64,13 +64,13 @@ export function ServiceItemCard({
       <div className="flex w-full items-center justify-between gap-1">
         <div
           className={cn(
-            'min-w-0 flex-1 line-clamp-2 text-[13.5px] xl:text-[15px] font-bold leading-[1.18]',
+            'min-w-0 flex-1 line-clamp-2 text-[13.5px] xl:text-[15px] font-bold leading-[1.2]',
             isSelected ? 'text-white' : 'text-[var(--ink)]'
           )}
         >
           {item.name}
         </div>
-        {isSelected ? (
+        {isSelected && (
           <span
             className={cn(
               'shrink-0 whitespace-nowrap rounded px-1.5 py-0.5 font-mono text-[12px] xl:text-[13.5px] font-black leading-none tabular-nums',
@@ -79,11 +79,7 @@ export function ServiceItemCard({
           >
             ×{qty}
           </span>
-        ) : Boolean(item.selfPayRatio) ? (
-          <span className="shrink-0 whitespace-nowrap rounded bg-[var(--warn-soft)] px-1 py-0.5 text-[10px] font-extrabold leading-none text-[var(--warn)]">
-            半自費
-          </span>
-        ) : null}
+        )}
       </div>
     </button>
   )

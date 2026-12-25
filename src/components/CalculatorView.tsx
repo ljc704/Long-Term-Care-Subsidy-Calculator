@@ -83,7 +83,6 @@ export function CalculatorView({
 
   const isExceeded = summary.exceededQuota > 0
   const hasSelfPay = summary.totalDirectSelfPay > 0 || isExceeded
-  const fillViewportRows = filteredItems.length >= 24
 
   return (
     <div className="flex w-full flex-col gap-1.5 px-2 pb-14 pt-1.5 sm:px-2.5 md:h-[calc(100dvh-80px)] md:overflow-hidden md:pb-13 lg:h-[calc(100dvh-46px)] lg:pb-13 xl:pb-1.5">
@@ -368,12 +367,7 @@ export function CalculatorView({
                 </Button>
               </div>
             ) : (
-              <div
-                className={cn(
-                  'grid grid-cols-2 gap-1 sm:grid-cols-3 md:grid-cols-5 lg:grid-cols-7 xl:grid-cols-6 2xl:grid-cols-7',
-                  fillViewportRows ? 'md:min-h-full md:auto-rows-fr' : 'auto-rows-min'
-                )}
-              >
+              <div className="grid grid-cols-2 gap-1.5 sm:grid-cols-3 md:grid-cols-5 lg:grid-cols-7 xl:grid-cols-6 2xl:grid-cols-7 auto-rows-min">
                 {filteredItems.map((item) => (
                   <ServiceItemCard
                     key={item.itemId}
