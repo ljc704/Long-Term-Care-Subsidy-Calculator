@@ -66,9 +66,9 @@ export function SettingsView({
   }
 
   return (
-    <div className="mx-auto w-full max-w-[1440px] px-4 pb-12 pt-5 sm:px-6">
-      <div className="mb-5 rounded-2xl border border-[var(--line)] bg-[var(--surface)] p-5 shadow-2xs">
-        <h1 className="text-xl font-bold tracking-tight text-[var(--ink)]">費率與代碼管理</h1>
+    <div className="w-full px-3 pb-10 pt-4 sm:px-5">
+      <div className="mb-4 rounded-2xl border border-[var(--line)] bg-[var(--surface)] p-4 shadow-2xs">
+        <h1 className="text-2xl font-extrabold tracking-tight text-[var(--ink)]">費率與代碼管理</h1>
         <p className="mt-1 text-sm text-[var(--ink-secondary)]">
           可自訂項目名稱與單價，或新增專屬服務代碼與分類，修改後會立即套用到試算畫面。
         </p>

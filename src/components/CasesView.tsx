@@ -41,12 +41,12 @@ export function CasesView({
   }, [cases, searchTerm])
 
   return (
-    <div className="mx-auto w-full max-w-[1440px] px-4 pb-12 pt-5 sm:px-6">
-      <div className="mb-5 flex flex-col gap-4 rounded-2xl border border-[var(--line)] bg-[var(--surface)] p-5 shadow-2xs md:flex-row md:items-center md:justify-between">
+    <div className="w-full px-3 pb-10 pt-4 sm:px-5">
+      <div className="mb-4 flex flex-col gap-3 rounded-2xl border border-[var(--line)] bg-[var(--surface)] p-4 shadow-2xs md:flex-row md:items-center md:justify-between">
         <div>
-          <h1 className="text-xl font-bold tracking-tight text-[var(--ink)]">個案紀錄庫</h1>
+          <h1 className="text-2xl font-extrabold tracking-tight text-[var(--ink)]">個案紀錄庫</h1>
           <p className="mt-1 text-sm text-[var(--ink-secondary)]">
-            已儲存 <span className="font-mono font-bold text-[var(--ink)] tabular-nums">{cases.length}</span> 筆紀錄，點「載入此試算」即可完整還原等級、身分與所有項目。
+            已儲存 <span className="font-mono text-base font-black text-[var(--primary-ink)] tabular-nums">{cases.length}</span> 筆紀錄，點「載入此試算」即可完整還原等級、身分與所有項目。
           </p>
         </div>
         <div className="flex flex-col gap-2.5 sm:flex-row sm:items-center">

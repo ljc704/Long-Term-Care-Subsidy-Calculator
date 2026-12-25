@@ -26,29 +26,43 @@ test.describe('Long-Term Care Subsidy Calculator PWA', () => {
     await expect(page.getByText('5次/週')).toHaveCount(0)
     await expect(page.getByText('7次/週')).toHaveCount(0)
 
-    // 3. Initial quota for CMS 2 Normal
+    // 3. Initial quota for CMS 2 Normal & verify first + last items visible in viewport on desktop
     await expect(page.getByTestId('quota-amount')).toHaveText('$10,020')
     await expect(page.getByTestId('remain-amount')).toHaveText('$10,020')
     await expect(page.getByTestId('copay-amount')).toHaveText('$0')
 
-    // 4. Click-to-input quantity on BA01 ($260) -> 10 times = $2,600
-    await page.locator('[data-item-id="BA01"]').click()
-    const ba01Input = page.locator('[data-item-id="BA01"] input[type="number"]')
-    await expect(ba01Input).toBeFocused()
-    await ba01Input.fill('10')
-    await ba01Input.press('Enter')
+    const vw = page.viewportSize()?.width || 1440
+    if (vw >= 1280) {
+      const firstBox = await page.locator('[data-item-id="BA01"]').boundingBox()
+      const lastBox = await page.locator('[data-item-id="CC02"]').boundingBox()
+      const vh = page.viewportSize()?.height || 900
+      expect(firstBox && firstBox.y >= 0).toBeTruthy()
+      expect(lastBox && lastBox.y + lastBox.height <= vh + 2).toBeTruthy()
+    }
 
-    await expect(page.locator('[data-item-id="BA01"]')).toContainText('10 次')
+    // 4. Click BA01 ($260) -> opens custom keypad modal -> tap '1', '0' -> confirm = $2,600
+    await page.locator('[data-item-id="BA01"]').click()
+    const keypadDialog = page.getByTestId('quantity-keypad-dialog')
+    await expect(keypadDialog).toBeVisible()
+    await keypadDialog.locator('button[data-key="1"]').click()
+    await keypadDialog.locator('button[data-key="0"]').click()
+    await expect(keypadDialog.getByTestId('keypad-value')).toHaveText('10')
+    await expect(keypadDialog.getByTestId('keypad-subtotal')).toContainText('$2,600')
+    await page.screenshot({ path: testInfo.outputPath('keypad-modal.png'), fullPage: false })
+    await keypadDialog.getByRole('button', { name: '確認套用' }).click()
+    await expect(keypadDialog).toBeHidden()
+
+    await expect(page.locator('[data-item-id="BA01"]')).toContainText('×10')
     await expect(page.locator('[data-item-id="BA01"]')).toContainText('$2,600')
     await expect(page.getByTestId('used-amount')).toHaveText('$2,600')
     await expect(page.getByTestId('remain-amount')).toHaveText('$7,420')
     await expect(page.getByTestId('copay-amount')).toHaveText('$416')
 
-    // 5. Click-to-input quantity on BA15_2 ($195, 50% quota + 50% self-pay) -> 10 times = $1,950
+    // 5. Click BA15_2 ($195, 50% quota + 50% self-pay) -> use +10 quick button -> confirm = $1,950
     await page.locator('[data-item-id="BA15_2"]').click()
-    const ba15Input = page.locator('[data-item-id="BA15_2"] input[type="number"]')
-    await ba15Input.fill('10')
-    await ba15Input.press('Enter')
+    await expect(keypadDialog).toBeVisible()
+    await keypadDialog.getByRole('button', { name: '+10' }).click()
+    await keypadDialog.getByRole('button', { name: '確認套用' }).click()
 
     // totalBilled = 2600 + 1950 = 4550
     // quotaClaimed = 2600 + 975 = 3575 -> remain = 10020 - 3575 = 6445
@@ -70,8 +84,8 @@ test.describe('Long-Term Care Subsidy Calculator PWA', () => {
     await expect(page.getByText('超額 100% 自費')).toBeVisible()
 
     // 7. Save case and verify persistence across reload
-    const isTabletPortrait = (page.viewportSize()?.width || 1440) < 1024
-    if (isTabletPortrait) {
+    const isTabletDrawer = vw < 1280
+    if (isTabletDrawer) {
       await page.getByRole('button', { name: '明細' }).click()
       await expect(page.getByRole('button', { name: '儲存個案紀錄' })).toBeVisible()
     }
@@ -82,6 +96,7 @@ test.describe('Long-Term Care Subsidy Calculator PWA', () => {
     await expect(page.getByTestId('used-amount')).toHaveText('$0')
 
     await page.reload()
+    const isTabletPortrait = vw < 1024
     const casesBtn = isTabletPortrait
       ? page.locator('nav[aria-label="行動導覽"] button[data-view="mobile-cases"]')
       : page.locator('nav[aria-label="主導覽"] button[data-view="cases"]')

@@ -115,11 +115,11 @@ export const DEFAULT_ITEMS: ServiceItem[] = [
 ]
 
 export const THEME_OPTIONS: { id: ThemeId; label: string; dot: string }[] = [
-  { id: 'teal', label: '清朗青綠', dot: '#0F766E' },
-  { id: 'blue', label: '清爽霧藍', dot: '#2563EB' },
-  { id: 'sage', label: '舒緩灰綠', dot: '#4D7C5F' },
-  { id: 'sand', label: '溫潤暖灰', dot: '#8C6D46' },
-  { id: 'slate', label: '沉穩石墨', dot: '#475569' },
+  { id: 'teal', label: '翡翠青碧', dot: '#0D9488' },
+  { id: 'blue', label: '蔚海靛藍', dot: '#2563EB' },
+  { id: 'sage', label: '森野松綠', dot: '#2D6A4F' },
+  { id: 'sand', label: '暖日杏陶', dot: '#9A5B2C' },
+  { id: 'slate', label: '沉穩石墨', dot: '#334155' },
 ]
 
 export const FONT_SIZE_OPTIONS: { id: FontSizeId; label: string; ratio: string }[] = [

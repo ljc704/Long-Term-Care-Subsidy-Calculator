@@ -72,7 +72,6 @@ export function App() {
   )
   const [dataUpdatedAt, setDataUpdatedAt] = useState<string>(initialRef.current.updatedAt)
   const [loadedCase, setLoadedCase] = useState<ActiveCaseRef | null>(null)
-  const [highlightedItemId, setHighlightedItemId] = useState<string | null>(null)
 
   // Dialogs
   const [saveDialogOpen, setSaveDialogOpen] = useState(false)
@@ -217,26 +216,6 @@ export function App() {
       touchUpdated()
     },
     [touchUpdated]
-  )
-
-  const handleJumpToItem = useCallback(
-    (itemId: string) => {
-      const target = itemLibrary.find((i) => i.itemId === itemId)
-      if (!target) return
-      if (appState.activeCategory !== 'ALL' && appState.activeCategory !== target.category) {
-        updateAppState({ activeCategory: target.category })
-      }
-      setActiveView('calc')
-      setTimeout(() => {
-        const card = document.querySelector(`[data-item-id="${itemId}"]`)
-        if (card) {
-          card.scrollIntoView({ behavior: 'smooth', block: 'center' })
-          setHighlightedItemId(itemId)
-          setTimeout(() => setHighlightedItemId((cur) => (cur === itemId ? null : cur)), 1800)
-        }
-      }, 60)
-    },
-    [itemLibrary, appState.activeCategory, updateAppState]
   )
 
   const handleCopySummary = useCallback(async () => {
@@ -774,24 +753,24 @@ export function App() {
 
   return (
     <div className="flex min-h-dvh flex-col bg-[var(--canvas)] text-[var(--ink)]">
-      {/* Crisp Sticky Header */}
-      <header className="sticky top-0 z-40 border-b border-[var(--line)] bg-[var(--surface)]/95 backdrop-blur-md">
-        <div className="mx-auto flex max-w-[1440px] flex-col px-4 sm:px-6">
-          <div className="flex h-15 items-center justify-between gap-3">
+      {/* Vibrant Full-Width Sticky Header */}
+      <header className="sticky top-0 z-40 shadow-sm" style={{ background: 'var(--header-bg)', color: 'var(--header-text)' }}>
+        <div className="flex w-full flex-col px-3 sm:px-4">
+          <div className="flex h-[52px] items-center justify-between gap-3">
             {/* Brand */}
             <div className="flex min-w-0 items-center gap-2.5">
-              <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[var(--primary)] text-white shadow-xs">
+              <div className="flex h-8.5 w-8.5 shrink-0 items-center justify-center rounded-xl bg-white/18 text-white ring-1 ring-white/25">
                 <Calculator className="h-4.5 w-4.5" />
               </div>
               <div className="min-w-0">
-                <div className="truncate text-[15px] font-bold tracking-tight text-[var(--ink)] sm:text-base">
+                <div className="truncate text-base font-extrabold tracking-tight text-white sm:text-lg">
                   長照 3.0 額度試算
                 </div>
               </div>
             </div>
 
             {/* Desktop/Landscape Tablet Nav */}
-            <nav aria-label="主導覽" className="hidden items-center gap-1 rounded-xl bg-[var(--surface-muted)] p-1 lg:flex">
+            <nav aria-label="主導覽" className="hidden items-center gap-1 rounded-xl bg-black/20 p-1 lg:flex">
               {NAV_ITEMS.map((nav) => {
                 const Icon = nav.icon
                 const active = activeView === nav.id
@@ -802,10 +781,10 @@ export function App() {
                     data-view={nav.id}
                     onClick={() => setActiveView(nav.id)}
                     className={cn(
-                      'inline-flex items-center gap-1.5 rounded-lg px-3.5 py-1.5 text-sm font-semibold transition-all cursor-pointer whitespace-nowrap',
+                      'inline-flex items-center gap-1.5 rounded-lg px-3.5 py-1.5 text-sm font-extrabold transition-all cursor-pointer whitespace-nowrap',
                       active
-                        ? 'bg-[var(--surface)] text-[var(--primary-ink)] shadow-xs'
-                        : 'text-[var(--ink-secondary)] hover:text-[var(--ink)]'
+                        ? 'bg-white text-[var(--primary-ink)] shadow-sm'
+                        : 'text-white/85 hover:bg-white/12 hover:text-white'
                     )}
                   >
                     <Icon className="h-4 w-4" />
@@ -813,8 +792,8 @@ export function App() {
                     {nav.id === 'cases' && (
                       <span
                         className={cn(
-                          'ml-0.5 inline-flex h-4.5 min-w-4.5 items-center justify-center rounded-full px-1 font-mono text-[10px] font-bold tabular-nums',
-                          active ? 'bg-[var(--primary-soft)] text-[var(--primary-ink)]' : 'bg-[var(--surface)] text-[var(--ink-muted)]'
+                          'ml-0.5 inline-flex h-5 min-w-5 items-center justify-center rounded-full px-1.5 font-mono text-xs font-extrabold tabular-nums',
+                          active ? 'bg-[var(--primary-soft)] text-[var(--primary-ink)]' : 'bg-white/20 text-white'
                         )}
                       >
                         {savedCases.length}
@@ -829,10 +808,9 @@ export function App() {
             <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
               {installPrompt && !isStandalone && (
                 <Button
-                  variant="soft"
                   size="sm"
                   onClick={() => void handleInstallPwa()}
-                  className="hidden h-9 rounded-xl sm:inline-flex"
+                  className="hidden h-8.5 rounded-xl bg-white text-[var(--primary-ink)] hover:bg-white/90 sm:inline-flex"
                 >
                   <Download className="h-3.5 w-3.5" />
                   安裝
@@ -843,16 +821,16 @@ export function App() {
                 type="button"
                 onClick={() => setSyncDialogOpen(true)}
                 aria-label="GitHub 雲端同步"
-                className="inline-flex h-9 items-center gap-1.5 rounded-xl border border-[var(--line)] bg-[var(--surface)] px-3 text-xs font-semibold text-[var(--ink)] transition-colors hover:bg-[var(--surface-subtle)] cursor-pointer"
+                className="inline-flex h-8.5 items-center gap-1.5 rounded-xl border border-white/20 bg-white/14 px-3 text-xs font-bold text-white transition-colors hover:bg-white/22 cursor-pointer"
               >
                 {syncStatus === 'syncing' ? (
-                  <Loader2 className="h-3.5 w-3.5 animate-spin text-[var(--primary)]" />
+                  <Loader2 className="h-3.5 w-3.5 animate-spin text-white" />
                 ) : syncStatus === 'offline' ? (
-                  <CloudOff className="h-3.5 w-3.5 text-amber-600" />
+                  <CloudOff className="h-3.5 w-3.5 text-amber-300" />
                 ) : (
-                  <Cloud className="h-3.5 w-3.5 text-[var(--primary)]" />
+                  <Cloud className="h-3.5 w-3.5 text-white" />
                 )}
-                <span className={cn('h-1.5 w-1.5 rounded-full', syncDotClass)} />
+                <span className={cn('h-2 w-2 rounded-full ring-1 ring-white/50', syncDotClass)} />
                 <span>{syncLabel}</span>
               </button>
 
@@ -861,7 +839,7 @@ export function App() {
                 onClick={() => setGuideOpen(true)}
                 aria-label="使用教學"
                 title="快速上手教學"
-                className="inline-flex h-9 items-center gap-1 rounded-xl border border-[var(--line)] bg-[var(--surface)] px-2.5 text-xs font-semibold text-[var(--ink-secondary)] transition-colors hover:bg-[var(--surface-subtle)] hover:text-[var(--ink)] cursor-pointer"
+                className="inline-flex h-8.5 items-center gap-1 rounded-xl border border-white/20 bg-white/14 px-2.5 text-xs font-bold text-white transition-colors hover:bg-white/22 cursor-pointer"
               >
                 <HelpCircle className="h-4 w-4" />
                 <span className="hidden sm:inline">教學</span>
@@ -870,7 +848,7 @@ export function App() {
           </div>
 
           {/* Portrait Tablet / Narrow Screen Nav row */}
-          <nav aria-label="行動導覽" className="no-scrollbar flex items-center gap-1.5 overflow-x-auto pb-2.5 lg:hidden">
+          <nav aria-label="行動導覽" className="no-scrollbar flex items-center gap-1.5 overflow-x-auto pb-2 lg:hidden">
             {NAV_ITEMS.map((nav) => {
               const Icon = nav.icon
               const active = activeView === nav.id
@@ -881,16 +859,16 @@ export function App() {
                   data-view={`mobile-${nav.id}`}
                   onClick={() => setActiveView(nav.id)}
                   className={cn(
-                    'inline-flex shrink-0 items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold transition-all cursor-pointer whitespace-nowrap',
+                    'inline-flex shrink-0 items-center gap-1.5 rounded-lg px-3 py-1 text-xs font-extrabold transition-all cursor-pointer whitespace-nowrap',
                     active
-                      ? 'bg-[var(--primary-soft)] text-[var(--primary-ink)]'
-                      : 'text-[var(--ink-secondary)] hover:bg-[var(--surface-muted)]'
+                      ? 'bg-white text-[var(--primary-ink)] shadow-xs'
+                      : 'bg-white/10 text-white/90 hover:bg-white/20'
                   )}
                 >
                   <Icon className="h-3.5 w-3.5" />
                   <span>{nav.label}</span>
                   {nav.id === 'cases' && (
-                    <span className="font-mono text-[10px] font-bold opacity-80 tabular-nums">({savedCases.length})</span>
+                    <span className="font-mono text-[11px] font-bold opacity-85 tabular-nums">({savedCases.length})</span>
                   )}
                 </button>
               )
@@ -908,10 +886,8 @@ export function App() {
             customCategories={customCategories}
             summary={summary}
             loadedCase={loadedCase}
-            highlightedItemId={highlightedItemId}
             onUpdateState={updateAppState}
             onChangeQty={handleChangeQty}
-            onJumpToItem={handleJumpToItem}
             onSaveCase={() => setSaveDialogOpen(true)}
             onCopySummary={() => void handleCopySummary()}
             onClearAll={handleClearAll}
