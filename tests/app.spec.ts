@@ -60,7 +60,7 @@ test.describe('Long-Term Care Subsidy Calculator PWA', () => {
     await expect(page.getByTestId('remain-amount')).toHaveText('$7,420')
     await expect(page.getByTestId('copay-amount')).toHaveText('$416')
 
-    // 5. Click BA15_2 ($195, 50% quota + 50% self-pay) -> tap '1', '0' -> confirm = $1,950
+    // 5. Click BA15_2 ($195, standard 100% quota without 50/50 split) -> tap '1', '0' -> confirm = $1,950
     await page.locator('[data-item-id="BA15_2"]').click()
     await expect(keypadDialog).toBeVisible()
     await keypadDialog.locator('button[data-key="1"]').click()
@@ -68,21 +68,21 @@ test.describe('Long-Term Care Subsidy Calculator PWA', () => {
     await keypadDialog.getByRole('button', { name: '確認' }).click()
 
     // totalBilled = 2600 + 1950 = 4550
-    // quotaClaimed = 2600 + 975 = 3575 -> remain = 10020 - 3575 = 6445
-    // copay = Math.round(3575 * 0.16) + 975 = 572 + 975 = 1547
+    // remain = 10020 - 4550 = 5470
+    // copay = Math.round(4550 * 0.16) = 728
     await expect(page.getByTestId('used-amount')).toHaveText('$4,550')
-    await expect(page.getByTestId('remain-amount')).toHaveText('$6,445')
-    await expect(page.getByTestId('copay-amount')).toHaveText('$1,547')
+    await expect(page.getByTestId('remain-amount')).toHaveText('$5,470')
+    await expect(page.getByTestId('copay-amount')).toHaveText('$728')
 
     // Capture main calculator screenshot after selections
     await page.screenshot({ path: testInfo.outputPath('calc-selected.png'), fullPage: false })
 
     // 6. Toggle Foreign Worker (30% quota -> 3006)
     await page.getByRole('switch', { name: '聘僱外籍看護' }).click()
-    // exceeded = 3575 - 3006 = 569
-    // copay = Math.round(3006 * 0.16) + 975 + 569 = 481 + 975 + 569 = 2025
+    // exceeded = 4550 - 3006 = 1544
+    // copay = Math.round(3006 * 0.16) + 1544 = 481 + 1544 = 2025
     await expect(page.getByTestId('quota-amount')).toHaveText('$3,006')
-    await expect(page.getByTestId('remain-amount')).toHaveText('-$569')
+    await expect(page.getByTestId('remain-amount')).toHaveText('-$1,544')
     await expect(page.getByTestId('copay-amount')).toHaveText('$2,025')
     await expect(page.getByText('超額 100% 自費')).toBeVisible()
 

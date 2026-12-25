@@ -41,8 +41,6 @@ export function calculateSummary(itemLibrary: ServiceItem[], state: AppState): C
   const identity = IDENTITIES[state.identityType] || IDENTITIES.NORMAL
 
   let totalBilled = 0
-  let totalQuotaClaimed = 0
-  let totalDirectSelfPay = 0
   const selectedItems: CalculationLineItem[] = []
 
   for (const item of itemLibrary) {
@@ -53,33 +51,21 @@ export function calculateSummary(itemLibrary: ServiceItem[], state: AppState): C
     const subtotal = qty * price
     totalBilled += subtotal
 
-    const quotaRatio = typeof item.quotaRatio === 'number' ? item.quotaRatio : 1.0
-    const selfPayRatio = typeof item.selfPayRatio === 'number' ? item.selfPayRatio : 0.0
-
-    const quotaPart = subtotal * quotaRatio
-    const selfPayPart = subtotal * selfPayRatio
-
-    totalQuotaClaimed += quotaPart
-    totalDirectSelfPay += selfPayPart
-
     selectedItems.push({
       item,
       qty,
       price,
       subtotal,
-      quotaPart,
-      selfPayPart,
       isCCode: isCCodeItem(item),
     })
   }
 
-  const withinQuota = Math.min(totalQuotaClaimed, quota)
-  const exceededQuota = Math.max(0, totalQuotaClaimed - quota)
+  const withinQuota = Math.min(totalBilled, quota)
+  const exceededQuota = Math.max(0, totalBilled - quota)
   const withinCopay = Math.round(withinQuota * identity.rate)
-  const totalSelfPayPortion = exceededQuota + totalDirectSelfPay
-  const totalUserPay = withinCopay + totalSelfPayPortion
-  const remain = quota - totalQuotaClaimed
-  const usagePercent = quota > 0 ? Math.min(100, Math.round((totalQuotaClaimed / quota) * 100)) : 0
+  const totalUserPay = withinCopay + exceededQuota
+  const remain = quota - totalBilled
+  const usagePercent = quota > 0 ? Math.min(100, Math.round((totalBilled / quota) * 100)) : 0
 
   return {
     baseQuota,
@@ -88,12 +74,9 @@ export function calculateSummary(itemLibrary: ServiceItem[], state: AppState): C
     identityLabel: identity.label,
     identityBadge: identity.badge,
     totalBilled,
-    totalQuotaClaimed,
-    totalDirectSelfPay,
     withinQuota,
     exceededQuota,
     withinCopay,
-    totalSelfPayPortion,
     totalUserPay,
     remain,
     usagePercent,
@@ -125,19 +108,15 @@ export function buildPlainTextSummary(state: AppState, summary: CalculationSumma
     lines.push(`補助剩餘額度：$${fmt(summary.remain)}`)
   }
   lines.push(`預估民眾應自付：$${fmt(summary.totalUserPay)}`)
-  if (summary.totalDirectSelfPay > 0 || summary.exceededQuota > 0) {
-    const parts: string[] = [`部分負擔 $${fmt(summary.withinCopay)}`]
-    if (summary.totalDirectSelfPay > 0) parts.push(`共用自費 $${fmt(summary.totalDirectSelfPay)}`)
-    if (summary.exceededQuota > 0) parts.push(`超額自費 $${fmt(summary.exceededQuota)}`)
-    lines.push(`  (${parts.join(' + ')})`)
+  if (summary.exceededQuota > 0) {
+    lines.push(`  (部分負擔 $${fmt(summary.withinCopay)} + 超額自費 $${fmt(summary.exceededQuota)})`)
   }
   if (summary.selectedItems.length > 0) {
     lines.push('')
     lines.push('已選項目：')
     for (const line of summary.selectedItems) {
       const unit = getItemUnitLabel(line.item, state.cCodeMode)
-      const selfNote = line.selfPayPart > 0 ? `（含自費 $${fmt(line.selfPayPart)}）` : ''
-      lines.push(`- ${line.item.code} ${line.item.name} ×${line.qty}${unit} = $${fmt(line.subtotal)}${selfNote}`)
+      lines.push(`- ${line.item.code} ${line.item.name} ×${line.qty}${unit} = $${fmt(line.subtotal)}`)
     }
   }
   lines.push('')

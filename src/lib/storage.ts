@@ -79,8 +79,6 @@ export function normalizeItemLibrary(rawItems: unknown, customCategories: Catego
       sessionPrice: defItem.sessionPrice,
       totalSessions: defItem.totalSessions,
       isCCode: defItem.isCCode,
-      quotaRatio: defItem.quotaRatio,
-      selfPayRatio: defItem.selfPayRatio,
     }
   })
 

@@ -20,8 +20,6 @@ export interface ServiceItem {
   category: string
   dynamic?: 'daycare' | 'foster'
   priceKey?: 'full' | 'half'
-  quotaRatio?: number
-  selfPayRatio?: number
   isCCode?: boolean
   sessionPrice?: number
   totalSessions?: number
@@ -94,8 +92,6 @@ export interface CalculationLineItem {
   qty: number
   price: number
   subtotal: number
-  quotaPart: number
-  selfPayPart: number
   isCCode: boolean
 }
 
@@ -106,12 +102,9 @@ export interface CalculationSummary {
   identityLabel: string
   identityBadge: string
   totalBilled: number
-  totalQuotaClaimed: number
-  totalDirectSelfPay: number
   withinQuota: number
   exceededQuota: number
   withinCopay: number
-  totalSelfPayPortion: number
   totalUserPay: number
   remain: number
   usagePercent: number

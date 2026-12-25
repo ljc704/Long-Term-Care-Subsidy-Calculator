@@ -116,12 +116,8 @@ export function QuantityKeypadDialog({
   const unit = getItemUnitLabel(item, state.cCodeMode)
   const isC = isCCodeItem(item)
   const catStyle = getCategoryStyle(item.category)
-  const quotaRatio = typeof item.quotaRatio === 'number' ? item.quotaRatio : 1.0
-
   const subtotal = value * price
-  const currentQuotaContribution = currentQty * price * quotaRatio
-  const nextQuotaContribution = subtotal * quotaRatio
-  const projectedRemain = summary.remain + currentQuotaContribution - nextQuotaContribution
+  const projectedRemain = summary.remain + currentQty * price - subtotal
   const willExceed = projectedRemain < 0
 
   return (

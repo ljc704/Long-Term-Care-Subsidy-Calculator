@@ -82,7 +82,6 @@ export function CalculatorView({
   }, [itemLibrary, state.activeCategory, state.onlyChecked, state.quantities, searchTerm])
 
   const isExceeded = summary.exceededQuota > 0
-  const hasSelfPay = summary.totalDirectSelfPay > 0 || isExceeded
 
   return (
     <div className="flex w-full flex-col gap-1.5 px-2 pb-14 pt-1.5 sm:px-2.5 md:h-[calc(100dvh-80px)] md:overflow-hidden md:pb-13 lg:h-[calc(100dvh-46px)] lg:pb-13 xl:pb-1.5">
@@ -244,14 +243,12 @@ export function CalculatorView({
                   style={{ backgroundColor: 'var(--accent-warm-badge)' }}
                 >
                   {summary.identityBadge}
-                  {hasSelfPay ? '+自費' : ''}
+                  {isExceeded ? '+超額' : ''}
                 </span>
               </div>
-              {hasSelfPay && (
+              {isExceeded && (
                 <p className="truncate font-mono text-[11px] font-bold text-[var(--accent-warm-ink)]/80 tabular-nums">
-                  負擔${fmt(summary.withinCopay)}
-                  {summary.totalDirectSelfPay > 0 ? `＋共用$${fmt(summary.totalDirectSelfPay)}` : ''}
-                  {summary.exceededQuota > 0 ? `＋超額$${fmt(summary.exceededQuota)}` : ''}
+                  負擔${fmt(summary.withinCopay)}＋超額${fmt(summary.exceededQuota)}
                 </p>
               )}
             </div>
