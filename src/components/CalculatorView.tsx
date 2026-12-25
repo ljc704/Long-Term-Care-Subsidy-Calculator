@@ -85,10 +85,10 @@ export function CalculatorView({
 
   return (
     <div className="flex w-full flex-col gap-1.5 px-2 pb-14 pt-1.5 sm:px-2.5 md:h-[calc(100dvh-80px)] md:overflow-hidden md:pb-13 lg:h-[calc(100dvh-46px)] lg:pb-13 xl:pb-1.5">
-      {/* 1. Compact Unified Control + Morandi KPI Strip */}
-      <section
+      {/* 1. Compact Unified Control + Morandi KPI Strip (KPI sticks under header on mobile scroll) */}
+      <div
         aria-label="個案條件與額度"
-        className="grid shrink-0 grid-cols-1 gap-1.5 lg:grid-cols-[410px_minmax(0,1fr)] xl:grid-cols-[435px_minmax(0,1fr)]"
+        className="contents lg:grid lg:shrink-0 lg:grid-cols-[410px_minmax(0,1fr)] lg:gap-1.5 xl:grid-cols-[435px_minmax(0,1fr)]"
       >
         {/* Left: Compact Conditions */}
         <div className="flex flex-col justify-center gap-1 rounded-xl border border-[var(--line)] bg-[var(--surface)] px-2.5 py-1.5">
@@ -158,19 +158,22 @@ export function CalculatorView({
           </div>
         </div>
 
-        {/* Right: 3 Compact Morandi KPI Cards */}
-        <div className="grid grid-cols-1 gap-1.5 sm:grid-cols-3">
+        {/* Right: 3 Compact Morandi KPI Cards (sticky below header on mobile <768px) */}
+        <div
+          data-testid="kpi-strip"
+          className="sticky top-[var(--header-h,80px)] z-30 -mx-2 grid grid-cols-3 gap-1 bg-[var(--canvas)]/95 px-2 py-1.5 backdrop-blur-sm shadow-[0_2px_8px_rgba(42,51,47,0.08)] sm:gap-1.5 md:static md:mx-0 md:bg-transparent md:p-0 md:shadow-none"
+        >
           {/* Card 1: Remaining / Exceeded */}
           <div
-            className="flex flex-col justify-center gap-0.5 rounded-xl px-3.5 py-1.5 text-white xl:flex-row xl:items-center xl:justify-between"
+            className="flex flex-col justify-center gap-0.5 rounded-lg px-2 py-1.5 text-white sm:rounded-xl sm:px-3.5 xl:flex-row xl:items-center xl:justify-between"
             style={{ backgroundColor: isExceeded ? 'var(--hero-exceeded-bg)' : 'var(--hero-bg)' }}
           >
-            <div className="flex items-center justify-between gap-1.5 xl:flex-col xl:items-start xl:gap-0.5">
-              <span className="whitespace-nowrap text-xs font-extrabold text-white/90 xl:text-sm">
+            <div className="flex items-center justify-between gap-1 xl:flex-col xl:items-start xl:gap-0.5">
+              <span className="whitespace-nowrap text-[11px] font-extrabold text-white/90 sm:text-xs xl:text-sm">
                 {isExceeded ? '超出額度' : '剩餘額度'}
               </span>
               {isExceeded && (
-                <span className="inline-flex w-fit shrink-0 items-center gap-1 rounded-full bg-white/20 px-2 py-0.5 text-[11px] font-extrabold text-white whitespace-nowrap">
+                <span className="hidden w-fit shrink-0 items-center gap-1 rounded-full bg-white/20 px-2 py-0.5 text-[11px] font-extrabold text-white whitespace-nowrap sm:inline-flex">
                   <AlertTriangle className="h-3 w-3" />
                   超額 100% 自費
                 </span>
@@ -178,7 +181,7 @@ export function CalculatorView({
             </div>
             <div
               data-testid="remain-amount"
-              className="font-mono text-3xl font-black leading-none tracking-tight text-white tabular-nums xl:text-[36px]"
+              className="font-mono text-[17px] font-black leading-none tracking-tight text-white tabular-nums sm:text-3xl xl:text-[36px]"
             >
               {isExceeded ? `-$${fmt(summary.exceededQuota)}` : `$${fmt(summary.remain)}`}
             </div>
@@ -186,29 +189,35 @@ export function CalculatorView({
 
           {/* Card 2: Quota + Billed + Progress */}
           <div
-            className="flex flex-col justify-center gap-1 rounded-xl border px-3 py-1.5"
+            className="flex flex-col justify-center gap-0.5 rounded-lg border px-2 py-1.5 sm:gap-1 sm:rounded-xl sm:px-3"
             style={{ backgroundColor: 'var(--kpi-mid-bg)', borderColor: 'var(--kpi-mid-line)' }}
           >
-            <div className="flex items-baseline justify-between gap-2">
-              <span className="whitespace-nowrap text-xs font-extrabold text-[var(--ink-secondary)]">給付額度</span>
+            <div className="flex items-baseline justify-between gap-1">
+              <span className="whitespace-nowrap text-[10px] font-extrabold text-[var(--ink-secondary)] sm:text-xs">
+                <span className="sm:hidden">額度</span>
+                <span className="hidden sm:inline">給付額度</span>
+              </span>
               <span
                 data-testid="quota-amount"
-                className="font-mono text-lg font-black text-[var(--ink)] tabular-nums xl:text-[21px]"
+                className="font-mono text-[11px] font-black text-[var(--ink)] tabular-nums sm:text-lg xl:text-[21px]"
               >
                 ${fmt(summary.quota)}
               </span>
             </div>
-            <div className="flex items-baseline justify-between gap-2">
-              <span className="whitespace-nowrap text-xs font-extrabold text-[var(--ink-secondary)]">核定總額</span>
+            <div className="flex items-baseline justify-between gap-1">
+              <span className="whitespace-nowrap text-[10px] font-extrabold text-[var(--ink-secondary)] sm:text-xs">
+                <span className="sm:hidden">核定</span>
+                <span className="hidden sm:inline">核定總額</span>
+              </span>
               <span
                 data-testid="used-amount"
-                className="font-mono text-lg font-black tabular-nums xl:text-[21px]"
+                className="font-mono text-[14px] font-black leading-none tabular-nums sm:text-lg xl:text-[21px]"
                 style={{ color: 'var(--kpi-mid-accent)' }}
               >
                 ${fmt(summary.totalBilled)}
               </span>
             </div>
-            <div className="flex items-center gap-2">
+            <div className="flex items-center gap-1 sm:gap-2">
               <div className="h-1.5 flex-1 overflow-hidden rounded-full bg-[var(--line)]">
                 <div
                   className="h-full rounded-full transition-all duration-200"
@@ -222,7 +231,7 @@ export function CalculatorView({
                   }}
                 />
               </div>
-              <span className="font-mono text-xs font-black text-[var(--ink-secondary)] tabular-nums">
+              <span className="font-mono text-[10px] font-black text-[var(--ink-secondary)] tabular-nums sm:text-xs">
                 {summary.usagePercent}%
               </span>
             </div>
@@ -230,16 +239,16 @@ export function CalculatorView({
 
           {/* Card 3: Estimated User Copay (Morandi Warm Oat) */}
           <div
-            className="flex flex-col justify-center gap-0.5 rounded-xl border px-3.5 py-1.5 xl:flex-row xl:items-center xl:justify-between"
+            className="flex flex-col justify-center gap-0.5 rounded-lg border px-2 py-1.5 sm:rounded-xl sm:px-3.5 xl:flex-row xl:items-center xl:justify-between"
             style={{ backgroundColor: 'var(--accent-warm-bg)', borderColor: 'var(--accent-warm-line)' }}
           >
             <div className="flex min-w-0 flex-col gap-0.5">
-              <div className="flex items-center justify-between gap-1.5 xl:justify-start">
-                <span className="whitespace-nowrap text-xs font-extrabold text-[var(--accent-warm-ink)] xl:text-sm">
+              <div className="flex items-center justify-between gap-1 xl:justify-start">
+                <span className="whitespace-nowrap text-[11px] font-extrabold text-[var(--accent-warm-ink)] sm:text-xs xl:text-sm">
                   預估自付
                 </span>
                 <span
-                  className="shrink-0 whitespace-nowrap rounded-full px-2 py-0.5 font-mono text-[11px] font-extrabold text-[var(--accent-warm-ink)] tabular-nums"
+                  className="shrink-0 whitespace-nowrap rounded-full px-1.5 py-0.5 font-mono text-[10px] font-extrabold text-[var(--accent-warm-ink)] tabular-nums sm:px-2 sm:text-[11px]"
                   style={{ backgroundColor: 'var(--accent-warm-badge)' }}
                 >
                   {summary.identityBadge}
@@ -247,20 +256,20 @@ export function CalculatorView({
                 </span>
               </div>
               {isExceeded && (
-                <p className="truncate font-mono text-[11px] font-bold text-[var(--accent-warm-ink)]/80 tabular-nums">
+                <p className="hidden truncate font-mono text-[11px] font-bold text-[var(--accent-warm-ink)]/80 tabular-nums sm:block">
                   負擔${fmt(summary.withinCopay)}＋超額${fmt(summary.exceededQuota)}
                 </p>
               )}
             </div>
             <div
               data-testid="copay-amount"
-              className="shrink-0 font-mono text-3xl font-black leading-none tracking-tight text-[var(--accent-warm-ink)] tabular-nums xl:text-[36px]"
+              className="shrink-0 font-mono text-[17px] font-black leading-none tracking-tight text-[var(--accent-warm-ink)] tabular-nums sm:text-3xl xl:text-[36px]"
             >
               ${fmt(summary.totalUserPay)}
             </div>
           </div>
         </div>
-      </section>
+      </div>
 
       {/* 2. Main Full-Height Workspace Split */}
       <div className="flex min-h-0 flex-1 gap-2">

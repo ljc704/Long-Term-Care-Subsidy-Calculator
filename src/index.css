@@ -156,7 +156,7 @@ body {
   background-color: var(--canvas);
   color: var(--ink);
   font-family: var(--font-sans);
-  overflow-x: hidden;
+  overflow-x: clip;
 }
 
 .tabular-nums {

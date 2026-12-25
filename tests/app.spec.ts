@@ -266,4 +266,44 @@ test.describe('Long-Term Care Subsidy Calculator PWA', () => {
     const swRes = await request.get('/sw.js')
     expect(swRes.ok()).toBe(true)
   })
+
+  test('mobile viewport keeps top KPI amounts pinned while scrolling down', async ({ page }, testInfo) => {
+    await page.setViewportSize({ width: 390, height: 844 })
+    await page.addInitScript(() => {
+      localStorage.setItem('ltc3_has_seen_interactive_tour', 'true')
+    })
+
+    await page.goto('/')
+    // Select BA01 x 10 so amounts are non-zero
+    await page.locator('[data-item-id="BA01"]').click()
+    const keypadDialog = page.getByTestId('quantity-keypad-dialog')
+    await keypadDialog.locator('button[data-key="1"]').click()
+    await keypadDialog.locator('button[data-key="0"]').click()
+    await keypadDialog.getByRole('button', { name: '確認' }).click()
+
+    // Scroll far down toward bottom of item list
+    await page.evaluate(() => window.scrollTo(0, 900))
+    await page.waitForTimeout(150)
+
+    const scrollY = await page.evaluate(() => window.scrollY)
+    expect(scrollY).toBeGreaterThan(300)
+
+    const headerBox = await page.locator('header').boundingBox()
+    const kpiBox = await page.getByTestId('kpi-strip').boundingBox()
+    expect(headerBox).not.toBeNull()
+    expect(kpiBox).not.toBeNull()
+    if (headerBox && kpiBox) {
+      // KPI strip should stay pinned immediately beneath header (within 3px tolerance)
+      expect(Math.abs(kpiBox.y - (headerBox.y + headerBox.height))).toBeLessThanOrEqual(3)
+      expect(kpiBox.y + kpiBox.height).toBeLessThan(200)
+    }
+
+    await expect(page.getByTestId('remain-amount')).toBeVisible()
+    await expect(page.getByTestId('used-amount')).toBeVisible()
+    await expect(page.getByTestId('copay-amount')).toBeVisible()
+    const overflow = await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth + 1)
+    expect(overflow).toBe(false)
+
+    await page.screenshot({ path: testInfo.outputPath('mobile-scrolled.png'), fullPage: false })
+  })
 })

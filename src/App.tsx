@@ -101,6 +101,7 @@ export function App() {
   const [installPrompt, setInstallPrompt] = useState<BeforeInstallPromptEvent | null>(null)
   const [isStandalone, setIsStandalone] = useState(false)
 
+  const headerRef = useRef<HTMLElement>(null)
   const autoSyncTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null)
   const hasHydratedRef = useRef(false)
   const skipNextAutoSyncRef = useRef(false)
@@ -125,6 +126,19 @@ export function App() {
     document.documentElement.setAttribute('data-theme', appState.theme)
     document.documentElement.setAttribute('data-font-size', appState.fontSize)
   }, [appState.theme, appState.fontSize])
+
+  // Keep --header-h synced for sticky mobile KPI strip
+  useEffect(() => {
+    const el = headerRef.current
+    if (!el) return
+    const updateHeight = () => {
+      document.documentElement.style.setProperty('--header-h', `${el.offsetHeight}px`)
+    }
+    updateHeight()
+    const observer = new ResizeObserver(updateHeight)
+    observer.observe(el)
+    return () => observer.disconnect()
+  }, [])
 
   // Persist local data whenever state changes
   useEffect(() => {
@@ -754,7 +768,7 @@ export function App() {
   return (
     <div className="flex min-h-dvh flex-col bg-[var(--canvas)] text-[var(--ink)]">
       {/* Morandi Full-Width Sticky Header */}
-      <header className="sticky top-0 z-40 shadow-2xs" style={{ backgroundColor: 'var(--header-bg)', color: 'var(--header-text)' }}>
+      <header ref={headerRef} className="sticky top-0 z-40 shadow-2xs" style={{ backgroundColor: 'var(--header-bg)', color: 'var(--header-text)' }}>
         <div className="flex w-full flex-col px-2.5 sm:px-3">
           <div className="flex h-[46px] items-center justify-between gap-2">
             {/* Brand */}
