@@ -18,6 +18,8 @@ test.describe('Long-Term Care Subsidy Calculator PWA', () => {
     await expect(page.getByRole('heading', { name: '快速上手' })).toBeHidden()
     expect(await page.evaluate(() => localStorage.getItem('ltc3_has_seen_interactive_tour'))).toBe('true')
     await expect(page.getByText('長照 3.0 額度試算')).toBeVisible()
+    await expect(page.locator('html')).toHaveAttribute('data-theme', 'sand')
+    await expect(page.locator('html')).toHaveAttribute('data-font-size', 'large')
     await page.screenshot({ path: testInfo.outputPath('calc-top.png'), fullPage: false })
 
     // 2. Ensure old weekly chips are completely removed

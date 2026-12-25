@@ -21,8 +21,8 @@ export const DEFAULT_APP_STATE: AppState = {
   activeCategory: 'ALL',
   onlyChecked: false,
   collapsedGroups: {},
-  theme: 'teal',
-  fontSize: 'normal',
+  theme: 'sand',
+  fontSize: 'large',
 }
 
 export const DEFAULT_SYNC_CONFIG: SyncConfig = {
@@ -47,8 +47,7 @@ function normalizeTheme(raw: unknown): ThemeId {
   if (raw === 'blue' || raw === 'sage' || raw === 'sand' || raw === 'slate' || raw === 'teal') {
     return raw
   }
-  if (raw === 'default') return 'sage'
-  return 'teal'
+  return 'sand'
 }
 
 export function normalizeItemLibrary(rawItems: unknown, customCategories: Category[]): ServiceItem[] {
@@ -111,7 +110,7 @@ export function normalizeAppState(rawState: unknown): AppState {
     fontSize:
       st.fontSize === 'normal' || st.fontSize === 'medium' || st.fontSize === 'large' || st.fontSize === 'xlarge'
         ? st.fontSize
-        : 'normal',
+        : 'large',
     cmsLevel: st.cmsLevel && ['2', '3', '4', '5', '6', '7', '8'].includes(st.cmsLevel) ? st.cmsLevel : '2',
     identityType:
       st.identityType === 'NORMAL' || st.identityType === 'MID_LOW' || st.identityType === 'LOW'

@@ -115,10 +115,10 @@ export const DEFAULT_ITEMS: ServiceItem[] = [
 ]
 
 export const THEME_OPTIONS: { id: ThemeId; label: string; dot: string }[] = [
+  { id: 'sand', label: '莫蘭迪奶茶', dot: '#7E7264' },
   { id: 'teal', label: '莫蘭迪灰綠', dot: '#52685E' },
   { id: 'blue', label: '莫蘭迪霧藍', dot: '#556B7F' },
   { id: 'sage', label: '莫蘭迪藕紫', dot: '#6A5A73' },
-  { id: 'sand', label: '莫蘭迪奶茶', dot: '#7E7264' },
   { id: 'slate', label: '莫蘭迪枯玫', dot: '#846561' },
 ]
 

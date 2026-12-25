@@ -88,7 +88,7 @@ export function CalculatorView({
       {/* 1. Compact Unified Control + Morandi KPI Strip */}
       <section
         aria-label="個案條件與額度"
-        className="grid shrink-0 grid-cols-1 gap-1.5 lg:grid-cols-[372px_minmax(0,1fr)] xl:grid-cols-[392px_minmax(0,1fr)]"
+        className="grid shrink-0 grid-cols-1 gap-1.5 lg:grid-cols-[410px_minmax(0,1fr)] xl:grid-cols-[435px_minmax(0,1fr)]"
       >
         {/* Left: Compact Conditions */}
         <div className="flex flex-col justify-center gap-1 rounded-xl border border-[var(--line)] bg-[var(--surface)] px-2.5 py-1.5">
@@ -364,7 +364,7 @@ export function CalculatorView({
                 </Button>
               </div>
             ) : (
-              <div className="grid grid-cols-2 gap-1.5 sm:grid-cols-3 md:grid-cols-5 lg:grid-cols-7 xl:grid-cols-6 2xl:grid-cols-7 auto-rows-min">
+              <div className="grid grid-cols-2 gap-[4px] sm:grid-cols-3 md:grid-cols-5 lg:grid-cols-7 xl:grid-cols-6 2xl:grid-cols-7 auto-rows-min">
                 {filteredItems.map((item) => (
                   <ServiceItemCard
                     key={item.itemId}

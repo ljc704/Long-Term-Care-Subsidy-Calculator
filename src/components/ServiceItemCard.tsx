@@ -33,7 +33,7 @@ export function ServiceItemCard({
       aria-label={`${item.code} ${item.name} $${fmt(price)}`}
       title={`${item.code} ${item.name} ($${fmt(price)}/${unit})`}
       className={cn(
-        'group flex w-full flex-col justify-center gap-1 rounded-lg border px-2.5 py-1.5 text-left transition-transform duration-100 cursor-pointer select-none active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--primary)]',
+        'group flex w-full flex-col justify-center gap-[3px] rounded-lg border px-[8px] py-[5px] text-left transition-transform duration-100 cursor-pointer select-none active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--primary)]',
         isSelected
           ? catStyle.selectedTile
           : cn(catStyle.tileBg, catStyle.tileBorder, catStyle.tileHover)
