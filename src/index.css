@@ -1,0 +1,188 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-sans: "Inter", "Noto Sans TC", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: "JetBrains Mono", "Inter", "Noto Sans TC", ui-monospace, monospace;
+}
+
+:root,
+[data-theme="teal"] {
+  --canvas: #f4f7f6;
+  --surface: #ffffff;
+  --surface-subtle: #f8faf9;
+  --surface-muted: #edf2f0;
+  --line: #dfe6e3;
+  --line-strong: #c7d3ce;
+
+  --ink: #0f172a;
+  --ink-secondary: #475569;
+  --ink-muted: #64748b;
+
+  --primary: #0f766e;
+  --primary-hover: #0d625b;
+  --primary-soft: #e8f5f3;
+  --primary-soft-strong: #cceae4;
+  --primary-ink: #0b4f4a;
+  --primary-foreground: #ffffff;
+
+  --warn: #b45309;
+  --warn-soft: #fffbeb;
+  --warn-line: #fde68a;
+
+  --danger: #be123c;
+  --danger-soft: #fff1f2;
+  --danger-line: #fecdd3;
+}
+
+[data-theme="blue"] {
+  --canvas: #f3f6fa;
+  --surface: #ffffff;
+  --surface-subtle: #f7f9fc;
+  --surface-muted: #eaf0f7;
+  --line: #dce4ef;
+  --line-strong: #c2cfe0;
+
+  --primary: #1d4ed8;
+  --primary-hover: #1e40af;
+  --primary-soft: #eff6ff;
+  --primary-soft-strong: #dbeafe;
+  --primary-ink: #1e3a8a;
+  --primary-foreground: #ffffff;
+}
+
+[data-theme="sage"] {
+  --canvas: #f4f6f4;
+  --surface: #ffffff;
+  --surface-subtle: #f8faf8;
+  --surface-muted: #ecf1ec;
+  --line: #dde5dd;
+  --line-strong: #c4d0c5;
+
+  --primary: #3f6a50;
+  --primary-hover: #325540;
+  --primary-soft: #edf4ef;
+  --primary-soft-strong: #d6e6db;
+  --primary-ink: #274433;
+  --primary-foreground: #ffffff;
+}
+
+[data-theme="sand"] {
+  --canvas: #f7f5f2;
+  --surface: #ffffff;
+  --surface-subtle: #faf8f5;
+  --surface-muted: #f0ece5;
+  --line: #e4ded4;
+  --line-strong: #d1c7b8;
+
+  --primary: #7c5f3c;
+  --primary-hover: #644c30;
+  --primary-soft: #f7f1e8;
+  --primary-soft-strong: #ebdecb;
+  --primary-ink: #4f3c25;
+  --primary-foreground: #ffffff;
+}
+
+[data-theme="slate"] {
+  --canvas: #f4f5f7;
+  --surface: #ffffff;
+  --surface-subtle: #f8f9fb;
+  --surface-muted: #ebeef2;
+  --line: #dde1e7;
+  --line-strong: #c5cbd5;
+
+  --primary: #334155;
+  --primary-hover: #1e293b;
+  --primary-soft: #f1f5f9;
+  --primary-soft-strong: #e2e8f0;
+  --primary-ink: #0f172a;
+  --primary-foreground: #ffffff;
+}
+
+html {
+  font-size: 16px;
+  background-color: var(--canvas);
+  color: var(--ink);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+html[data-font-size="medium"] {
+  font-size: 17.5px;
+}
+
+html[data-font-size="large"] {
+  font-size: 19px;
+}
+
+html[data-font-size="xlarge"] {
+  font-size: 20.5px;
+}
+
+body {
+  margin: 0;
+  min-height: 100dvh;
+  background-color: var(--canvas);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+@keyframes cardPulse {
+  0% {
+    box-shadow: 0 0 0 0 color-mix(in srgb, var(--primary) 45%, transparent);
+  }
+  70% {
+    box-shadow: 0 0 0 8px color-mix(in srgb, var(--primary) 0%, transparent);
+  }
+  100% {
+    box-shadow: 0 0 0 0 color-mix(in srgb, var(--primary) 0%, transparent);
+  }
+}
+
+.highlight-flash {
+  animation: cardPulse 0.9s ease-out 2;
+}
+
+/* Remove number input spinner arrows for crisp click-to-type experience */
+input[type="number"]::-webkit-inner-spin-button,
+input[type="number"]::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+input[type="number"] {
+  -moz-appearance: textfield;
+}
+
+/* Subtle custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--line-strong);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--ink-muted);
+}
+
+/* Safe area bottom padding for iPad/mobile standalone PWA */
+.pb-safe {
+  padding-bottom: max(0.75rem, env(safe-area-inset-bottom));
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
