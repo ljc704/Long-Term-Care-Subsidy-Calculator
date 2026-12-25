@@ -12,10 +12,10 @@ test.describe('Long-Term Care Subsidy Calculator PWA', () => {
     await page.goto('/')
 
     // 1. Onboarding appears on first visit
-    await expect(page.getByRole('heading', { name: '快速上手：只要 4 件事' })).toBeVisible()
+    await expect(page.getByRole('heading', { name: '快速上手' })).toBeVisible()
     await page.screenshot({ path: testInfo.outputPath('onboarding.png'), fullPage: false })
-    await page.getByRole('button', { name: '知道了，開始試算' }).click()
-    await expect(page.getByRole('heading', { name: '快速上手：只要 4 件事' })).toBeHidden()
+    await page.getByRole('button', { name: '開始使用' }).click()
+    await expect(page.getByRole('heading', { name: '快速上手' })).toBeHidden()
     expect(await page.evaluate(() => localStorage.getItem('ltc3_has_seen_interactive_tour'))).toBe('true')
     await expect(page.getByText('長照 3.0 額度試算')).toBeVisible()
     await page.screenshot({ path: testInfo.outputPath('calc-top.png'), fullPage: false })
@@ -40,16 +40,18 @@ test.describe('Long-Term Care Subsidy Calculator PWA', () => {
       expect(lastBox && lastBox.y + lastBox.height <= vh + 2).toBeTruthy()
     }
 
-    // 4. Click BA01 ($260) -> opens custom keypad modal -> tap '1', '0' -> confirm = $2,600
+    // 4. Click BA01 ($260) -> opens custom keypad modal (no +1/+5/+10 clutter) -> tap '1', '0' -> confirm = $2,600
     await page.locator('[data-item-id="BA01"]').click()
     const keypadDialog = page.getByTestId('quantity-keypad-dialog')
     await expect(keypadDialog).toBeVisible()
+    await expect(keypadDialog.getByRole('button', { name: '+10' })).toHaveCount(0)
+    await expect(keypadDialog.getByRole('button', { name: '+1', exact: true })).toHaveCount(0)
     await keypadDialog.locator('button[data-key="1"]').click()
     await keypadDialog.locator('button[data-key="0"]').click()
     await expect(keypadDialog.getByTestId('keypad-value')).toHaveText('10')
     await expect(keypadDialog.getByTestId('keypad-subtotal')).toContainText('$2,600')
     await page.screenshot({ path: testInfo.outputPath('keypad-modal.png'), fullPage: false })
-    await keypadDialog.getByRole('button', { name: '確認套用' }).click()
+    await keypadDialog.getByRole('button', { name: '確認' }).click()
     await expect(keypadDialog).toBeHidden()
 
     await expect(page.locator('[data-item-id="BA01"]')).toContainText('×10')
@@ -58,11 +60,12 @@ test.describe('Long-Term Care Subsidy Calculator PWA', () => {
     await expect(page.getByTestId('remain-amount')).toHaveText('$7,420')
     await expect(page.getByTestId('copay-amount')).toHaveText('$416')
 
-    // 5. Click BA15_2 ($195, 50% quota + 50% self-pay) -> use +10 quick button -> confirm = $1,950
+    // 5. Click BA15_2 ($195, 50% quota + 50% self-pay) -> tap '1', '0' -> confirm = $1,950
     await page.locator('[data-item-id="BA15_2"]').click()
     await expect(keypadDialog).toBeVisible()
-    await keypadDialog.getByRole('button', { name: '+10' }).click()
-    await keypadDialog.getByRole('button', { name: '確認套用' }).click()
+    await keypadDialog.locator('button[data-key="1"]').click()
+    await keypadDialog.locator('button[data-key="0"]').click()
+    await keypadDialog.getByRole('button', { name: '確認' }).click()
 
     // totalBilled = 2600 + 1950 = 4550
     // quotaClaimed = 2600 + 975 = 3575 -> remain = 10020 - 3575 = 6445
@@ -87,9 +90,11 @@ test.describe('Long-Term Care Subsidy Calculator PWA', () => {
     const isTabletDrawer = vw < 1280
     if (isTabletDrawer) {
       await page.getByRole('button', { name: '明細' }).click()
-      await expect(page.getByRole('button', { name: '儲存個案紀錄' })).toBeVisible()
+      await expect(page.getByRole('dialog').getByRole('button', { name: '儲存個案' })).toBeVisible()
+      await page.getByRole('dialog').getByRole('button', { name: '儲存個案' }).click()
+    } else {
+      await page.getByRole('button', { name: '儲存個案' }).first().click()
     }
-    await page.getByRole('button', { name: '儲存個案紀錄' }).first().click()
     await page.locator('#saveCaseName').fill('林測試')
     await page.locator('#saveCaseNote').fill('測試備註')
     await page.getByRole('button', { name: '確認儲存' }).click()

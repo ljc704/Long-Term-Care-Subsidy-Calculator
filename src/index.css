@@ -7,117 +7,126 @@
 
 :root,
 [data-theme="teal"] {
-  --canvas: #eef4f4;
+  /* 莫蘭迪灰綠 (Morandi Sage) */
+  --canvas: #f2f4f2;
   --surface: #ffffff;
-  --surface-subtle: #f5f9f9;
-  --surface-muted: #e5efef;
-  --line: #d4e2e2;
-  --line-strong: #b6cccc;
+  --surface-subtle: #f6f8f6;
+  --surface-muted: #e9eeea;
+  --line: #d9e0db;
+  --line-strong: #c2ccc5;
 
-  --header-bg: linear-gradient(135deg, #0d4a4c 0%, #0f6b67 100%);
+  --header-bg: #465850;
   --header-text: #ffffff;
-  --header-muted: rgba(255, 255, 255, 0.78);
 
-  --hero-bg: linear-gradient(135deg, #0f766e 0%, #0d9488 100%);
-  --hero-exceeded-bg: linear-gradient(135deg, #be123c 0%, #e11d48 100%);
+  --hero-bg: #52685e;
+  --hero-exceeded-bg: #a35c5c;
 
-  --ink: #0f172a;
-  --ink-secondary: #334155;
-  --ink-muted: #64748b;
+  --ink: #2a332f;
+  --ink-secondary: #56635d;
+  --ink-muted: #828f89;
 
-  --primary: #0f766e;
-  --primary-hover: #0b5e58;
-  --primary-soft: #dff5f2;
-  --primary-soft-strong: #bfeae4;
-  --primary-ink: #0a4f4a;
+  --primary: #52685e;
+  --primary-hover: #41544b;
+  --primary-soft: #e9efec;
+  --primary-soft-strong: #d7e2dc;
+  --primary-ink: #36473f;
   --primary-foreground: #ffffff;
 
-  --accent-warm-bg: #fff8eb;
-  --accent-warm-line: #f6d594;
-  --accent-warm-ink: #9a3412;
+  --accent-warm-bg: #f6f1e8;
+  --accent-warm-line: #e2d7c5;
+  --accent-warm-ink: #7d6242;
+  --accent-warm-badge: #ebe1d0;
 
-  --warn: #b45309;
-  --warn-soft: #fef3c7;
-  --warn-line: #fcd34d;
+  --kpi-mid-bg: #f4f7f9;
+  --kpi-mid-line: #d8e1e8;
+  --kpi-mid-accent: #4c6275;
 
-  --danger: #be123c;
-  --danger-soft: #ffe4e6;
-  --danger-line: #fda4af;
+  --warn: #8c6b43;
+  --warn-soft: #f6efe2;
+  --warn-line: #e2d2b5;
+
+  --danger: #a35c5c;
+  --danger-soft: #f7ecec;
+  --danger-line: #e2c5c5;
 }
 
 [data-theme="blue"] {
-  --canvas: #edf3fb;
+  /* 莫蘭迪霧藍 (Morandi Misty Blue) */
+  --canvas: #f1f4f6;
   --surface: #ffffff;
-  --surface-subtle: #f5f9ff;
-  --surface-muted: #e2ecf9;
-  --line: #cfddef;
-  --line-strong: #aec6e4;
+  --surface-subtle: #f6f8fa;
+  --surface-muted: #e7edf2;
+  --line: #d6dfe6;
+  --line-strong: #becad4;
 
-  --header-bg: linear-gradient(135deg, #172e5c 0%, #1d4ed8 100%);
-  --hero-bg: linear-gradient(135deg, #1d4ed8 0%, #2563eb 100%);
+  --header-bg: #435364;
+  --hero-bg: #556b7f;
 
-  --primary: #1d4ed8;
-  --primary-hover: #1e40af;
-  --primary-soft: #e0edff;
-  --primary-soft-strong: #c2dcff;
-  --primary-ink: #1e3a8a;
+  --primary: #556b7f;
+  --primary-hover: #435668;
+  --primary-soft: #e8eef3;
+  --primary-soft-strong: #d4e0ea;
+  --primary-ink: #354656;
   --primary-foreground: #ffffff;
 }
 
 [data-theme="sage"] {
-  --canvas: #eff4ef;
+  /* 莫蘭迪藕紫 (Morandi Mauve) */
+  --canvas: #f4f2f6;
   --surface: #ffffff;
-  --surface-subtle: #f6faf6;
-  --surface-muted: #e4ede4;
-  --line: #d1dfd2;
-  --line-strong: #b1c8b3;
+  --surface-subtle: #f8f6fa;
+  --surface-muted: #ece8f0;
+  --line: #dcd6e2;
+  --line-strong: #c6bdd0;
 
-  --header-bg: linear-gradient(135deg, #1f4430 0%, #2f6e49 100%);
-  --hero-bg: linear-gradient(135deg, #2d6a4f 0%, #40916c 100%);
+  --header-bg: #53465c;
+  --hero-bg: #6a5a73;
 
-  --primary: #2d6a4f;
-  --primary-hover: #21513c;
-  --primary-soft: #e2f2e9;
-  --primary-soft-strong: #c6e5d4;
-  --primary-ink: #1b4332;
+  --primary: #6a5a73;
+  --primary-hover: #56485e;
+  --primary-soft: #efeaf2;
+  --primary-soft-strong: #dfd6e5;
+  --primary-ink: #473a50;
   --primary-foreground: #ffffff;
 }
 
 [data-theme="sand"] {
-  --canvas: #f6f1ea;
+  /* 莫蘭迪奶茶 (Morandi Oat Sand) */
+  --canvas: #f5f3ef;
   --surface: #ffffff;
-  --surface-subtle: #fbf8f3;
-  --surface-muted: #ede5da;
-  --line: #dfd3c3;
-  --line-strong: #cab79f;
+  --surface-subtle: #f9f7f4;
+  --surface-muted: #ede9e1;
+  --line: #dfd9ce;
+  --line-strong: #cbc3b4;
 
-  --header-bg: linear-gradient(135deg, #4b3322 0%, #85522c 100%);
-  --hero-bg: linear-gradient(135deg, #9a5b2c 0%, #c27838 100%);
+  --header-bg: #61584d;
+  --hero-bg: #7e7264;
 
-  --primary: #9a5b2c;
-  --primary-hover: #7d4821;
-  --primary-soft: #faebd9;
-  --primary-soft-strong: #f3d7b7;
-  --primary-ink: #6b3b18;
+  --primary: #7e7264;
+  --primary-hover: #675d51;
+  --primary-soft: #f1ece4;
+  --primary-soft-strong: #e3dacd;
+  --primary-ink: #52493f;
   --primary-foreground: #ffffff;
 }
 
 [data-theme="slate"] {
-  --canvas: #eef1f6;
+  /* 莫蘭迪枯玫 (Morandi Dusty Rose) */
+  --canvas: #f6f2f1;
   --surface: #ffffff;
-  --surface-subtle: #f6f8fb;
-  --surface-muted: #e3e8f0;
-  --line: #cfd7e3;
-  --line-strong: #b0bccd;
+  --surface-subtle: #faf7f6;
+  --surface-muted: #efe7e5;
+  --line: #e2d5d2;
+  --line-strong: #cebbb7;
 
-  --header-bg: linear-gradient(135deg, #1e293b 0%, #3b4b64 100%);
-  --hero-bg: linear-gradient(135deg, #334155 0%, #475569 100%);
+  --header-bg: #664e4b;
+  --hero-bg: #846561;
 
-  --primary: #334155;
-  --primary-hover: #1e293b;
-  --primary-soft: #e6ebf2;
-  --primary-soft-strong: #ced8e5;
-  --primary-ink: #0f172a;
+  --primary: #846561;
+  --primary-hover: #6d524f;
+  --primary-soft: #f3e9e7;
+  --primary-soft-strong: #e6d5d2;
+  --primary-ink: #59413e;
   --primary-foreground: #ffffff;
 }
 
@@ -154,22 +163,6 @@ body {
   font-variant-numeric: tabular-nums;
 }
 
-@keyframes cardPulse {
-  0% {
-    box-shadow: 0 0 0 0 color-mix(in srgb, var(--primary) 55%, transparent);
-  }
-  70% {
-    box-shadow: 0 0 0 8px color-mix(in srgb, var(--primary) 0%, transparent);
-  }
-  100% {
-    box-shadow: 0 0 0 0 color-mix(in srgb, var(--primary) 0%, transparent);
-  }
-}
-
-.highlight-flash {
-  animation: cardPulse 0.85s ease-out 2;
-}
-
 input[type="number"]::-webkit-inner-spin-button,
 input[type="number"]::-webkit-outer-spin-button {
   -webkit-appearance: none;
@@ -181,8 +174,8 @@ input[type="number"] {
 }
 
 ::-webkit-scrollbar {
-  width: 7px;
-  height: 7px;
+  width: 6px;
+  height: 6px;
 }
 ::-webkit-scrollbar-track {
   background: transparent;
@@ -196,7 +189,7 @@ input[type="number"] {
 }
 
 .pb-safe {
-  padding-bottom: max(0.5rem, env(safe-area-inset-bottom));
+  padding-bottom: max(0.45rem, env(safe-area-inset-bottom));
 }
 
 .no-scrollbar::-webkit-scrollbar {

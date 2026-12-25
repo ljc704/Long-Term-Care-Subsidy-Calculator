@@ -66,15 +66,8 @@ export function SettingsView({
   }
 
   return (
-    <div className="w-full px-3 pb-10 pt-4 sm:px-5">
-      <div className="mb-4 rounded-2xl border border-[var(--line)] bg-[var(--surface)] p-4 shadow-2xs">
-        <h1 className="text-2xl font-extrabold tracking-tight text-[var(--ink)]">費率與代碼管理</h1>
-        <p className="mt-1 text-sm text-[var(--ink-secondary)]">
-          可自訂項目名稱與單價，或新增專屬服務代碼與分類，修改後會立即套用到試算畫面。
-        </p>
-      </div>
-
-      <div className="grid grid-cols-1 gap-6 lg:grid-cols-[360px_minmax(0,1fr)]">
+    <div className="w-full px-2.5 pb-8 pt-2.5 sm:px-4">
+      <div className="grid grid-cols-1 gap-4 lg:grid-cols-[330px_minmax(0,1fr)]">
         {/* Left forms */}
         <div className="flex flex-col gap-4">
           <form
@@ -243,7 +236,6 @@ export function SettingsView({
                       {items.length} 項
                     </span>
                   </div>
-                  <span className="text-xs text-[var(--ink-muted)]">{isCollapsed ? '點擊展開' : '點擊收合'}</span>
                 </button>
 
                 {!isCollapsed && (

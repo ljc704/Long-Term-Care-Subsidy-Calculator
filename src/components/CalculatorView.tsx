@@ -86,15 +86,15 @@ export function CalculatorView({
   const fillViewportRows = filteredItems.length >= 24
 
   return (
-    <div className="flex w-full flex-col gap-2.5 px-3 pb-20 pt-2.5 sm:px-4 md:h-[calc(100dvh-90px)] md:overflow-hidden md:pb-16 lg:h-[calc(100dvh-52px)] lg:pb-16 xl:pb-3">
-      {/* 1. Full-Width Unified Control + Vibrant KPI Strip */}
+    <div className="flex w-full flex-col gap-1.5 px-2 pb-14 pt-1.5 sm:px-2.5 md:h-[calc(100dvh-80px)] md:overflow-hidden md:pb-13 lg:h-[calc(100dvh-46px)] lg:pb-13 xl:pb-1.5">
+      {/* 1. Compact Unified Control + Morandi KPI Strip */}
       <section
-        aria-label="個案條件與額度總覽"
-        className="grid shrink-0 grid-cols-1 gap-2 lg:grid-cols-[385px_minmax(0,1fr)] xl:grid-cols-[410px_minmax(0,1fr)]"
+        aria-label="個案條件與額度"
+        className="grid shrink-0 grid-cols-1 gap-1.5 lg:grid-cols-[372px_minmax(0,1fr)] xl:grid-cols-[392px_minmax(0,1fr)]"
       >
-        {/* Left: Compact Case Conditions */}
-        <div className="flex flex-col justify-between gap-1.5 rounded-2xl border border-[var(--line)] bg-[var(--surface)] px-3 py-2 shadow-2xs">
-          <div className="flex items-center justify-between gap-2">
+        {/* Left: Compact Conditions */}
+        <div className="flex flex-col justify-center gap-1 rounded-xl border border-[var(--line)] bg-[var(--surface)] px-2.5 py-1.5">
+          <div className="flex items-center justify-between gap-1.5">
             <div className="flex min-w-0 flex-1 items-center gap-1.5">
               <span className="shrink-0 text-xs font-extrabold text-[var(--ink-secondary)]">等級</span>
               <div className="min-w-0 flex-1">
@@ -105,7 +105,7 @@ export function CalculatorView({
                   <SelectTrigger
                     id="cmsSelectTrigger"
                     aria-label="失能等級"
-                    className="h-9 rounded-xl border-[var(--line-strong)] bg-[var(--surface-subtle)] px-2 font-mono text-[13px] xl:text-sm font-extrabold tabular-nums"
+                    className="h-8 rounded-lg border-[var(--line-strong)] bg-[var(--surface-subtle)] px-2 font-mono text-[13px] xl:text-sm font-extrabold tabular-nums"
                   >
                     <SelectValue />
                   </SelectTrigger>
@@ -120,7 +120,7 @@ export function CalculatorView({
               </div>
             </div>
 
-            <label className="flex shrink-0 cursor-pointer items-center gap-2 rounded-xl border border-[var(--line)] bg-[var(--surface-subtle)] px-2.5 py-1.5">
+            <label className="flex shrink-0 cursor-pointer items-center gap-1.5 rounded-lg border border-[var(--line)] bg-[var(--surface-subtle)] px-2 py-1">
               <span className="text-xs font-extrabold text-[var(--ink)] whitespace-nowrap">外籍看護</span>
               <Switch
                 checked={state.foreignWorker}
@@ -133,7 +133,7 @@ export function CalculatorView({
           <div
             role="group"
             aria-label="福利身分"
-            className="grid grid-cols-3 gap-1 rounded-xl bg-[var(--surface-muted)] p-1"
+            className="grid grid-cols-3 gap-1 rounded-lg bg-[var(--surface-muted)] p-0.5"
           >
             {IDENTITY_OPTIONS.map((idKey) => {
               const info = IDENTITIES[idKey]
@@ -144,9 +144,9 @@ export function CalculatorView({
                   type="button"
                   onClick={() => onUpdateState({ identityType: idKey })}
                   className={cn(
-                    'rounded-lg px-2 py-1 text-xs font-extrabold transition-all cursor-pointer whitespace-nowrap',
+                    'rounded-md px-1.5 py-1 text-xs font-extrabold transition-colors cursor-pointer whitespace-nowrap',
                     active
-                      ? 'bg-[var(--primary)] text-white shadow-xs'
+                      ? 'bg-[var(--primary)] text-white'
                       : 'text-[var(--ink-secondary)] hover:bg-[var(--surface)]/70 hover:text-[var(--ink)]'
                   )}
                 >
@@ -160,19 +160,19 @@ export function CalculatorView({
           </div>
         </div>
 
-        {/* Right: 3 Vivid High-Contrast Big-Number KPI Cards */}
-        <div className="grid grid-cols-1 gap-2 sm:grid-cols-3">
-          {/* Card 1: Remaining / Exceeded Balance (Hero Colored) */}
+        {/* Right: 3 Compact Morandi KPI Cards */}
+        <div className="grid grid-cols-1 gap-1.5 sm:grid-cols-3">
+          {/* Card 1: Remaining / Exceeded */}
           <div
-            className="flex flex-col justify-center rounded-2xl px-4 py-2.5 text-white shadow-sm"
-            style={{ background: isExceeded ? 'var(--hero-exceeded-bg)' : 'var(--hero-bg)' }}
+            className="flex flex-col justify-center gap-0.5 rounded-xl px-3.5 py-1.5 text-white xl:flex-row xl:items-center xl:justify-between"
+            style={{ backgroundColor: isExceeded ? 'var(--hero-exceeded-bg)' : 'var(--hero-bg)' }}
           >
-            <div className="flex flex-wrap items-center justify-between gap-1">
-              <span className="text-xs font-bold text-white/90">
-                {isExceeded ? '已超出補助額度' : '補助剩餘額度'}
+            <div className="flex items-center justify-between gap-1.5 xl:flex-col xl:items-start xl:gap-0.5">
+              <span className="whitespace-nowrap text-xs font-extrabold text-white/90 xl:text-sm">
+                {isExceeded ? '超出額度' : '剩餘額度'}
               </span>
               {isExceeded && (
-                <span className="inline-flex items-center gap-1 rounded-full bg-white/20 px-2 py-0.5 text-[11px] font-extrabold text-white">
+                <span className="inline-flex w-fit shrink-0 items-center gap-1 rounded-full bg-white/20 px-2 py-0.5 text-[11px] font-extrabold text-white whitespace-nowrap">
                   <AlertTriangle className="h-3 w-3" />
                   超額 100% 自費
                 </span>
@@ -180,82 +180,96 @@ export function CalculatorView({
             </div>
             <div
               data-testid="remain-amount"
-              className="mt-0.5 font-mono text-3xl font-black leading-tight tracking-tight text-white tabular-nums xl:text-[36px]"
+              className="font-mono text-3xl font-black leading-none tracking-tight text-white tabular-nums xl:text-[36px]"
             >
               {isExceeded ? `-$${fmt(summary.exceededQuota)}` : `$${fmt(summary.remain)}`}
             </div>
           </div>
 
-          {/* Card 2: Monthly Quota + Billed + Vivid Progress */}
-          <div className="flex flex-col justify-center gap-1.5 rounded-2xl border border-sky-200/80 bg-gradient-to-br from-white to-sky-50/70 px-4 py-2.5 shadow-2xs">
+          {/* Card 2: Quota + Billed + Progress */}
+          <div
+            className="flex flex-col justify-center gap-1 rounded-xl border px-3 py-1.5"
+            style={{ backgroundColor: 'var(--kpi-mid-bg)', borderColor: 'var(--kpi-mid-line)' }}
+          >
             <div className="flex items-baseline justify-between gap-2">
-              <span className="text-xs font-bold text-slate-600">本月給付額度</span>
+              <span className="whitespace-nowrap text-xs font-extrabold text-[var(--ink-secondary)]">給付額度</span>
               <span
                 data-testid="quota-amount"
-                className="font-mono text-lg font-black text-slate-900 tabular-nums xl:text-xl"
+                className="font-mono text-lg font-black text-[var(--ink)] tabular-nums xl:text-[21px]"
               >
                 ${fmt(summary.quota)}
               </span>
             </div>
             <div className="flex items-baseline justify-between gap-2">
-              <span className="text-xs font-bold text-slate-600">本月核定總額</span>
+              <span className="whitespace-nowrap text-xs font-extrabold text-[var(--ink-secondary)]">核定總額</span>
               <span
                 data-testid="used-amount"
-                className="font-mono text-lg font-black text-sky-700 tabular-nums xl:text-xl"
+                className="font-mono text-lg font-black tabular-nums xl:text-[21px]"
+                style={{ color: 'var(--kpi-mid-accent)' }}
               >
                 ${fmt(summary.totalBilled)}
               </span>
             </div>
             <div className="flex items-center gap-2">
-              <div className="h-2 flex-1 overflow-hidden rounded-full bg-slate-200/90">
+              <div className="h-1.5 flex-1 overflow-hidden rounded-full bg-[var(--line)]">
                 <div
-                  className={cn(
-                    'h-full rounded-full transition-all duration-300',
-                    isExceeded
-                      ? 'bg-rose-600'
+                  className="h-full rounded-full transition-all duration-200"
+                  style={{
+                    width: `${summary.usagePercent}%`,
+                    backgroundColor: isExceeded
+                      ? 'var(--danger)'
                       : summary.usagePercent >= 85
-                        ? 'bg-amber-500'
-                        : 'bg-teal-600'
-                  )}
-                  style={{ width: `${summary.usagePercent}%` }}
+                        ? 'var(--warn)'
+                        : 'var(--primary)',
+                  }}
                 />
               </div>
-              <span className="font-mono text-xs font-extrabold text-slate-700 tabular-nums">
+              <span className="font-mono text-xs font-black text-[var(--ink-secondary)] tabular-nums">
                 {summary.usagePercent}%
               </span>
             </div>
           </div>
 
-          {/* Card 3: Estimated User Copay (Warm Amber Accent) */}
-          <div className="flex flex-col justify-center rounded-2xl border border-[var(--accent-warm-line)] bg-[var(--accent-warm-bg)] px-4 py-2.5 shadow-2xs">
-            <div className="flex flex-wrap items-center justify-between gap-1">
-              <span className="text-xs font-bold text-amber-900/80">預估民眾應自付</span>
-              <span className="rounded-full bg-amber-200/80 px-2 py-0.5 font-mono text-[11px] font-extrabold text-amber-950 tabular-nums">
-                {summary.identityBadge}
-                {hasSelfPay ? ' + 自費' : ''}
-              </span>
+          {/* Card 3: Estimated User Copay (Morandi Warm Oat) */}
+          <div
+            className="flex flex-col justify-center gap-0.5 rounded-xl border px-3.5 py-1.5 xl:flex-row xl:items-center xl:justify-between"
+            style={{ backgroundColor: 'var(--accent-warm-bg)', borderColor: 'var(--accent-warm-line)' }}
+          >
+            <div className="flex min-w-0 flex-col gap-0.5">
+              <div className="flex items-center justify-between gap-1.5 xl:justify-start">
+                <span className="whitespace-nowrap text-xs font-extrabold text-[var(--accent-warm-ink)] xl:text-sm">
+                  預估自付
+                </span>
+                <span
+                  className="shrink-0 whitespace-nowrap rounded-full px-2 py-0.5 font-mono text-[11px] font-extrabold text-[var(--accent-warm-ink)] tabular-nums"
+                  style={{ backgroundColor: 'var(--accent-warm-badge)' }}
+                >
+                  {summary.identityBadge}
+                  {hasSelfPay ? '+自費' : ''}
+                </span>
+              </div>
+              {hasSelfPay && (
+                <p className="truncate font-mono text-[11px] font-bold text-[var(--accent-warm-ink)]/80 tabular-nums">
+                  負擔${fmt(summary.withinCopay)}
+                  {summary.totalDirectSelfPay > 0 ? `＋共用$${fmt(summary.totalDirectSelfPay)}` : ''}
+                  {summary.exceededQuota > 0 ? `＋超額$${fmt(summary.exceededQuota)}` : ''}
+                </p>
+              )}
             </div>
             <div
               data-testid="copay-amount"
-              className="mt-0.5 font-mono text-3xl font-black leading-tight tracking-tight text-[var(--accent-warm-ink)] tabular-nums xl:text-[36px]"
+              className="shrink-0 font-mono text-3xl font-black leading-none tracking-tight text-[var(--accent-warm-ink)] tabular-nums xl:text-[36px]"
             >
               ${fmt(summary.totalUserPay)}
             </div>
-            {hasSelfPay && (
-              <p className="truncate font-mono text-[11px] font-bold text-amber-900/75 tabular-nums">
-                負擔 ${fmt(summary.withinCopay)}
-                {summary.totalDirectSelfPay > 0 ? `＋共用 $${fmt(summary.totalDirectSelfPay)}` : ''}
-                {summary.exceededQuota > 0 ? `＋超額 $${fmt(summary.exceededQuota)}` : ''}
-              </p>
-            )}
           </div>
         </div>
       </section>
 
       {/* 2. Main Full-Height Workspace Split */}
-      <div className="flex min-h-0 flex-1 gap-3">
-        {/* Left: Category Filter + Full-Glance Service Grid */}
-        <div className="flex min-h-0 min-w-0 flex-1 flex-col gap-2">
+      <div className="flex min-h-0 flex-1 gap-2">
+        {/* Left: Category Filter + Service Grid */}
+        <div className="flex min-h-0 min-w-0 flex-1 flex-col gap-1.5">
           {/* Compact Single-Row Category + Search Toolbar */}
           <div className="flex shrink-0 flex-wrap items-center justify-between gap-1.5 md:flex-nowrap">
             <div className="no-scrollbar flex min-w-0 items-center gap-1 overflow-x-auto">
@@ -270,18 +284,16 @@ export function CalculatorView({
                     type="button"
                     onClick={() => onUpdateState({ activeCategory: cat.id })}
                     className={cn(
-                      'inline-flex h-8.5 shrink-0 items-center gap-1.5 rounded-xl border px-2.5 text-xs xl:text-sm font-bold transition-all cursor-pointer whitespace-nowrap',
+                      'inline-flex h-8 shrink-0 items-center gap-1.5 rounded-lg border px-2.5 text-xs xl:text-sm font-bold transition-colors cursor-pointer whitespace-nowrap',
                       active
                         ? catStyle
-                          ? cn(catStyle.pillActiveBg, 'shadow-xs')
-                          : 'border-[var(--primary)] bg-[var(--primary)] text-white shadow-xs'
+                          ? catStyle.pillActiveBg
+                          : 'border-[var(--primary)] bg-[var(--primary)] text-white'
                         : 'border-[var(--line)] bg-[var(--surface)] text-[var(--ink-secondary)] hover:border-[var(--line-strong)] hover:text-[var(--ink)]'
                     )}
                   >
                     {catStyle && (
-                      <span
-                        className={cn('h-2 w-2 rounded-full', active ? 'bg-white' : catStyle.dot)}
-                      />
+                      <span className={cn('h-2 w-2 rounded-full', active ? 'bg-white' : catStyle.dot)} />
                     )}
                     <span>{cat.label}</span>
                     {count > 0 && (
@@ -299,14 +311,14 @@ export function CalculatorView({
               })}
             </div>
 
-            <div className="flex shrink-0 items-center gap-1.5">
-              <div className="relative w-32 sm:w-36 lg:w-40 xl:w-48">
+            <div className="flex shrink-0 items-center gap-1">
+              <div className="relative w-32 sm:w-36 lg:w-40 xl:w-44">
                 <Search className="pointer-events-none absolute left-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-[var(--ink-muted)]" />
                 <Input
                   value={searchTerm}
                   onChange={(e) => setSearchTerm(e.target.value)}
-                  placeholder="快搜代碼／名稱"
-                  className="h-8.5 rounded-xl pl-8 pr-6 text-xs font-semibold"
+                  placeholder="搜尋代碼／名稱"
+                  className="h-8 rounded-lg pl-8 pr-6 text-xs font-semibold"
                   aria-label="搜尋服務項目"
                 />
                 {searchTerm && (
@@ -325,9 +337,9 @@ export function CalculatorView({
                 type="button"
                 onClick={() => onUpdateState({ onlyChecked: !state.onlyChecked })}
                 className={cn(
-                  'inline-flex h-8.5 items-center gap-1 rounded-xl border px-2.5 text-xs font-extrabold transition-colors cursor-pointer whitespace-nowrap',
+                  'inline-flex h-8 items-center gap-1 rounded-lg border px-2.5 text-xs font-extrabold transition-colors cursor-pointer whitespace-nowrap',
                   state.onlyChecked
-                    ? 'border-[var(--primary)] bg-[var(--primary)] text-white shadow-xs'
+                    ? 'border-[var(--primary)] bg-[var(--primary)] text-white'
                     : 'border-[var(--line)] bg-[var(--surface)] text-[var(--ink-secondary)] hover:bg-[var(--surface-subtle)]'
                 )}
               >
@@ -339,27 +351,26 @@ export function CalculatorView({
           </div>
 
           {/* All-In-One-Glance Service Grid */}
-          <div className="min-h-0 flex-1 overflow-y-auto pr-0.5">
+          <div className="min-h-0 flex-1 overflow-y-auto">
             {filteredItems.length === 0 ? (
-              <div className="flex h-full min-h-[240px] flex-col items-center justify-center rounded-2xl border border-dashed border-[var(--line-strong)] bg-[var(--surface)] px-6 py-12 text-center">
-                <p className="text-base font-bold text-[var(--ink)]">沒有符合條件的服務項目</p>
-                <p className="mt-1 text-sm text-[var(--ink-muted)]">試著清除搜尋字詞、切換分類或關閉「已選」篩選。</p>
+              <div className="flex h-full min-h-[180px] flex-col items-center justify-center rounded-xl border border-dashed border-[var(--line-strong)] bg-[var(--surface)] px-4 py-8 text-center">
+                <p className="text-sm font-bold text-[var(--ink)]">無符合項目</p>
                 <Button
                   variant="soft"
                   size="sm"
-                  className="mt-4"
+                  className="mt-3"
                   onClick={() => {
                     setSearchTerm('')
                     onUpdateState({ activeCategory: 'ALL', onlyChecked: false })
                   }}
                 >
-                  顯示全部項目
+                  顯示全部
                 </Button>
               </div>
             ) : (
               <div
                 className={cn(
-                  'grid grid-cols-2 gap-1.5 sm:grid-cols-3 md:grid-cols-5 lg:grid-cols-7 xl:grid-cols-6 2xl:grid-cols-7',
+                  'grid grid-cols-2 gap-1 sm:grid-cols-3 md:grid-cols-5 lg:grid-cols-7 xl:grid-cols-6 2xl:grid-cols-7',
                   fillViewportRows ? 'md:min-h-full md:auto-rows-fr' : 'auto-rows-min'
                 )}
               >
@@ -378,8 +389,8 @@ export function CalculatorView({
           </div>
         </div>
 
-        {/* Desktop (>=1280px) Full-Height Selected Summary Sidebar */}
-        <aside className="hidden h-full w-[308px] shrink-0 xl:block 2xl:w-[330px]">
+        {/* Desktop (>=1280px) Compact Selected Summary Sidebar */}
+        <aside className="hidden h-full w-[280px] shrink-0 xl:block 2xl:w-[300px]">
           <SelectedSummaryPanel
             state={state}
             summary={summary}
@@ -393,34 +404,32 @@ export function CalculatorView({
         </aside>
       </div>
 
-      {/* Tablet (<1280px) Floating Bottom Summary Bar */}
-      <div className="fixed inset-x-0 bottom-0 z-30 border-t border-[var(--line)] bg-[var(--surface)]/95 px-4 pt-2 backdrop-blur-md shadow-[0_-4px_18px_rgba(15,23,42,0.08)] xl:hidden pb-safe">
-        <div className="flex w-full items-center justify-between gap-3">
-          <div className="flex min-w-0 flex-wrap items-center gap-x-3 gap-y-0.5">
-            <span className="text-sm font-bold text-[var(--ink-secondary)]">
-              已選 <b className="font-mono text-base font-black text-[var(--ink)] tabular-nums">{summary.selectedItems.length}</b> 項
+      {/* Tablet (<1280px) Compact Bottom Summary Bar */}
+      <div className="fixed inset-x-0 bottom-0 z-30 border-t border-[var(--line)] bg-[var(--surface)]/95 px-3 pt-1.5 backdrop-blur-md xl:hidden pb-safe">
+        <div className="flex w-full items-center justify-between gap-2">
+          <div className="flex min-w-0 flex-wrap items-center gap-x-2.5 gap-y-0.5">
+            <span className="text-xs font-bold text-[var(--ink-secondary)]">
+              已選 <b className="font-mono text-sm font-black text-[var(--ink)] tabular-nums">{summary.selectedItems.length}</b> 項
             </span>
             <span className="hidden text-[var(--line-strong)] sm:inline">|</span>
             <span
-              className={cn(
-                'hidden font-mono text-base font-black tabular-nums sm:inline',
-                isExceeded ? 'text-[var(--danger)]' : 'text-[var(--primary-ink)]'
-              )}
+              className="hidden font-mono text-sm font-black tabular-nums sm:inline"
+              style={{ color: isExceeded ? 'var(--danger)' : 'var(--primary-ink)' }}
             >
               {isExceeded ? `超額 -$${fmt(summary.exceededQuota)}` : `剩餘 $${fmt(summary.remain)}`}
             </span>
             <span className="text-[var(--line-strong)]">|</span>
-            <span className="font-mono text-base font-black text-[var(--accent-warm-ink)] tabular-nums">
+            <span className="font-mono text-sm font-black text-[var(--accent-warm-ink)] tabular-nums">
               自付 ${fmt(summary.totalUserPay)}
             </span>
           </div>
 
-          <div className="flex shrink-0 items-center gap-2">
-            <Button variant="outline" size="sm" onClick={() => setDrawerOpen(true)} className="h-9.5 rounded-xl px-3.5 text-sm font-bold">
-              <ChevronUp className="h-4 w-4" />
+          <div className="flex shrink-0 items-center gap-1.5">
+            <Button variant="outline" size="sm" onClick={() => setDrawerOpen(true)} className="h-8.5 rounded-lg px-3 text-xs font-bold">
+              <ChevronUp className="h-3.5 w-3.5" />
               明細
             </Button>
-            <Button size="sm" onClick={onSaveCase} className="h-9.5 rounded-xl px-4 text-sm font-extrabold">
+            <Button size="sm" onClick={onSaveCase} className="h-8.5 rounded-lg px-3.5 text-xs font-extrabold">
               儲存個案
             </Button>
           </div>

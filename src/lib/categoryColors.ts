@@ -1,72 +1,83 @@
 export interface CategoryStyle {
   dot: string
+  tileBg: string
+  tileBorder: string
+  tileHover: string
   badgeBg: string
   badgeText: string
-  selectedBg: string
-  selectedBorder: string
+  selectedTile: string
   selectedCodeBg: string
-  hoverBorder: string
-  accentBar: string
+  selectedQtyBg: string
   pillActiveBg: string
 }
 
 const STYLES: Record<string, CategoryStyle> = {
   BA: {
-    dot: 'bg-teal-500',
-    badgeBg: 'bg-teal-50',
-    badgeText: 'text-teal-800',
-    selectedBg: 'bg-teal-50/95',
-    selectedBorder: 'border-teal-500',
-    selectedCodeBg: 'bg-teal-600 text-white',
-    hoverBorder: 'hover:border-teal-400',
-    accentBar: 'bg-teal-500',
-    pillActiveBg: 'bg-teal-600 text-white border-teal-600',
+    /* 莫蘭迪灰綠 */
+    dot: 'bg-[#637B70]',
+    tileBg: 'bg-[#EEF3F0]',
+    tileBorder: 'border-[#D5E0D9]',
+    tileHover: 'hover:bg-[#E4ECE7] hover:border-[#9EB3A7]',
+    badgeBg: 'bg-[#DCE6E0]',
+    badgeText: 'text-[#394E45]',
+    selectedTile: 'bg-[#52685E] text-white border-[#44574E] shadow-xs',
+    selectedCodeBg: 'bg-white/20 text-white',
+    selectedQtyBg: 'bg-white text-[#394E45]',
+    pillActiveBg: 'bg-[#52685E] text-white border-[#52685E]',
   },
   BB: {
-    dot: 'bg-sky-500',
-    badgeBg: 'bg-sky-50',
-    badgeText: 'text-sky-800',
-    selectedBg: 'bg-sky-50/95',
-    selectedBorder: 'border-sky-500',
-    selectedCodeBg: 'bg-sky-600 text-white',
-    hoverBorder: 'hover:border-sky-400',
-    accentBar: 'bg-sky-500',
-    pillActiveBg: 'bg-sky-600 text-white border-sky-600',
+    /* 莫蘭迪霧藍 */
+    dot: 'bg-[#647B90]',
+    tileBg: 'bg-[#EEF2F6]',
+    tileBorder: 'border-[#D3DDE6]',
+    tileHover: 'hover:bg-[#E4EBF2] hover:border-[#9AB0C4]',
+    badgeBg: 'bg-[#DCE5EE]',
+    badgeText: 'text-[#3A4D5F]',
+    selectedTile: 'bg-[#556B7F] text-white border-[#475A6B] shadow-xs',
+    selectedCodeBg: 'bg-white/20 text-white',
+    selectedQtyBg: 'bg-white text-[#3A4D5F]',
+    pillActiveBg: 'bg-[#556B7F] text-white border-[#556B7F]',
   },
   BC: {
-    dot: 'bg-amber-500',
-    badgeBg: 'bg-amber-50',
-    badgeText: 'text-amber-800',
-    selectedBg: 'bg-amber-50/95',
-    selectedBorder: 'border-amber-500',
-    selectedCodeBg: 'bg-amber-600 text-white',
-    hoverBorder: 'hover:border-amber-400',
-    accentBar: 'bg-amber-500',
-    pillActiveBg: 'bg-amber-600 text-white border-amber-600',
+    /* 莫蘭迪奶茶杏 */
+    dot: 'bg-[#99846B]',
+    tileBg: 'bg-[#F5F1E9]',
+    tileBorder: 'border-[#E2D9C9]',
+    tileHover: 'hover:bg-[#EDE6DA] hover:border-[#C2B39B]',
+    badgeBg: 'bg-[#E9E0D1]',
+    badgeText: 'text-[#5C4E3D]',
+    selectedTile: 'bg-[#86725B] text-white border-[#72604C] shadow-xs',
+    selectedCodeBg: 'bg-white/20 text-white',
+    selectedQtyBg: 'bg-white text-[#5C4E3D]',
+    pillActiveBg: 'bg-[#86725B] text-white border-[#86725B]',
   },
   CA: {
-    dot: 'bg-indigo-500',
-    badgeBg: 'bg-indigo-50',
-    badgeText: 'text-indigo-800',
-    selectedBg: 'bg-indigo-50/95',
-    selectedBorder: 'border-indigo-500',
-    selectedCodeBg: 'bg-indigo-600 text-white',
-    hoverBorder: 'hover:border-indigo-400',
-    accentBar: 'bg-indigo-500',
-    pillActiveBg: 'bg-indigo-600 text-white border-indigo-600',
+    /* 莫蘭迪藕紫 */
+    dot: 'bg-[#7A6A85]',
+    tileBg: 'bg-[#F2EFF5]',
+    tileBorder: 'border-[#DDD5E4]',
+    tileHover: 'hover:bg-[#E9E3EE] hover:border-[#B2A4BF]',
+    badgeBg: 'bg-[#E4DCEB]',
+    badgeText: 'text-[#4D3F59]',
+    selectedTile: 'bg-[#6B5B75] text-white border-[#5A4C63] shadow-xs',
+    selectedCodeBg: 'bg-white/20 text-white',
+    selectedQtyBg: 'bg-white text-[#4D3F59]',
+    pillActiveBg: 'bg-[#6B5B75] text-white border-[#6B5B75]',
   },
 }
 
 const CUSTOM_STYLE: CategoryStyle = {
-  dot: 'bg-rose-500',
-  badgeBg: 'bg-rose-50',
-  badgeText: 'text-rose-800',
-  selectedBg: 'bg-rose-50/95',
-  selectedBorder: 'border-rose-500',
-  selectedCodeBg: 'bg-rose-600 text-white',
-  hoverBorder: 'hover:border-rose-400',
-  accentBar: 'bg-rose-500',
-  pillActiveBg: 'bg-rose-600 text-white border-rose-600',
+  /* 莫蘭迪枯玫 */
+  dot: 'bg-[#966E6B]',
+  tileBg: 'bg-[#F5EFEF]',
+  tileBorder: 'border-[#E2D3D2]',
+  tileHover: 'hover:bg-[#EDE3E2] hover:border-[#C2A4A2]',
+  badgeBg: 'bg-[#E9DAD9]',
+  badgeText: 'text-[#614543]',
+  selectedTile: 'bg-[#85625E] text-white border-[#70524F] shadow-xs',
+  selectedCodeBg: 'bg-white/20 text-white',
+  selectedQtyBg: 'bg-white text-[#614543]',
+  pillActiveBg: 'bg-[#85625E] text-white border-[#85625E]',
 }
 
 export function getCategoryStyle(categoryId: string): CategoryStyle {

@@ -1,6 +1,6 @@
 import { Cloud, Download, MousePointerClick, SlidersHorizontal } from 'lucide-react'
 import { Button } from '@/components/ui/button'
-import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from '@/components/ui/dialog'
+import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/components/ui/dialog'
 
 interface OnboardingDialogProps {
   open: boolean
@@ -9,79 +9,56 @@ interface OnboardingDialogProps {
 }
 
 const STEPS = [
-  {
-    icon: SlidersHorizontal,
-    step: '1',
-    title: '選好個案條件',
-    body: '先在上方挑失能等級（CMS 2～8 級）、福利身分，若有外籍看護就把開關打開。',
-  },
-  {
-    icon: MousePointerClick,
-    step: '2',
-    title: '點項目，用鍵盤輸次數',
-    body: '所有項目一眼看完，點任一服務項目就會跳出專屬數字鍵盤，直接按出本月次數，額度與自付馬上算好。',
-  },
-  {
-    icon: Cloud,
-    step: '3',
-    title: '存個案、跨裝置同步',
-    body: '按「儲存個案紀錄」就能隨時叫出來；想在電腦和平板共用，點右上角「雲端同步」照 3 步驟設定即可。',
-  },
-  {
-    icon: Download,
-    step: '4',
-    title: '加到主畫面，離線也能用',
-    body: '電腦點瀏覽器網址列的「安裝」圖示；iPad Safari 點「分享 → 加入主畫面」，沒網路也能正常試算。',
-  },
+  { icon: SlidersHorizontal, step: '1', title: '選條件', body: '設定失能等級、身分與外籍看護。' },
+  { icon: MousePointerClick, step: '2', title: '點項目輸次數', body: '點擊任一項目，用數字鍵盤輸入本月次數。' },
+  { icon: Cloud, step: '3', title: '存個案與同步', body: '可存紀錄；右上角可連 GitHub 跨裝置同步。' },
+  { icon: Download, step: '4', title: '安裝離線用', body: '瀏覽器「安裝」或 Safari「加入主畫面」。' },
 ]
 
 export function OnboardingDialog({ open, onClose, onOpenSync }: OnboardingDialogProps) {
   return (
     <Dialog open={open} onOpenChange={(next) => (!next ? onClose() : undefined)}>
-      <DialogContent className="max-w-lg">
+      <DialogContent aria-describedby={undefined} className="max-w-md p-5">
         <DialogHeader>
-          <DialogTitle className="text-xl">快速上手：只要 4 件事</DialogTitle>
-          <DialogDescription>這個長照試算工具不需要複雜設定，照下面的方式就能馬上開始用。</DialogDescription>
+          <DialogTitle className="text-lg font-extrabold">快速上手</DialogTitle>
         </DialogHeader>
 
-        <div className="mt-4 flex flex-col gap-3">
+        <div className="mt-3 flex flex-col gap-2">
           {STEPS.map((item) => {
             const Icon = item.icon
             return (
               <div
                 key={item.step}
-                className="flex items-start gap-3.5 rounded-2xl border border-[var(--line)] bg-[var(--surface-subtle)] p-3.5"
+                className="flex items-center gap-3 rounded-xl border border-[var(--line)] bg-[var(--surface-subtle)] px-3 py-2.5"
               >
-                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[var(--primary-soft)] text-[var(--primary-ink)]">
-                  <Icon className="h-5 w-5" />
+                <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[var(--primary-soft)] text-[var(--primary-ink)]">
+                  <Icon className="h-4.5 w-4.5" />
                 </div>
                 <div className="min-w-0 flex-1">
-                  <div className="flex items-center gap-2">
-                    <span className="inline-flex h-5 w-5 items-center justify-center rounded-full bg-[var(--primary)] font-mono text-[11px] font-bold text-white">
-                      {item.step}
-                    </span>
-                    <h3 className="text-sm font-bold text-[var(--ink)]">{item.title}</h3>
+                  <div className="text-sm font-extrabold text-[var(--ink)]">
+                    {item.step}. {item.title}
                   </div>
-                  <p className="mt-1 text-xs leading-relaxed text-[var(--ink-secondary)]">{item.body}</p>
+                  <div className="text-xs text-[var(--ink-secondary)]">{item.body}</div>
                 </div>
               </div>
             )
           })}
         </div>
 
-        <div className="mt-5 flex flex-col-reverse gap-2 sm:flex-row sm:justify-end">
+        <div className="mt-4 flex justify-end gap-2">
           <Button
             variant="outline"
+            size="sm"
             onClick={() => {
               onClose()
               onOpenSync()
             }}
           >
             <Cloud className="h-4 w-4" />
-            設定 GitHub 雲端同步
+            雲端同步
           </Button>
-          <Button onClick={onClose} size="lg">
-            知道了，開始試算
+          <Button onClick={onClose} size="sm" className="px-5">
+            開始使用
           </Button>
         </div>
       </DialogContent>

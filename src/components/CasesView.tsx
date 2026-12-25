@@ -19,7 +19,6 @@ interface CasesViewProps {
 
 export function CasesView({
   cases,
-  isSyncConnected,
   onRestoreCase,
   onRenameCase,
   onDeleteCase,
@@ -41,22 +40,22 @@ export function CasesView({
   }, [cases, searchTerm])
 
   return (
-    <div className="w-full px-3 pb-10 pt-4 sm:px-5">
-      <div className="mb-4 flex flex-col gap-3 rounded-2xl border border-[var(--line)] bg-[var(--surface)] p-4 shadow-2xs md:flex-row md:items-center md:justify-between">
-        <div>
-          <h1 className="text-2xl font-extrabold tracking-tight text-[var(--ink)]">個案紀錄庫</h1>
-          <p className="mt-1 text-sm text-[var(--ink-secondary)]">
-            已儲存 <span className="font-mono text-base font-black text-[var(--primary-ink)] tabular-nums">{cases.length}</span> 筆紀錄，點「載入此試算」即可完整還原等級、身分與所有項目。
-          </p>
+    <div className="w-full px-2.5 pb-8 pt-2.5 sm:px-4">
+      <div className="mb-3 flex flex-col gap-2.5 rounded-xl border border-[var(--line)] bg-[var(--surface)] px-4 py-3 md:flex-row md:items-center md:justify-between">
+        <div className="flex items-center gap-2">
+          <h1 className="text-lg font-extrabold tracking-tight text-[var(--ink)]">個案紀錄</h1>
+          <Badge variant="primary" className="font-mono text-xs font-extrabold tabular-nums">
+            {cases.length} 筆
+          </Badge>
         </div>
-        <div className="flex flex-col gap-2.5 sm:flex-row sm:items-center">
-          <div className="relative sm:w-64">
-            <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[var(--ink-muted)]" />
+        <div className="flex flex-wrap items-center gap-2">
+          <div className="relative flex-1 sm:w-56 sm:flex-none">
+            <Search className="pointer-events-none absolute left-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-[var(--ink-muted)]" />
             <Input
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
-              placeholder="搜尋姓名、備註或代碼..."
-              className="pl-9 pr-8"
+              placeholder="搜尋姓名、備註或代碼"
+              className="h-9 pl-8 pr-7 text-xs"
               aria-label="搜尋個案紀錄"
             />
             {searchTerm && (
@@ -64,19 +63,19 @@ export function CasesView({
                 type="button"
                 onClick={() => setSearchTerm('')}
                 aria-label="清除搜尋"
-                className="absolute right-2.5 top-1/2 -translate-y-1/2 text-[var(--ink-muted)] hover:text-[var(--ink)] cursor-pointer"
+                className="absolute right-2 top-1/2 -translate-y-1/2 text-[var(--ink-muted)] hover:text-[var(--ink)] cursor-pointer"
               >
-                <X className="h-4 w-4" />
+                <X className="h-3.5 w-3.5" />
               </button>
             )}
           </div>
-          <Button variant="outline" onClick={onOpenSync}>
-            <UploadCloud className="h-4 w-4" />
-            {isSyncConnected ? '雲端同步' : '開啟雲端同步'}
+          <Button variant="outline" size="sm" onClick={onOpenSync} className="h-9">
+            <UploadCloud className="h-3.5 w-3.5" />
+            雲端同步
           </Button>
-          <Button onClick={onNewBlankCalc}>
-            <Plus className="h-4 w-4" />
-            新空白試算
+          <Button size="sm" onClick={onNewBlankCalc} className="h-9">
+            <Plus className="h-3.5 w-3.5" />
+            新增試算
           </Button>
         </div>
       </div>
